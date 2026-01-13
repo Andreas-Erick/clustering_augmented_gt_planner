@@ -62,6 +62,7 @@ CommonRoad Game-Theoretic Planner
 Install Poetry: ```pip install poetry```
 
 Install the package via poetry: ```poetry install --no-root```   
+
 4. Install pacakges for clustering,
 
 ```conda install scikit-learn=1.7.2```
