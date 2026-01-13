@@ -57,6 +57,7 @@ CommonRoad Game-Theoretic Planner
 ```conda create --name planner_env python=3.10```
 
 ```conda activate planner_env```
+
 3. Go to root directory and install the package:
 
 Install Poetry: ```pip install poetry```
