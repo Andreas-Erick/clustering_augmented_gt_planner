@@ -1,6 +1,8 @@
-# CommonRoad Game-Theoretic Planner
-This repository implements an autonomous vehicle decision-making framework that integrates Social Value Orientation (SVO) and dynamic game theory to enhance multi-vehicle coordination in complex traffic scenarios. By incorporating drivers’ behavioral preferences through SVO, the framework enables trajectory planning that balances individual objectives with the utilities of other road users. Driving scenarios are modeled as Stackelberg games and Nash games. This game-theoretic planner is embedded into a Model Predictive Control (MPC) framework (MPC-IBR) for real-time decision-making under dynamic conditions while maintaining safety constraints. 
+# Clustering-Augmented CommonRoad Game-Theoretic Planner
+This project is build upon a game-theoretic motion planner for autonomous vehicles, extending its core functionality to include a trajectory clustering framework. The clustering framework currently supports the following clustering algorithms: DBSCAN, HDBSCAN, K-Means, and Agglomerative Clustering. The clustering framework currently supports the following distance metrics: Euclidean distance, RMSD, Frechet distance, and Hausdorff distance.
+The implementation of the game-theoretic motion planner is provided by [4] and is described as follows:
 
+An autonomous vehicle decision-making framework that integrates Social Value Orientation (SVO) and dynamic game theory to enhance multi-vehicle coordination in complex traffic scenarios. By incorporating drivers' behavioral preferences through SVO, the framework enables trajectory planning that balances individual objectives with the utilities of other road users. Driving scenarios are modeled as Stackelberg games and Nash games. This game-theoretic planner is embedded into a Model Predictive Control (MPC) framework (MPC-IBR) for real-time decision-making under dynamic conditions while maintaining safety constraints.
 ## Folder structure
 ```
 CommonRoad Game-Theoretic Planner
