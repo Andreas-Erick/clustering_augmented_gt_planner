@@ -4,6 +4,7 @@ This repository implements an autonomous vehicle decision-making framework that 
 ## Folder structure
 ```
 CommonRoad Game-Theoretic Planner
+├─ clustering                           # clustering framework
 ├─ configurations                       # configurations for different scenarios
 │  ├─ configuration.py                  # scripts to construct configurations
 │  ├─ config_gt_planner.yaml            # configurations for gt planner
@@ -39,7 +40,7 @@ CommonRoad Game-Theoretic Planner
 ## Requirements
 - The software is  written in Python 3.10 and tested on Ubuntu 22.04. The required python dependencies are listed in pyproject.toml.
 
-- For the python installation, we suggest the usage of Anaconda.
+- For the python installation, we suggest the usage of Anaconda. We suggest conda 25.5.1.
 
 - For the development IDE we suggest PyCharm.
 
@@ -48,14 +49,25 @@ CommonRoad Game-Theoretic Planner
 1. Install system dependencies, 
 
 ```sudo apt-get update && sudo apt-get install -y libgl1-mesa-glx libsuitesparse-dev build-essential python3-dev```
+2. Create a conda environment,
 
-2. Go to root directory and install the package:
+```conda create --name planner_env python=3.10```
+
+```conda activate planner_env```
+3. Go to root directory and install the package:
 
 Install Poetry: ```pip install poetry```
 
 Install the package via poetry: ```poetry install --no-root```   
+4. Install pacakges for clustering,
+
+```conda install scikit-learn=1.7.2```
+
+```pip install frechetdist==0.6```
+
 
 ## References
 - [1] Zanardi A, Bolognani S, Censi A, et al. Game theoretical motion planning: Tutorial icra 2021[J]. 2021.
 - [2] Schwarting W, Pierson A, Alonso-Mora J, et al. Social behavior for autonomous vehicles[J]. Proceedings of the National Academy of Sciences, 2019, 116(50): 24972-24978.
 - [3] Wang Y, Lin Y, Althoff M. Interaction-aware trajectory repair in compliance with formalized traffic rules[C]//2024 IEEE 27th International Conference on Intelligent Transportation Systems (ITSC). IEEE, 2024: 1850-1857.
+- [4] J. Wang. “Game-Theoretic Motion Planning for Autonomous Vehicles.” MA thesis. Technical University of Munich, 2025.
