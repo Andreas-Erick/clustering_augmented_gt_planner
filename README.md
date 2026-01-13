@@ -51,6 +51,7 @@ CommonRoad Game-Theoretic Planner
 1. Install system dependencies, 
 
 ```sudo apt-get update && sudo apt-get install -y libgl1-mesa-glx libsuitesparse-dev build-essential python3-dev```
+
 2. Create a conda environment,
 
 ```conda create --name planner_env python=3.10```
