@@ -1,0 +1,4416 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<commonRoad timeStepSize="0.1" commonRoadVersion="2020a" author="Florian Finkeldei" affiliation="TUM - Cyber-Physical Systems" source="OpenStreetMap, SUMO Traffic Simulator" benchmarkID="DEU_Essen-31_2_I-1" date="2024-07-11">
+  <location>
+    <geoNameId>2928810</geoNameId>
+    <gpsLatitude>51.4504192</gpsLatitude>
+    <gpsLongitude>7.01969535</gpsLongitude>
+  </location>
+  <scenarioTags>
+    <single_lane/>
+    <urban/>
+    <speed_limit/>
+    <two_lane/>
+    <no_oncoming_traffic/>
+    <turn_left/>
+    <critical/>
+    <simulated/>
+    <lane_change/>
+    <emergency_braking/>
+    <slip_road/>
+  </scenarioTags>
+  <lanelet id="1594">
+    <leftBound>
+      <point>
+        <x>780750.1775</x>
+        <y>6700832.3519</y>
+      </point>
+      <point>
+        <x>780749.9216</x>
+        <y>6700834.643</y>
+      </point>
+      <point>
+        <x>780749.3328</x>
+        <y>6700836.9108</y>
+      </point>
+      <point>
+        <x>780748.41</x>
+        <y>6700839.0674</y>
+      </point>
+      <point>
+        <x>780747.1667</x>
+        <y>6700841.0777</y>
+      </point>
+      <point>
+        <x>780745.6372</x>
+        <y>6700842.917</y>
+      </point>
+      <point>
+        <x>780743.882</x>
+        <y>6700844.5658</y>
+      </point>
+      <point>
+        <x>780741.4825</x>
+        <y>6700846.3457</y>
+      </point>
+      <point>
+        <x>780740.1327</x>
+        <y>6700847.1884</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780753.6677</x>
+        <y>6700832.6261</y>
+      </point>
+      <point>
+        <x>780753.3018</x>
+        <y>6700835.5509</y>
+      </point>
+      <point>
+        <x>780752.5392</x>
+        <y>6700838.314</y>
+      </point>
+      <point>
+        <x>780751.3736</x>
+        <y>6700840.9293</y>
+      </point>
+      <point>
+        <x>780749.8455</x>
+        <y>6700843.3303</y>
+      </point>
+      <point>
+        <x>780748.0216</x>
+        <y>6700845.4791</y>
+      </point>
+      <point>
+        <x>780745.9619</x>
+        <y>6700847.3807</y>
+      </point>
+      <point>
+        <x>780743.3319</x>
+        <y>6700849.3171</y>
+      </point>
+      <point>
+        <x>780741.8689</x>
+        <y>6700850.225</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="234"/>
+    <successor ref="339"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1748">
+    <leftBound>
+      <point>
+        <x>780751.7781</x>
+        <y>6700807.6813</y>
+      </point>
+      <point>
+        <x>780751.552</x>
+        <y>6700810.7937</y>
+      </point>
+      <point>
+        <x>780750.1959</x>
+        <y>6700831.9634</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780755.2698</x>
+        <y>6700807.9261</y>
+      </point>
+      <point>
+        <x>780755.0498</x>
+        <y>6700810.9492</y>
+      </point>
+      <point>
+        <x>780753.6955</x>
+        <y>6700832.1176</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="441"/>
+    <successor ref="234"/>
+    <adjacentLeft ref="1593" drivingDir="opposite"/>
+    <adjacentRight ref="1749" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="234">
+    <leftBound>
+      <point>
+        <x>780750.1959</x>
+        <y>6700831.9634</y>
+      </point>
+      <point>
+        <x>780750.188</x>
+        <y>6700832.1666</y>
+      </point>
+      <point>
+        <x>780750.1775</x>
+        <y>6700832.3519</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780753.6955</x>
+        <y>6700832.1176</y>
+      </point>
+      <point>
+        <x>780753.6832</x>
+        <y>6700832.3497</y>
+      </point>
+      <point>
+        <x>780753.6677</x>
+        <y>6700832.6261</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1748"/>
+    <successor ref="1594"/>
+    <adjacentLeft ref="233" drivingDir="opposite"/>
+    <adjacentRight ref="235" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1138"/>
+  </lanelet>
+  <lanelet id="1592">
+    <leftBound>
+      <point>
+        <x>780750.1959</x>
+        <y>6700831.9634</y>
+      </point>
+      <point>
+        <x>780750.2304</x>
+        <y>6700831.5561</y>
+      </point>
+      <point>
+        <x>780750.7014</x>
+        <y>6700830.4638</y>
+      </point>
+      <point>
+        <x>780751.7486</x>
+        <y>6700829.0133</y>
+      </point>
+      <point>
+        <x>780753.786</x>
+        <y>6700826.9668</y>
+      </point>
+      <point>
+        <x>780756.88</x>
+        <y>6700824.4836</y>
+      </point>
+      <point>
+        <x>780761.4769</x>
+        <y>6700821.3658</y>
+      </point>
+      <point>
+        <x>780766.1343</x>
+        <y>6700818.5549</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780746.7158</x>
+        <y>6700831.6463</y>
+      </point>
+      <point>
+        <x>780747.0584</x>
+        <y>6700830.0768</y>
+      </point>
+      <point>
+        <x>780747.8864</x>
+        <y>6700828.3838</y>
+      </point>
+      <point>
+        <x>780749.2772</x>
+        <y>6700826.535</y>
+      </point>
+      <point>
+        <x>780751.5991</x>
+        <y>6700824.2341</y>
+      </point>
+      <point>
+        <x>780754.9167</x>
+        <y>6700821.5862</y>
+      </point>
+      <point>
+        <x>780759.6688</x>
+        <y>6700818.369</y>
+      </point>
+      <point>
+        <x>780764.4088</x>
+        <y>6700815.5107</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="233"/>
+    <successor ref="343"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1593">
+    <leftBound>
+      <point>
+        <x>780750.1959</x>
+        <y>6700831.9634</y>
+      </point>
+      <point>
+        <x>780751.552</x>
+        <y>6700810.7937</y>
+      </point>
+      <point>
+        <x>780751.7781</x>
+        <y>6700807.6813</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780746.7158</x>
+        <y>6700831.6463</y>
+      </point>
+      <point>
+        <x>780748.0612</x>
+        <y>6700810.5399</y>
+      </point>
+      <point>
+        <x>780748.2904</x>
+        <y>6700807.3949</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="233"/>
+    <successor ref="440"/>
+    <adjacentLeft ref="1748" drivingDir="opposite"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="233">
+    <leftBound>
+      <point>
+        <x>780750.1775</x>
+        <y>6700832.3519</y>
+      </point>
+      <point>
+        <x>780750.188</x>
+        <y>6700832.1666</y>
+      </point>
+      <point>
+        <x>780750.1959</x>
+        <y>6700831.9634</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780746.6784</x>
+        <y>6700832.3083</y>
+      </point>
+      <point>
+        <x>780746.6928</x>
+        <y>6700831.9835</y>
+      </point>
+      <point>
+        <x>780746.7158</x>
+        <y>6700831.6463</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1520"/>
+    <predecessor ref="2249"/>
+    <successor ref="1592"/>
+    <successor ref="1593"/>
+    <adjacentLeft ref="234" drivingDir="opposite"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="2088">
+    <leftBound>
+      <point>
+        <x>780741.4026</x>
+        <y>6700834.74</y>
+      </point>
+      <point>
+        <x>780745.7452</x>
+        <y>6700832.452</y>
+      </point>
+      <point>
+        <x>780748.4863</x>
+        <y>6700831.2661</y>
+      </point>
+      <point>
+        <x>780750.6274</x>
+        <y>6700830.5811</y>
+      </point>
+      <point>
+        <x>780752.0818</x>
+        <y>6700830.3329</y>
+      </point>
+      <point>
+        <x>780752.8809</x>
+        <y>6700830.3588</y>
+      </point>
+      <point>
+        <x>780753.0795</x>
+        <y>6700830.3776</y>
+      </point>
+      <point>
+        <x>780753.2429</x>
+        <y>6700830.4161</y>
+      </point>
+      <point>
+        <x>780753.4112</x>
+        <y>6700830.5496</y>
+      </point>
+      <point>
+        <x>780753.5369</x>
+        <y>6700830.6834</y>
+      </point>
+      <point>
+        <x>780753.7034</x>
+        <y>6700831.648</y>
+      </point>
+      <point>
+        <x>780753.6955</x>
+        <y>6700832.1176</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780739.6983</x>
+        <y>6700831.6834</y>
+      </point>
+      <point>
+        <x>780744.3661</x>
+        <y>6700829.2351</y>
+      </point>
+      <point>
+        <x>780747.4553</x>
+        <y>6700827.9214</y>
+      </point>
+      <point>
+        <x>780750.1618</x>
+        <y>6700827.1122</y>
+      </point>
+      <point>
+        <x>780752.4734</x>
+        <y>6700826.8548</y>
+      </point>
+      <point>
+        <x>780754.1875</x>
+        <y>6700827.1118</y>
+      </point>
+      <point>
+        <x>780755.1637</x>
+        <y>6700827.5658</y>
+      </point>
+      <point>
+        <x>780756.0152</x>
+        <y>6700828.2796</y>
+      </point>
+      <point>
+        <x>780756.6176</x>
+        <y>6700829.1463</y>
+      </point>
+      <point>
+        <x>780756.9993</x>
+        <y>6700830.1717</y>
+      </point>
+      <point>
+        <x>780757.2028</x>
+        <y>6700831.7103</y>
+      </point>
+      <point>
+        <x>780757.1919</x>
+        <y>6700832.2672</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="872"/>
+    <successor ref="235"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1520">
+    <leftBound>
+      <point>
+        <x>780761.8628</x>
+        <y>6700830.5296</y>
+      </point>
+      <point>
+        <x>780757.9543</x>
+        <y>6700833.2074</y>
+      </point>
+      <point>
+        <x>780755.0658</x>
+        <y>6700834.8118</y>
+      </point>
+      <point>
+        <x>780753.346</x>
+        <y>6700835.5104</y>
+      </point>
+      <point>
+        <x>780752.2418</x>
+        <y>6700835.7872</y>
+      </point>
+      <point>
+        <x>780751.8077</x>
+        <y>6700835.839</y>
+      </point>
+      <point>
+        <x>780751.456</x>
+        <y>6700835.8464</y>
+      </point>
+      <point>
+        <x>780751.189</x>
+        <y>6700835.8266</y>
+      </point>
+      <point>
+        <x>780750.9822</x>
+        <y>6700835.79</y>
+      </point>
+      <point>
+        <x>780750.7392</x>
+        <y>6700835.5871</y>
+      </point>
+      <point>
+        <x>780750.5586</x>
+        <y>6700835.3745</y>
+      </point>
+      <point>
+        <x>780750.252</x>
+        <y>6700834.4088</y>
+      </point>
+      <point>
+        <x>780750.1775</x>
+        <y>6700832.3519</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780763.9006</x>
+        <y>6700833.3755</y>
+      </point>
+      <point>
+        <x>780759.6407</x>
+        <y>6700836.2744</y>
+      </point>
+      <point>
+        <x>780756.3494</x>
+        <y>6700838.068</y>
+      </point>
+      <point>
+        <x>780754.1339</x>
+        <y>6700838.9206</y>
+      </point>
+      <point>
+        <x>780752.4916</x>
+        <y>6700839.2783</y>
+      </point>
+      <point>
+        <x>780751.5197</x>
+        <y>6700839.3271</y>
+      </point>
+      <point>
+        <x>780750.4674</x>
+        <y>6700839.2038</y>
+      </point>
+      <point>
+        <x>780749.3862</x>
+        <y>6700838.8266</y>
+      </point>
+      <point>
+        <x>780748.3873</x>
+        <y>6700838.1387</y>
+      </point>
+      <point>
+        <x>780747.6864</x>
+        <y>6700837.2988</y>
+      </point>
+      <point>
+        <x>780747.1789</x>
+        <y>6700836.2842</y>
+      </point>
+      <point>
+        <x>780746.7542</x>
+        <y>6700834.5327</y>
+      </point>
+      <point>
+        <x>780746.6784</x>
+        <y>6700832.3083</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="135"/>
+    <successor ref="233"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="2249">
+    <leftBound>
+      <point>
+        <x>780752.1857</x>
+        <y>6700854.7772</y>
+      </point>
+      <point>
+        <x>780752.2528</x>
+        <y>6700851.4648</y>
+      </point>
+      <point>
+        <x>780751.9506</x>
+        <y>6700847.7743</y>
+      </point>
+      <point>
+        <x>780750.3932</x>
+        <y>6700837.8317</y>
+      </point>
+      <point>
+        <x>780750.1446</x>
+        <y>6700834.4191</y>
+      </point>
+      <point>
+        <x>780750.1775</x>
+        <y>6700832.3519</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780748.6949</x>
+        <y>6700854.5243</y>
+      </point>
+      <point>
+        <x>780748.7641</x>
+        <y>6700851.7459</y>
+      </point>
+      <point>
+        <x>780748.4924</x>
+        <y>6700848.3138</y>
+      </point>
+      <point>
+        <x>780746.9019</x>
+        <y>6700838.0793</y>
+      </point>
+      <point>
+        <x>780746.645</x>
+        <y>6700834.3643</y>
+      </point>
+      <point>
+        <x>780746.6784</x>
+        <y>6700832.3083</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1072"/>
+    <successor ref="233"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1749">
+    <leftBound>
+      <point>
+        <x>780755.2698</x>
+        <y>6700807.9261</y>
+      </point>
+      <point>
+        <x>780755.0498</x>
+        <y>6700810.9492</y>
+      </point>
+      <point>
+        <x>780753.6955</x>
+        <y>6700832.1176</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780758.7604</x>
+        <y>6700808.1823</y>
+      </point>
+      <point>
+        <x>780758.5411</x>
+        <y>6700811.1966</y>
+      </point>
+      <point>
+        <x>780757.1919</x>
+        <y>6700832.2672</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="442"/>
+    <successor ref="235"/>
+    <adjacentLeft ref="1748" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="235">
+    <leftBound>
+      <point>
+        <x>780753.6955</x>
+        <y>6700832.1176</y>
+      </point>
+      <point>
+        <x>780753.6832</x>
+        <y>6700832.3497</y>
+      </point>
+      <point>
+        <x>780753.6677</x>
+        <y>6700832.6261</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780757.1919</x>
+        <y>6700832.2672</y>
+      </point>
+      <point>
+        <x>780757.1784</x>
+        <y>6700832.5329</y>
+      </point>
+      <point>
+        <x>780757.1646</x>
+        <y>6700832.7956</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="2088"/>
+    <predecessor ref="1749"/>
+    <successor ref="1595"/>
+    <adjacentLeft ref="234" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1138"/>
+  </lanelet>
+  <lanelet id="1595">
+    <leftBound>
+      <point>
+        <x>780753.6677</x>
+        <y>6700832.6261</y>
+      </point>
+      <point>
+        <x>780752.5362</x>
+        <y>6700850.2246</y>
+      </point>
+      <point>
+        <x>780752.1857</x>
+        <y>6700854.7772</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780757.1646</x>
+        <y>6700832.7956</y>
+      </point>
+      <point>
+        <x>780756.0259</x>
+        <y>6700850.4929</y>
+      </point>
+      <point>
+        <x>780755.6719</x>
+        <y>6700855.0932</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="235"/>
+    <successor ref="1073"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="2089">
+    <leftBound>
+      <point>
+        <x>780739.6983</x>
+        <y>6700831.6834</y>
+      </point>
+      <point>
+        <x>780745.4317</x>
+        <y>6700828.6617</y>
+      </point>
+      <point>
+        <x>780760.7119</x>
+        <y>6700821.467</y>
+      </point>
+      <point>
+        <x>780766.1343</x>
+        <y>6700818.5549</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780738.0045</x>
+        <y>6700828.6204</y>
+      </point>
+      <point>
+        <x>780743.9412</x>
+        <y>6700825.4949</y>
+      </point>
+      <point>
+        <x>780759.0564</x>
+        <y>6700818.3833</y>
+      </point>
+      <point>
+        <x>780764.4088</x>
+        <y>6700815.5107</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="873"/>
+    <successor ref="343"/>
+    <adjacentRight ref="2091" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1522">
+    <leftBound>
+      <point>
+        <x>780763.9006</x>
+        <y>6700833.3755</y>
+      </point>
+      <point>
+        <x>780759.4884</x>
+        <y>6700836.385</y>
+      </point>
+      <point>
+        <x>780753.8942</x>
+        <y>6700839.6747</y>
+      </point>
+      <point>
+        <x>780741.0122</x>
+        <y>6700846.6753</y>
+      </point>
+      <point>
+        <x>780740.1327</x>
+        <y>6700847.1884</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780765.9986</x>
+        <y>6700836.1751</y>
+      </point>
+      <point>
+        <x>780761.2621</x>
+        <y>6700839.4023</y>
+      </point>
+      <point>
+        <x>780755.5653</x>
+        <y>6700842.75</y>
+      </point>
+      <point>
+        <x>780742.7725</x>
+        <y>6700849.7004</y>
+      </point>
+      <point>
+        <x>780741.8689</x>
+        <y>6700850.225</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="136"/>
+    <successor ref="339"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="2091">
+    <leftBound>
+      <point>
+        <x>780738.0045</x>
+        <y>6700828.6204</y>
+      </point>
+      <point>
+        <x>780743.9412</x>
+        <y>6700825.4949</y>
+      </point>
+      <point>
+        <x>780759.0564</x>
+        <y>6700818.3833</y>
+      </point>
+      <point>
+        <x>780764.4088</x>
+        <y>6700815.5107</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780736.2305</x>
+        <y>6700825.6038</y>
+      </point>
+      <point>
+        <x>780742.2017</x>
+        <y>6700822.4572</y>
+      </point>
+      <point>
+        <x>780757.2928</x>
+        <y>6700815.3589</y>
+      </point>
+      <point>
+        <x>780762.6628</x>
+        <y>6700812.4772</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="874"/>
+    <successor ref="344"/>
+    <adjacentLeft ref="2089" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="872">
+    <leftBound>
+      <point>
+        <x>780730.0099</x>
+        <y>6700841.2187</y>
+      </point>
+      <point>
+        <x>780735.7172</x>
+        <y>6700837.9734</y>
+      </point>
+      <point>
+        <x>780741.4026</x>
+        <y>6700834.74</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780728.2719</x>
+        <y>6700838.1808</y>
+      </point>
+      <point>
+        <x>780733.9871</x>
+        <y>6700834.9309</y>
+      </point>
+      <point>
+        <x>780739.6983</x>
+        <y>6700831.6834</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="2085"/>
+    <successor ref="2088"/>
+    <adjacentRight ref="873" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1269"/>
+  </lanelet>
+  <lanelet id="135">
+    <leftBound>
+      <point>
+        <x>780769.1061</x>
+        <y>6700825.1849</y>
+      </point>
+      <point>
+        <x>780765.4718</x>
+        <y>6700827.8662</y>
+      </point>
+      <point>
+        <x>780761.8628</x>
+        <y>6700830.5296</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780771.1859</x>
+        <y>6700827.9999</y>
+      </point>
+      <point>
+        <x>780767.5498</x>
+        <y>6700830.6826</y>
+      </point>
+      <point>
+        <x>780763.9006</x>
+        <y>6700833.3755</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1518"/>
+    <successor ref="1520"/>
+    <adjacentRight ref="136" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1109"/>
+  </lanelet>
+  <lanelet id="1521">
+    <leftBound>
+      <point>
+        <x>780763.9006</x>
+        <y>6700833.3755</y>
+      </point>
+      <point>
+        <x>780761.2577</x>
+        <y>6700835.5561</y>
+      </point>
+      <point>
+        <x>780758.913</x>
+        <y>6700837.9764</y>
+      </point>
+      <point>
+        <x>780756.8691</x>
+        <y>6700840.6676</y>
+      </point>
+      <point>
+        <x>780755.1783</x>
+        <y>6700843.5912</y>
+      </point>
+      <point>
+        <x>780753.8655</x>
+        <y>6700846.6919</y>
+      </point>
+      <point>
+        <x>780752.9308</x>
+        <y>6700849.909</y>
+      </point>
+      <point>
+        <x>780752.3545</x>
+        <y>6700853.1496</y>
+      </point>
+      <point>
+        <x>780752.1857</x>
+        <y>6700854.7772</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780765.9986</x>
+        <y>6700836.1751</y>
+      </point>
+      <point>
+        <x>780763.7625</x>
+        <y>6700838.0007</y>
+      </point>
+      <point>
+        <x>780761.6917</x>
+        <y>6700840.1046</y>
+      </point>
+      <point>
+        <x>780759.8919</x>
+        <y>6700842.4318</y>
+      </point>
+      <point>
+        <x>780758.3964</x>
+        <y>6700844.9675</y>
+      </point>
+      <point>
+        <x>780757.2235</x>
+        <y>6700847.6788</y>
+      </point>
+      <point>
+        <x>780756.3758</x>
+        <y>6700850.5269</y>
+      </point>
+      <point>
+        <x>780755.8359</x>
+        <y>6700853.5094</y>
+      </point>
+      <point>
+        <x>780755.6719</x>
+        <y>6700855.0932</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="136"/>
+    <successor ref="1073"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="873">
+    <leftBound>
+      <point>
+        <x>780728.2719</x>
+        <y>6700838.1808</y>
+      </point>
+      <point>
+        <x>780733.9871</x>
+        <y>6700834.9309</y>
+      </point>
+      <point>
+        <x>780739.6983</x>
+        <y>6700831.6834</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780726.5418</x>
+        <y>6700835.1383</y>
+      </point>
+      <point>
+        <x>780732.257</x>
+        <y>6700831.8884</y>
+      </point>
+      <point>
+        <x>780738.0045</x>
+        <y>6700828.6204</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="2086"/>
+    <successor ref="2089"/>
+    <adjacentLeft ref="872" drivingDir="same"/>
+    <adjacentRight ref="874" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1269"/>
+  </lanelet>
+  <lanelet id="136">
+    <leftBound>
+      <point>
+        <x>780771.1859</x>
+        <y>6700827.9999</y>
+      </point>
+      <point>
+        <x>780767.5498</x>
+        <y>6700830.6826</y>
+      </point>
+      <point>
+        <x>780763.9006</x>
+        <y>6700833.3755</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780773.2637</x>
+        <y>6700830.8165</y>
+      </point>
+      <point>
+        <x>780769.6277</x>
+        <y>6700833.499</y>
+      </point>
+      <point>
+        <x>780765.9986</x>
+        <y>6700836.1751</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1519"/>
+    <successor ref="1521"/>
+    <successor ref="1522"/>
+    <adjacentLeft ref="135" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1109"/>
+  </lanelet>
+  <lanelet id="2090">
+    <leftBound>
+      <point>
+        <x>780738.0045</x>
+        <y>6700828.6204</y>
+      </point>
+      <point>
+        <x>780740.888</x>
+        <y>6700826.7824</y>
+      </point>
+      <point>
+        <x>780743.5386</x>
+        <y>6700824.6717</y>
+      </point>
+      <point>
+        <x>780745.5623</x>
+        <y>6700822.6539</y>
+      </point>
+      <point>
+        <x>780747.3548</x>
+        <y>6700820.4125</y>
+      </point>
+      <point>
+        <x>780748.8706</x>
+        <y>6700817.9699</y>
+      </point>
+      <point>
+        <x>780750.0773</x>
+        <y>6700815.3646</y>
+      </point>
+      <point>
+        <x>780750.9619</x>
+        <y>6700812.6455</y>
+      </point>
+      <point>
+        <x>780751.5312</x>
+        <y>6700809.8782</y>
+      </point>
+      <point>
+        <x>780751.7781</x>
+        <y>6700807.6813</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780736.2305</x>
+        <y>6700825.6038</y>
+      </point>
+      <point>
+        <x>780738.7164</x>
+        <y>6700824.0375</y>
+      </point>
+      <point>
+        <x>780741.0768</x>
+        <y>6700822.1838</y>
+      </point>
+      <point>
+        <x>780742.8383</x>
+        <y>6700820.4561</y>
+      </point>
+      <point>
+        <x>780744.3892</x>
+        <y>6700818.5536</y>
+      </point>
+      <point>
+        <x>780745.7012</x>
+        <y>6700816.485</y>
+      </point>
+      <point>
+        <x>780746.7533</x>
+        <y>6700814.269</y>
+      </point>
+      <point>
+        <x>780747.5356</x>
+        <y>6700811.931</y>
+      </point>
+      <point>
+        <x>780748.0533</x>
+        <y>6700809.4853</y>
+      </point>
+      <point>
+        <x>780748.2904</x>
+        <y>6700807.3949</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="874"/>
+    <successor ref="440"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="874">
+    <leftBound>
+      <point>
+        <x>780726.5418</x>
+        <y>6700835.1383</y>
+      </point>
+      <point>
+        <x>780732.257</x>
+        <y>6700831.8884</y>
+      </point>
+      <point>
+        <x>780738.0045</x>
+        <y>6700828.6204</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780724.8125</x>
+        <y>6700832.0953</y>
+      </point>
+      <point>
+        <x>780730.527</x>
+        <y>6700828.8459</y>
+      </point>
+      <point>
+        <x>780736.2305</x>
+        <y>6700825.6038</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="2087"/>
+    <successor ref="2090"/>
+    <successor ref="2091"/>
+    <adjacentLeft ref="873" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1269"/>
+  </lanelet>
+  <lanelet id="2248">
+    <leftBound>
+      <point>
+        <x>780748.6949</x>
+        <y>6700854.5243</y>
+      </point>
+      <point>
+        <x>780748.7198</x>
+        <y>6700851.2687</y>
+      </point>
+      <point>
+        <x>780748.4675</x>
+        <y>6700849.6031</y>
+      </point>
+      <point>
+        <x>780748.1762</x>
+        <y>6700848.6662</y>
+      </point>
+      <point>
+        <x>780747.687</x>
+        <y>6700847.6971</y>
+      </point>
+      <point>
+        <x>780746.8234</x>
+        <y>6700846.7135</y>
+      </point>
+      <point>
+        <x>780745.7257</x>
+        <y>6700846.0897</y>
+      </point>
+      <point>
+        <x>780744.5598</x>
+        <y>6700845.8364</y>
+      </point>
+      <point>
+        <x>780743.3852</x>
+        <y>6700845.9044</y>
+      </point>
+      <point>
+        <x>780741.6876</x>
+        <y>6700846.4086</y>
+      </point>
+      <point>
+        <x>780740.1327</x>
+        <y>6700847.1884</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780745.2031</x>
+        <y>6700854.3105</y>
+      </point>
+      <point>
+        <x>780745.254</x>
+        <y>6700851.7571</y>
+      </point>
+      <point>
+        <x>780745.105</x>
+        <y>6700850.5747</y>
+      </point>
+      <point>
+        <x>780744.9972</x>
+        <y>6700850.1304</y>
+      </point>
+      <point>
+        <x>780744.8857</x>
+        <y>6700849.7952</y>
+      </point>
+      <point>
+        <x>780744.8891</x>
+        <y>6700849.6304</y>
+      </point>
+      <point>
+        <x>780744.7948</x>
+        <y>6700849.4637</y>
+      </point>
+      <point>
+        <x>780744.5812</x>
+        <y>6700849.3364</y>
+      </point>
+      <point>
+        <x>780744.3205</x>
+        <y>6700849.2771</y>
+      </point>
+      <point>
+        <x>780743.2497</x>
+        <y>6700849.5407</y>
+      </point>
+      <point>
+        <x>780741.8689</x>
+        <y>6700850.225</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1071"/>
+    <successor ref="339"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1518">
+    <leftBound>
+      <point>
+        <x>780776.1023</x>
+        <y>6700820.01</y>
+      </point>
+      <point>
+        <x>780772.6045</x>
+        <y>6700822.5972</y>
+      </point>
+      <point>
+        <x>780769.1061</x>
+        <y>6700825.1849</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780778.1864</x>
+        <y>6700822.8218</y>
+      </point>
+      <point>
+        <x>780774.6859</x>
+        <y>6700825.4111</y>
+      </point>
+      <point>
+        <x>780771.1859</x>
+        <y>6700827.9999</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="132"/>
+    <successor ref="135"/>
+    <adjacentRight ref="1519" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1519">
+    <leftBound>
+      <point>
+        <x>780778.1864</x>
+        <y>6700822.8218</y>
+      </point>
+      <point>
+        <x>780774.6859</x>
+        <y>6700825.4111</y>
+      </point>
+      <point>
+        <x>780771.1859</x>
+        <y>6700827.9999</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780780.274</x>
+        <y>6700825.6311</y>
+      </point>
+      <point>
+        <x>780776.7685</x>
+        <y>6700828.224</y>
+      </point>
+      <point>
+        <x>780773.2637</x>
+        <y>6700830.8165</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="133"/>
+    <successor ref="136"/>
+    <adjacentLeft ref="1518" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="339">
+    <leftBound>
+      <point>
+        <x>780740.1327</x>
+        <y>6700847.1884</y>
+      </point>
+      <point>
+        <x>780736.4337</x>
+        <y>6700849.3597</y>
+      </point>
+      <point>
+        <x>780732.7715</x>
+        <y>6700851.5111</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780741.8689</x>
+        <y>6700850.225</y>
+      </point>
+      <point>
+        <x>780738.2063</x>
+        <y>6700852.3776</y>
+      </point>
+      <point>
+        <x>780734.507</x>
+        <y>6700854.5502</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="2248"/>
+    <predecessor ref="1522"/>
+    <predecessor ref="1594"/>
+    <successor ref="1674"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1161"/>
+  </lanelet>
+  <lanelet id="343">
+    <leftBound>
+      <point>
+        <x>780766.1343</x>
+        <y>6700818.5549</y>
+      </point>
+      <point>
+        <x>780767.025</x>
+        <y>6700818.0408</y>
+      </point>
+      <point>
+        <x>780767.8799</x>
+        <y>6700817.5461</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780764.4088</x>
+        <y>6700815.5107</y>
+      </point>
+      <point>
+        <x>780765.2741</x>
+        <y>6700815.0102</y>
+      </point>
+      <point>
+        <x>780766.1938</x>
+        <y>6700814.4797</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1592"/>
+    <predecessor ref="2089"/>
+    <successor ref="346"/>
+    <adjacentRight ref="344" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1162"/>
+  </lanelet>
+  <lanelet id="344">
+    <leftBound>
+      <point>
+        <x>780764.4088</x>
+        <y>6700815.5107</y>
+      </point>
+      <point>
+        <x>780765.2741</x>
+        <y>6700815.0102</y>
+      </point>
+      <point>
+        <x>780766.1938</x>
+        <y>6700814.4797</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780762.6628</x>
+        <y>6700812.4772</y>
+      </point>
+      <point>
+        <x>780763.5232</x>
+        <y>6700811.9796</y>
+      </point>
+      <point>
+        <x>780764.4378</x>
+        <y>6700811.452</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="2091"/>
+    <successor ref="347"/>
+    <adjacentLeft ref="343" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1162"/>
+  </lanelet>
+  <lanelet id="346">
+    <leftBound>
+      <point>
+        <x>780767.8799</x>
+        <y>6700817.5461</y>
+      </point>
+      <point>
+        <x>780771.5898</x>
+        <y>6700815.5829</y>
+      </point>
+      <point>
+        <x>780774.5841</x>
+        <y>6700814.305</y>
+      </point>
+      <point>
+        <x>780776.8591</x>
+        <y>6700813.5601</y>
+      </point>
+      <point>
+        <x>780776.8591</x>
+        <y>6700813.5601</y>
+      </point>
+      <point>
+        <x>780777.0678</x>
+        <y>6700813.5026</y>
+      </point>
+      <point>
+        <x>780777.3544</x>
+        <y>6700813.4215</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780766.1938</x>
+        <y>6700814.4797</y>
+      </point>
+      <point>
+        <x>780770.2222</x>
+        <y>6700812.3612</y>
+      </point>
+      <point>
+        <x>780773.4961</x>
+        <y>6700810.9784</y>
+      </point>
+      <point>
+        <x>780775.837</x>
+        <y>6700810.2135</y>
+      </point>
+      <point>
+        <x>780775.837</x>
+        <y>6700810.2135</y>
+      </point>
+      <point>
+        <x>780776.1263</x>
+        <y>6700810.1317</y>
+      </point>
+      <point>
+        <x>780776.3577</x>
+        <y>6700810.0675</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="343"/>
+    <successor ref="1678"/>
+    <adjacentRight ref="347" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1162"/>
+  </lanelet>
+  <lanelet id="347">
+    <leftBound>
+      <point>
+        <x>780766.1938</x>
+        <y>6700814.4797</y>
+      </point>
+      <point>
+        <x>780770.2222</x>
+        <y>6700812.3612</y>
+      </point>
+      <point>
+        <x>780773.4961</x>
+        <y>6700810.9784</y>
+      </point>
+      <point>
+        <x>780775.837</x>
+        <y>6700810.2135</y>
+      </point>
+      <point>
+        <x>780775.837</x>
+        <y>6700810.2135</y>
+      </point>
+      <point>
+        <x>780776.1263</x>
+        <y>6700810.1317</y>
+      </point>
+      <point>
+        <x>780776.3577</x>
+        <y>6700810.0675</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780764.4378</x>
+        <y>6700811.452</y>
+      </point>
+      <point>
+        <x>780768.8109</x>
+        <y>6700809.1573</y>
+      </point>
+      <point>
+        <x>780772.3564</x>
+        <y>6700807.6689</y>
+      </point>
+      <point>
+        <x>780774.9038</x>
+        <y>6700806.84</y>
+      </point>
+      <point>
+        <x>780774.9038</x>
+        <y>6700806.84</y>
+      </point>
+      <point>
+        <x>780775.1847</x>
+        <y>6700806.7607</y>
+      </point>
+      <point>
+        <x>780775.4167</x>
+        <y>6700806.696</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="344"/>
+    <successor ref="1679"/>
+    <adjacentLeft ref="346" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1162"/>
+  </lanelet>
+  <lanelet id="1072">
+    <leftBound>
+      <point>
+        <x>780751.9464</x>
+        <y>6700857.8079</y>
+      </point>
+      <point>
+        <x>780752.0647</x>
+        <y>6700856.3126</y>
+      </point>
+      <point>
+        <x>780752.1857</x>
+        <y>6700854.7772</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780748.4573</x>
+        <y>6700857.5317</y>
+      </point>
+      <point>
+        <x>780748.5756</x>
+        <y>6700856.0367</y>
+      </point>
+      <point>
+        <x>780748.6949</x>
+        <y>6700854.5243</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1681"/>
+    <successor ref="2249"/>
+    <adjacentLeft ref="1073" drivingDir="opposite"/>
+    <adjacentRight ref="1071" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1071">
+    <leftBound>
+      <point>
+        <x>780748.4573</x>
+        <y>6700857.5317</y>
+      </point>
+      <point>
+        <x>780748.5756</x>
+        <y>6700856.0367</y>
+      </point>
+      <point>
+        <x>780748.6949</x>
+        <y>6700854.5243</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780744.9664</x>
+        <y>6700857.2795</y>
+      </point>
+      <point>
+        <x>780745.0865</x>
+        <y>6700855.7607</y>
+      </point>
+      <point>
+        <x>780745.2031</x>
+        <y>6700854.3105</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1680"/>
+    <successor ref="2248"/>
+    <adjacentLeft ref="1072" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1073">
+    <leftBound>
+      <point>
+        <x>780752.1857</x>
+        <y>6700854.7772</y>
+      </point>
+      <point>
+        <x>780752.0647</x>
+        <y>6700856.3126</y>
+      </point>
+      <point>
+        <x>780751.9464</x>
+        <y>6700857.8079</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780755.6719</x>
+        <y>6700855.0932</y>
+      </point>
+      <point>
+        <x>780755.5538</x>
+        <y>6700856.5886</y>
+      </point>
+      <point>
+        <x>780755.4353</x>
+        <y>6700858.0862</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1521"/>
+    <predecessor ref="1595"/>
+    <successor ref="2250"/>
+    <adjacentLeft ref="1072" drivingDir="opposite"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1315"/>
+  </lanelet>
+  <lanelet id="2085">
+    <leftBound>
+      <point>
+        <x>780723.3257</x>
+        <y>6700845.062</y>
+      </point>
+      <point>
+        <x>780726.6662</x>
+        <y>6700843.1413</y>
+      </point>
+      <point>
+        <x>780730.0099</x>
+        <y>6700841.2187</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780721.5689</x>
+        <y>6700842.0349</y>
+      </point>
+      <point>
+        <x>780724.9216</x>
+        <y>6700840.1071</y>
+      </point>
+      <point>
+        <x>780728.2719</x>
+        <y>6700838.1808</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="868"/>
+    <successor ref="872"/>
+    <adjacentRight ref="2086" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="441">
+    <leftBound>
+      <point>
+        <x>780752.7758</x>
+        <y>6700793.5868</y>
+      </point>
+      <point>
+        <x>780752.2773</x>
+        <y>6700800.6321</y>
+      </point>
+      <point>
+        <x>780751.7781</x>
+        <y>6700807.6813</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780756.268</x>
+        <y>6700793.8208</y>
+      </point>
+      <point>
+        <x>780755.7686</x>
+        <y>6700800.8774</y>
+      </point>
+      <point>
+        <x>780755.2698</x>
+        <y>6700807.9261</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1756"/>
+    <successor ref="1748"/>
+    <adjacentLeft ref="440" drivingDir="opposite"/>
+    <adjacentRight ref="442" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1185"/>
+  </lanelet>
+  <lanelet id="2086">
+    <leftBound>
+      <point>
+        <x>780721.5689</x>
+        <y>6700842.0349</y>
+      </point>
+      <point>
+        <x>780724.9216</x>
+        <y>6700840.1071</y>
+      </point>
+      <point>
+        <x>780728.2719</x>
+        <y>6700838.1808</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780719.7972</x>
+        <y>6700839.0164</y>
+      </point>
+      <point>
+        <x>780723.1708</x>
+        <y>6700837.0766</y>
+      </point>
+      <point>
+        <x>780726.5418</x>
+        <y>6700835.1383</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="869"/>
+    <successor ref="873"/>
+    <adjacentLeft ref="2085" drivingDir="same"/>
+    <adjacentRight ref="2087" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="440">
+    <leftBound>
+      <point>
+        <x>780751.7781</x>
+        <y>6700807.6813</y>
+      </point>
+      <point>
+        <x>780752.2773</x>
+        <y>6700800.6321</y>
+      </point>
+      <point>
+        <x>780752.7758</x>
+        <y>6700793.5868</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780748.2904</x>
+        <y>6700807.3949</y>
+      </point>
+      <point>
+        <x>780748.786</x>
+        <y>6700800.385</y>
+      </point>
+      <point>
+        <x>780749.2833</x>
+        <y>6700793.3581</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1593"/>
+    <predecessor ref="2090"/>
+    <successor ref="1747"/>
+    <adjacentLeft ref="441" drivingDir="opposite"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="442">
+    <leftBound>
+      <point>
+        <x>780756.268</x>
+        <y>6700793.8208</y>
+      </point>
+      <point>
+        <x>780755.7686</x>
+        <y>6700800.8774</y>
+      </point>
+      <point>
+        <x>780755.2698</x>
+        <y>6700807.9261</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780759.7601</x>
+        <y>6700794.0564</y>
+      </point>
+      <point>
+        <x>780759.26</x>
+        <y>6700801.1227</y>
+      </point>
+      <point>
+        <x>780758.7604</x>
+        <y>6700808.1823</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1757"/>
+    <successor ref="1749"/>
+    <adjacentLeft ref="441" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1185"/>
+  </lanelet>
+  <lanelet id="1681">
+    <leftBound>
+      <point>
+        <x>780751.4104</x>
+        <y>6700865.8131</y>
+      </point>
+      <point>
+        <x>780751.6781</x>
+        <y>6700861.8191</y>
+      </point>
+      <point>
+        <x>780751.9464</x>
+        <y>6700857.8079</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780747.912</x>
+        <y>6700865.707</y>
+      </point>
+      <point>
+        <x>780748.1843</x>
+        <y>6700861.6277</y>
+      </point>
+      <point>
+        <x>780748.4573</x>
+        <y>6700857.5317</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="350"/>
+    <successor ref="1072"/>
+    <adjacentLeft ref="2250" drivingDir="opposite"/>
+    <adjacentRight ref="1680" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="2087">
+    <leftBound>
+      <point>
+        <x>780719.7972</x>
+        <y>6700839.0164</y>
+      </point>
+      <point>
+        <x>780723.1708</x>
+        <y>6700837.0766</y>
+      </point>
+      <point>
+        <x>780726.5418</x>
+        <y>6700835.1383</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780718.0242</x>
+        <y>6700835.9987</y>
+      </point>
+      <point>
+        <x>780721.4199</x>
+        <y>6700834.0461</y>
+      </point>
+      <point>
+        <x>780724.8125</x>
+        <y>6700832.0953</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="870"/>
+    <successor ref="874"/>
+    <adjacentLeft ref="2086" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1680">
+    <leftBound>
+      <point>
+        <x>780747.912</x>
+        <y>6700865.707</y>
+      </point>
+      <point>
+        <x>780748.1843</x>
+        <y>6700861.6277</y>
+      </point>
+      <point>
+        <x>780748.4573</x>
+        <y>6700857.5317</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780744.417</x>
+        <y>6700865.5313</y>
+      </point>
+      <point>
+        <x>780744.6921</x>
+        <y>6700861.395</y>
+      </point>
+      <point>
+        <x>780744.9664</x>
+        <y>6700857.2795</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="349"/>
+    <successor ref="1071"/>
+    <adjacentLeft ref="1681" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="2250">
+    <leftBound>
+      <point>
+        <x>780751.9464</x>
+        <y>6700857.8079</y>
+      </point>
+      <point>
+        <x>780751.6781</x>
+        <y>6700861.8191</y>
+      </point>
+      <point>
+        <x>780751.4104</x>
+        <y>6700865.8131</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780755.4353</x>
+        <y>6700858.0862</y>
+      </point>
+      <point>
+        <x>780755.1718</x>
+        <y>6700862.0104</y>
+      </point>
+      <point>
+        <x>780754.9091</x>
+        <y>6700865.9128</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1073"/>
+    <successor ref="351"/>
+    <adjacentLeft ref="1681" drivingDir="opposite"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="132">
+    <leftBound>
+      <point>
+        <x>780776.489</x>
+        <y>6700819.7244</y>
+      </point>
+      <point>
+        <x>780776.3142</x>
+        <y>6700819.8525</y>
+      </point>
+      <point>
+        <x>780776.1023</x>
+        <y>6700820.01</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780778.6612</x>
+        <y>6700822.467</y>
+      </point>
+      <point>
+        <x>780778.4015</x>
+        <y>6700822.662</y>
+      </point>
+      <point>
+        <x>780778.1864</x>
+        <y>6700822.8218</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1516"/>
+    <successor ref="1518"/>
+    <adjacentRight ref="133" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1109"/>
+  </lanelet>
+  <lanelet id="1674">
+    <leftBound>
+      <point>
+        <x>780732.7715</x>
+        <y>6700851.5111</y>
+      </point>
+      <point>
+        <x>780726.2214</x>
+        <y>6700855.1468</y>
+      </point>
+      <point>
+        <x>780725.353</x>
+        <y>6700855.5942</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780734.507</x>
+        <y>6700854.5502</y>
+      </point>
+      <point>
+        <x>780727.8244</x>
+        <y>6700858.2581</y>
+      </point>
+      <point>
+        <x>780726.9498</x>
+        <y>6700858.7087</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="339"/>
+    <successor ref="341"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="133">
+    <leftBound>
+      <point>
+        <x>780778.6612</x>
+        <y>6700822.467</y>
+      </point>
+      <point>
+        <x>780778.4015</x>
+        <y>6700822.662</y>
+      </point>
+      <point>
+        <x>780778.1864</x>
+        <y>6700822.8218</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780780.7395</x>
+        <y>6700825.2836</y>
+      </point>
+      <point>
+        <x>780780.4889</x>
+        <y>6700825.4714</y>
+      </point>
+      <point>
+        <x>780780.274</x>
+        <y>6700825.6311</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1517"/>
+    <successor ref="1519"/>
+    <adjacentLeft ref="132" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1109"/>
+  </lanelet>
+  <lanelet id="1516">
+    <leftBound>
+      <point>
+        <x>780780.5897</x>
+        <y>6700815.8971</y>
+      </point>
+      <point>
+        <x>780778.3278</x>
+        <y>6700818.1892</y>
+      </point>
+      <point>
+        <x>780776.489</x>
+        <y>6700819.7244</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780783.1211</x>
+        <y>6700818.3129</y>
+      </point>
+      <point>
+        <x>780780.5694</x>
+        <y>6700820.8772</y>
+      </point>
+      <point>
+        <x>780778.6612</x>
+        <y>6700822.467</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="129"/>
+    <successor ref="132"/>
+    <adjacentRight ref="1517" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1517">
+    <leftBound>
+      <point>
+        <x>780783.1211</x>
+        <y>6700818.3129</y>
+      </point>
+      <point>
+        <x>780780.5694</x>
+        <y>6700820.8772</y>
+      </point>
+      <point>
+        <x>780778.6612</x>
+        <y>6700822.467</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780785.7125</x>
+        <y>6700820.6657</y>
+      </point>
+      <point>
+        <x>780782.8734</x>
+        <y>6700823.5127</y>
+      </point>
+      <point>
+        <x>780780.7395</x>
+        <y>6700825.2836</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="130"/>
+    <successor ref="133"/>
+    <adjacentLeft ref="1516" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="868">
+    <leftBound>
+      <point>
+        <x>780722.8435</x>
+        <y>6700845.3447</y>
+      </point>
+      <point>
+        <x>780723.0981</x>
+        <y>6700845.1956</y>
+      </point>
+      <point>
+        <x>780723.3257</x>
+        <y>6700845.062</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780721.1165</x>
+        <y>6700842.3008</y>
+      </point>
+      <point>
+        <x>780721.3265</x>
+        <y>6700842.1771</y>
+      </point>
+      <point>
+        <x>780721.5689</x>
+        <y>6700842.0349</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="2092"/>
+    <successor ref="2085"/>
+    <adjacentRight ref="869" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1269"/>
+  </lanelet>
+  <lanelet id="869">
+    <leftBound>
+      <point>
+        <x>780721.1165</x>
+        <y>6700842.3008</y>
+      </point>
+      <point>
+        <x>780721.3265</x>
+        <y>6700842.1771</y>
+      </point>
+      <point>
+        <x>780721.5689</x>
+        <y>6700842.0349</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780719.3434</x>
+        <y>6700839.2831</y>
+      </point>
+      <point>
+        <x>780719.5548</x>
+        <y>6700839.1586</y>
+      </point>
+      <point>
+        <x>780719.7972</x>
+        <y>6700839.0164</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="2093"/>
+    <successor ref="2086"/>
+    <adjacentLeft ref="868" drivingDir="same"/>
+    <adjacentRight ref="870" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1269"/>
+  </lanelet>
+  <lanelet id="2092">
+    <leftBound>
+      <point>
+        <x>780715.067</x>
+        <y>6700849.2248</y>
+      </point>
+      <point>
+        <x>780721.4166</x>
+        <y>6700846.1321</y>
+      </point>
+      <point>
+        <x>780722.8435</x>
+        <y>6700845.3447</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780713.5558</x>
+        <y>6700846.0679</y>
+      </point>
+      <point>
+        <x>780719.7262</x>
+        <y>6700843.0674</y>
+      </point>
+      <point>
+        <x>780721.1165</x>
+        <y>6700842.3008</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="876"/>
+    <successor ref="868"/>
+    <adjacentRight ref="2093" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1678">
+    <leftBound>
+      <point>
+        <x>780777.3544</x>
+        <y>6700813.4215</y>
+      </point>
+      <point>
+        <x>780780.8563</x>
+        <y>6700812.2488</y>
+      </point>
+      <point>
+        <x>780785.1022</x>
+        <y>6700810.4124</y>
+      </point>
+      <point>
+        <x>780790.0764</x>
+        <y>6700807.8269</y>
+      </point>
+      <point>
+        <x>780796.1487</x>
+        <y>6700804.197</y>
+      </point>
+      <point>
+        <x>780800.4393</x>
+        <y>6700801.3871</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780776.3577</x>
+        <y>6700810.0675</y>
+      </point>
+      <point>
+        <x>780779.47</x>
+        <y>6700809.035</y>
+      </point>
+      <point>
+        <x>780783.4897</x>
+        <y>6700807.306</y>
+      </point>
+      <point>
+        <x>780788.2812</x>
+        <y>6700804.8224</y>
+      </point>
+      <point>
+        <x>780794.231</x>
+        <y>6700801.2691</y>
+      </point>
+      <point>
+        <x>780798.5747</x>
+        <y>6700798.4262</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="346"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="2093">
+    <leftBound>
+      <point>
+        <x>780713.5558</x>
+        <y>6700846.0679</y>
+      </point>
+      <point>
+        <x>780719.7262</x>
+        <y>6700843.0674</y>
+      </point>
+      <point>
+        <x>780721.1165</x>
+        <y>6700842.3008</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780712.0836</x>
+        <y>6700842.8926</y>
+      </point>
+      <point>
+        <x>780718.1657</x>
+        <y>6700839.9349</y>
+      </point>
+      <point>
+        <x>780719.3434</x>
+        <y>6700839.2831</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="877"/>
+    <successor ref="869"/>
+    <adjacentLeft ref="2092" drivingDir="same"/>
+    <adjacentRight ref="2094" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="870">
+    <leftBound>
+      <point>
+        <x>780719.3434</x>
+        <y>6700839.2831</y>
+      </point>
+      <point>
+        <x>780719.5548</x>
+        <y>6700839.1586</y>
+      </point>
+      <point>
+        <x>780719.7972</x>
+        <y>6700839.0164</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780717.5709</x>
+        <y>6700836.2652</y>
+      </point>
+      <point>
+        <x>780717.7832</x>
+        <y>6700836.1401</y>
+      </point>
+      <point>
+        <x>780718.0242</x>
+        <y>6700835.9987</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="2094"/>
+    <successor ref="2087"/>
+    <adjacentLeft ref="869" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1269"/>
+  </lanelet>
+  <lanelet id="129">
+    <leftBound>
+      <point>
+        <x>780780.9729</x>
+        <y>6700815.4824</y>
+      </point>
+      <point>
+        <x>780780.736</x>
+        <y>6700815.7353</y>
+      </point>
+      <point>
+        <x>780780.5897</x>
+        <y>6700815.8971</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780783.4636</x>
+        <y>6700817.9348</y>
+      </point>
+      <point>
+        <x>780783.3231</x>
+        <y>6700818.0926</y>
+      </point>
+      <point>
+        <x>780783.1211</x>
+        <y>6700818.3129</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1597"/>
+    <successor ref="1516"/>
+    <adjacentRight ref="130" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1109"/>
+  </lanelet>
+  <lanelet id="2094">
+    <leftBound>
+      <point>
+        <x>780712.0836</x>
+        <y>6700842.8926</y>
+      </point>
+      <point>
+        <x>780718.1657</x>
+        <y>6700839.9349</y>
+      </point>
+      <point>
+        <x>780719.3434</x>
+        <y>6700839.2831</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780710.6149</x>
+        <y>6700839.7156</y>
+      </point>
+      <point>
+        <x>780716.2958</x>
+        <y>6700836.9643</y>
+      </point>
+      <point>
+        <x>780717.5709</x>
+        <y>6700836.2652</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="878"/>
+    <successor ref="870"/>
+    <adjacentLeft ref="2093" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1679">
+    <leftBound>
+      <point>
+        <x>780776.3577</x>
+        <y>6700810.0675</y>
+      </point>
+      <point>
+        <x>780786.7047</x>
+        <y>6700806.9973</y>
+      </point>
+      <point>
+        <x>780793.5406</x>
+        <y>6700804.6385</y>
+      </point>
+      <point>
+        <x>780797.9285</x>
+        <y>6700802.7835</y>
+      </point>
+      <point>
+        <x>780800.4393</x>
+        <y>6700801.3871</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780775.4167</x>
+        <y>6700806.696</y>
+      </point>
+      <point>
+        <x>780785.5648</x>
+        <y>6700803.6882</y>
+      </point>
+      <point>
+        <x>780792.1847</x>
+        <y>6700801.4118</y>
+      </point>
+      <point>
+        <x>780796.2299</x>
+        <y>6700799.7233</y>
+      </point>
+      <point>
+        <x>780798.5747</x>
+        <y>6700798.4262</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="347"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="351">
+    <leftBound>
+      <point>
+        <x>780751.4104</x>
+        <y>6700865.8131</y>
+      </point>
+      <point>
+        <x>780751.4047</x>
+        <y>6700866.0256</y>
+      </point>
+      <point>
+        <x>780751.3988</x>
+        <y>6700866.2405</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780754.9091</x>
+        <y>6700865.9128</y>
+      </point>
+      <point>
+        <x>780754.9031</x>
+        <y>6700866.1315</y>
+      </point>
+      <point>
+        <x>780754.8941</x>
+        <y>6700866.4123</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="2250"/>
+    <successor ref="1682"/>
+    <adjacentLeft ref="350" drivingDir="opposite"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1163"/>
+  </lanelet>
+  <lanelet id="350">
+    <leftBound>
+      <point>
+        <x>780751.3988</x>
+        <y>6700866.2405</y>
+      </point>
+      <point>
+        <x>780751.4047</x>
+        <y>6700866.0256</y>
+      </point>
+      <point>
+        <x>780751.4104</x>
+        <y>6700865.8131</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780747.897</x>
+        <y>6700866.2071</y>
+      </point>
+      <point>
+        <x>780747.9063</x>
+        <y>6700865.9198</y>
+      </point>
+      <point>
+        <x>780747.912</x>
+        <y>6700865.707</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1684"/>
+    <successor ref="1681"/>
+    <adjacentLeft ref="351" drivingDir="opposite"/>
+    <adjacentRight ref="349" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1597">
+    <leftBound>
+      <point>
+        <x>780800.4393</x>
+        <y>6700801.3871</y>
+      </point>
+      <point>
+        <x>780788.1519</x>
+        <y>6700809.8696</y>
+      </point>
+      <point>
+        <x>780782.6801</x>
+        <y>6700813.9578</y>
+      </point>
+      <point>
+        <x>780780.9729</x>
+        <y>6700815.4824</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780802.4808</x>
+        <y>6700804.2305</y>
+      </point>
+      <point>
+        <x>780790.2441</x>
+        <y>6700812.6755</y>
+      </point>
+      <point>
+        <x>780785.0059</x>
+        <y>6700816.5732</y>
+      </point>
+      <point>
+        <x>780783.4636</x>
+        <y>6700817.9348</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <successor ref="129"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="349">
+    <leftBound>
+      <point>
+        <x>780747.897</x>
+        <y>6700866.2071</y>
+      </point>
+      <point>
+        <x>780747.9063</x>
+        <y>6700865.9198</y>
+      </point>
+      <point>
+        <x>780747.912</x>
+        <y>6700865.707</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780744.4017</x>
+        <y>6700866.0345</y>
+      </point>
+      <point>
+        <x>780744.4079</x>
+        <y>6700865.8139</y>
+      </point>
+      <point>
+        <x>780744.417</x>
+        <y>6700865.5313</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1683"/>
+    <successor ref="1680"/>
+    <adjacentLeft ref="350" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="130">
+    <leftBound>
+      <point>
+        <x>780783.4636</x>
+        <y>6700817.9348</y>
+      </point>
+      <point>
+        <x>780783.3231</x>
+        <y>6700818.0926</y>
+      </point>
+      <point>
+        <x>780783.1211</x>
+        <y>6700818.3129</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780786.0789</x>
+        <y>6700820.2648</y>
+      </point>
+      <point>
+        <x>780785.9103</x>
+        <y>6700820.4498</y>
+      </point>
+      <point>
+        <x>780785.7125</x>
+        <y>6700820.6657</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1596"/>
+    <successor ref="1517"/>
+    <adjacentLeft ref="129" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1109"/>
+  </lanelet>
+  <lanelet id="1684">
+    <leftBound>
+      <point>
+        <x>780750.8107</x>
+        <y>6700874.9863</y>
+      </point>
+      <point>
+        <x>780750.9042</x>
+        <y>6700873.8873</y>
+      </point>
+      <point>
+        <x>780751.3988</x>
+        <y>6700866.2405</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780747.3241</x>
+        <y>6700874.6804</y>
+      </point>
+      <point>
+        <x>780747.4181</x>
+        <y>6700873.5722</y>
+      </point>
+      <point>
+        <x>780747.897</x>
+        <y>6700866.2071</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="354"/>
+    <successor ref="350"/>
+    <adjacentLeft ref="1682" drivingDir="opposite"/>
+    <adjacentRight ref="1683" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1682">
+    <leftBound>
+      <point>
+        <x>780751.3988</x>
+        <y>6700866.2405</y>
+      </point>
+      <point>
+        <x>780750.9042</x>
+        <y>6700873.8873</y>
+      </point>
+      <point>
+        <x>780750.8107</x>
+        <y>6700874.9863</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780754.8941</x>
+        <y>6700866.4123</y>
+      </point>
+      <point>
+        <x>780754.3916</x>
+        <y>6700874.1843</y>
+      </point>
+      <point>
+        <x>780754.2978</x>
+        <y>6700875.286</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="351"/>
+    <successor ref="355"/>
+    <adjacentLeft ref="1684" drivingDir="opposite"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1683">
+    <leftBound>
+      <point>
+        <x>780747.3241</x>
+        <y>6700874.6804</y>
+      </point>
+      <point>
+        <x>780747.4181</x>
+        <y>6700873.5722</y>
+      </point>
+      <point>
+        <x>780747.897</x>
+        <y>6700866.2071</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780743.837</x>
+        <y>6700874.3792</y>
+      </point>
+      <point>
+        <x>780743.9255</x>
+        <y>6700873.3449</y>
+      </point>
+      <point>
+        <x>780744.4017</x>
+        <y>6700866.0345</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="353"/>
+    <successor ref="349"/>
+    <adjacentLeft ref="1684" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1596">
+    <leftBound>
+      <point>
+        <x>780800.4393</x>
+        <y>6700801.3871</y>
+      </point>
+      <point>
+        <x>780797.5059</x>
+        <y>6700803.6936</y>
+      </point>
+      <point>
+        <x>780793.0417</x>
+        <y>6700807.8656</y>
+      </point>
+      <point>
+        <x>780786.3947</x>
+        <y>6700814.7541</y>
+      </point>
+      <point>
+        <x>780783.4636</x>
+        <y>6700817.9348</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780802.4808</x>
+        <y>6700804.2305</y>
+      </point>
+      <point>
+        <x>780799.8947</x>
+        <y>6700806.2516</y>
+      </point>
+      <point>
+        <x>780795.5602</x>
+        <y>6700810.296</y>
+      </point>
+      <point>
+        <x>780788.9697</x>
+        <y>6700817.1247</y>
+      </point>
+      <point>
+        <x>780786.0789</x>
+        <y>6700820.2648</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <successor ref="130"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="341">
+    <leftBound>
+      <point>
+        <x>780725.353</x>
+        <y>6700855.5942</y>
+      </point>
+      <point>
+        <x>780721.7656</x>
+        <y>6700857.4242</y>
+      </point>
+      <point>
+        <x>780718.1748</x>
+        <y>6700859.256</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780726.9498</x>
+        <y>6700858.7087</y>
+      </point>
+      <point>
+        <x>780723.3561</x>
+        <y>6700860.542</y>
+      </point>
+      <point>
+        <x>780719.7658</x>
+        <y>6700862.3735</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1674"/>
+    <successor ref="1675"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1161"/>
+  </lanelet>
+  <lanelet id="1756">
+    <leftBound>
+      <point>
+        <x>780753.6366</x>
+        <y>6700779.5108</y>
+      </point>
+      <point>
+        <x>780753.2064</x>
+        <y>6700786.5454</y>
+      </point>
+      <point>
+        <x>780752.7758</x>
+        <y>6700793.5868</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780757.13</x>
+        <y>6700779.7249</y>
+      </point>
+      <point>
+        <x>780756.6992</x>
+        <y>6700786.7694</y>
+      </point>
+      <point>
+        <x>780756.268</x>
+        <y>6700793.8208</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="451"/>
+    <successor ref="441"/>
+    <adjacentLeft ref="1747" drivingDir="opposite"/>
+    <adjacentRight ref="1757" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1747">
+    <leftBound>
+      <point>
+        <x>780752.7758</x>
+        <y>6700793.5868</y>
+      </point>
+      <point>
+        <x>780753.2064</x>
+        <y>6700786.5454</y>
+      </point>
+      <point>
+        <x>780753.6366</x>
+        <y>6700779.5108</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780749.2833</x>
+        <y>6700793.3581</y>
+      </point>
+      <point>
+        <x>780749.7129</x>
+        <y>6700786.3318</y>
+      </point>
+      <point>
+        <x>780750.1431</x>
+        <y>6700779.297</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="440"/>
+    <successor ref="450"/>
+    <adjacentLeft ref="1756" drivingDir="opposite"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1757">
+    <leftBound>
+      <point>
+        <x>780757.13</x>
+        <y>6700779.7249</y>
+      </point>
+      <point>
+        <x>780756.6992</x>
+        <y>6700786.7694</y>
+      </point>
+      <point>
+        <x>780756.268</x>
+        <y>6700793.8208</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780760.6235</x>
+        <y>6700779.939</y>
+      </point>
+      <point>
+        <x>780760.192</x>
+        <y>6700786.9935</y>
+      </point>
+      <point>
+        <x>780759.7601</x>
+        <y>6700794.0564</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="452"/>
+    <successor ref="442"/>
+    <adjacentLeft ref="1756" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="876">
+    <leftBound>
+      <point>
+        <x>780611.9243</x>
+        <y>6700897.3797</y>
+      </point>
+      <point>
+        <x>780641.4885</x>
+        <y>6700884.71</y>
+      </point>
+      <point>
+        <x>780655.8009</x>
+        <y>6700878.2039</y>
+      </point>
+      <point>
+        <x>780677.0623</x>
+        <y>6700867.6047</y>
+      </point>
+      <point>
+        <x>780698.2456</x>
+        <y>6700857.1138</y>
+      </point>
+      <point>
+        <x>780715.067</x>
+        <y>6700849.2248</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780610.5324</x>
+        <y>6700894.1684</y>
+      </point>
+      <point>
+        <x>780640.0403</x>
+        <y>6700881.5237</y>
+      </point>
+      <point>
+        <x>780654.2394</x>
+        <y>6700875.0716</y>
+      </point>
+      <point>
+        <x>780675.5091</x>
+        <y>6700864.4682</y>
+      </point>
+      <point>
+        <x>780696.7595</x>
+        <y>6700853.9449</y>
+      </point>
+      <point>
+        <x>780713.5558</x>
+        <y>6700846.0679</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <successor ref="2092"/>
+    <adjacentRight ref="877" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1270"/>
+  </lanelet>
+  <lanelet id="877">
+    <leftBound>
+      <point>
+        <x>780610.5324</x>
+        <y>6700894.1684</y>
+      </point>
+      <point>
+        <x>780640.0403</x>
+        <y>6700881.5237</y>
+      </point>
+      <point>
+        <x>780654.2394</x>
+        <y>6700875.0716</y>
+      </point>
+      <point>
+        <x>780675.5091</x>
+        <y>6700864.4682</y>
+      </point>
+      <point>
+        <x>780696.7595</x>
+        <y>6700853.9449</y>
+      </point>
+      <point>
+        <x>780713.5558</x>
+        <y>6700846.0679</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780609.1929</x>
+        <y>6700890.9326</y>
+      </point>
+      <point>
+        <x>780638.6284</x>
+        <y>6700878.3211</y>
+      </point>
+      <point>
+        <x>780652.7331</x>
+        <y>6700871.9122</y>
+      </point>
+      <point>
+        <x>780673.9445</x>
+        <y>6700861.3374</y>
+      </point>
+      <point>
+        <x>780695.2415</x>
+        <y>6700850.7912</y>
+      </point>
+      <point>
+        <x>780712.0836</x>
+        <y>6700842.8926</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <successor ref="2093"/>
+    <adjacentLeft ref="876" drivingDir="same"/>
+    <adjacentRight ref="878" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1270"/>
+  </lanelet>
+  <lanelet id="878">
+    <leftBound>
+      <point>
+        <x>780609.1929</x>
+        <y>6700890.9326</y>
+      </point>
+      <point>
+        <x>780638.6284</x>
+        <y>6700878.3211</y>
+      </point>
+      <point>
+        <x>780652.7331</x>
+        <y>6700871.9122</y>
+      </point>
+      <point>
+        <x>780673.9445</x>
+        <y>6700861.3374</y>
+      </point>
+      <point>
+        <x>780695.2415</x>
+        <y>6700850.7912</y>
+      </point>
+      <point>
+        <x>780712.0836</x>
+        <y>6700842.8926</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780607.709</x>
+        <y>6700887.7666</y>
+      </point>
+      <point>
+        <x>780637.2165</x>
+        <y>6700875.1185</y>
+      </point>
+      <point>
+        <x>780651.2269</x>
+        <y>6700868.7529</y>
+      </point>
+      <point>
+        <x>780672.3799</x>
+        <y>6700858.2065</y>
+      </point>
+      <point>
+        <x>780693.7235</x>
+        <y>6700847.6375</y>
+      </point>
+      <point>
+        <x>780710.6149</x>
+        <y>6700839.7156</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <successor ref="2094"/>
+    <adjacentLeft ref="877" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1270"/>
+  </lanelet>
+  <lanelet id="354">
+    <leftBound>
+      <point>
+        <x>780750.5478</x>
+        <y>6700877.9921</y>
+      </point>
+      <point>
+        <x>780750.6766</x>
+        <y>6700876.5126</y>
+      </point>
+      <point>
+        <x>780750.8107</x>
+        <y>6700874.9863</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780747.0596</x>
+        <y>6700877.6929</y>
+      </point>
+      <point>
+        <x>780747.19</x>
+        <y>6700876.2057</y>
+      </point>
+      <point>
+        <x>780747.3241</x>
+        <y>6700874.6804</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="2077"/>
+    <successor ref="1684"/>
+    <adjacentLeft ref="355" drivingDir="opposite"/>
+    <adjacentRight ref="353" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="353">
+    <leftBound>
+      <point>
+        <x>780747.0596</x>
+        <y>6700877.6929</y>
+      </point>
+      <point>
+        <x>780747.19</x>
+        <y>6700876.2057</y>
+      </point>
+      <point>
+        <x>780747.3241</x>
+        <y>6700874.6804</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780743.5675</x>
+        <y>6700877.4528</y>
+      </point>
+      <point>
+        <x>780743.7035</x>
+        <y>6700875.8993</y>
+      </point>
+      <point>
+        <x>780743.837</x>
+        <y>6700874.3792</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="2075"/>
+    <successor ref="1683"/>
+    <adjacentLeft ref="354" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="355">
+    <leftBound>
+      <point>
+        <x>780750.8107</x>
+        <y>6700874.9863</y>
+      </point>
+      <point>
+        <x>780750.6766</x>
+        <y>6700876.5126</y>
+      </point>
+      <point>
+        <x>780750.5478</x>
+        <y>6700877.9921</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780754.2978</x>
+        <y>6700875.286</y>
+      </point>
+      <point>
+        <x>780754.1631</x>
+        <y>6700876.8195</y>
+      </point>
+      <point>
+        <x>780754.0238</x>
+        <y>6700878.3925</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1682"/>
+    <successor ref="1685"/>
+    <adjacentLeft ref="354" drivingDir="opposite"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1163"/>
+  </lanelet>
+  <lanelet id="1675">
+    <leftBound>
+      <point>
+        <x>780718.1748</x>
+        <y>6700859.256</y>
+      </point>
+      <point>
+        <x>780711.8912</x>
+        <y>6700862.4643</y>
+      </point>
+      <point>
+        <x>780705.6256</x>
+        <y>6700865.6637</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780719.7658</x>
+        <y>6700862.3735</y>
+      </point>
+      <point>
+        <x>780713.4828</x>
+        <y>6700865.5815</y>
+      </point>
+      <point>
+        <x>780707.1818</x>
+        <y>6700868.7983</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="341"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="2077">
+    <leftBound>
+      <point>
+        <x>780746.7253</x>
+        <y>6700899.8712</y>
+      </point>
+      <point>
+        <x>780746.8047</x>
+        <y>6700898.8554</y>
+      </point>
+      <point>
+        <x>780747.3456</x>
+        <y>6700894.7686</y>
+      </point>
+      <point>
+        <x>780749.9597</x>
+        <y>6700882.3247</y>
+      </point>
+      <point>
+        <x>780750.5478</x>
+        <y>6700877.9921</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780743.2298</x>
+        <y>6700899.7146</y>
+      </point>
+      <point>
+        <x>780743.3202</x>
+        <y>6700898.5542</y>
+      </point>
+      <point>
+        <x>780743.8723</x>
+        <y>6700894.4173</y>
+      </point>
+      <point>
+        <x>780746.4466</x>
+        <y>6700882.1774</y>
+      </point>
+      <point>
+        <x>780747.0596</x>
+        <y>6700877.6929</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <successor ref="354"/>
+    <adjacentLeft ref="1685" drivingDir="opposite"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="2075">
+    <leftBound>
+      <point>
+        <x>780746.7253</x>
+        <y>6700899.8712</y>
+      </point>
+      <point>
+        <x>780746.8942</x>
+        <y>6700894.2292</y>
+      </point>
+      <point>
+        <x>780746.7969</x>
+        <y>6700882.7284</y>
+      </point>
+      <point>
+        <x>780747.0596</x>
+        <y>6700877.6929</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780743.2298</x>
+        <y>6700899.7146</y>
+      </point>
+      <point>
+        <x>780743.3944</x>
+        <y>6700894.2579</y>
+      </point>
+      <point>
+        <x>780743.3016</x>
+        <y>6700882.5463</y>
+      </point>
+      <point>
+        <x>780743.5675</x>
+        <y>6700877.4528</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <successor ref="353"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1685">
+    <leftBound>
+      <point>
+        <x>780750.5478</x>
+        <y>6700877.9921</y>
+      </point>
+      <point>
+        <x>780749.9597</x>
+        <y>6700882.3247</y>
+      </point>
+      <point>
+        <x>780747.3456</x>
+        <y>6700894.7686</y>
+      </point>
+      <point>
+        <x>780746.8047</x>
+        <y>6700898.8554</y>
+      </point>
+      <point>
+        <x>780746.7253</x>
+        <y>6700899.8712</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780754.0238</x>
+        <y>6700878.3925</y>
+      </point>
+      <point>
+        <x>780753.3847</x>
+        <y>6700883.0456</y>
+      </point>
+      <point>
+        <x>780750.815</x>
+        <y>6700895.23</y>
+      </point>
+      <point>
+        <x>780750.2943</x>
+        <y>6700899.1254</y>
+      </point>
+      <point>
+        <x>780750.2156</x>
+        <y>6700900.1418</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="355"/>
+    <adjacentLeft ref="2077" drivingDir="opposite"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="862">
+    <leftBound>
+      <point>
+        <x>780739.5693</x>
+        <y>6700881.0519</y>
+      </point>
+      <point>
+        <x>780734.9058</x>
+        <y>6700875.9464</y>
+      </point>
+      <point>
+        <x>780732.4887</x>
+        <y>6700873.7106</y>
+      </point>
+      <point>
+        <x>780729.814</x>
+        <y>6700871.7366</y>
+      </point>
+      <point>
+        <x>780726.6233</x>
+        <y>6700869.9083</y>
+      </point>
+      <point>
+        <x>780722.8732</x>
+        <y>6700868.2193</y>
+      </point>
+      <point>
+        <x>780720.4887</x>
+        <y>6700867.3153</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780736.9173</x>
+        <y>6700883.3337</y>
+      </point>
+      <point>
+        <x>780732.5209</x>
+        <y>6700878.508</y>
+      </point>
+      <point>
+        <x>780730.4004</x>
+        <y>6700876.5192</y>
+      </point>
+      <point>
+        <x>780728.0669</x>
+        <y>6700874.7694</y>
+      </point>
+      <point>
+        <x>780725.1835</x>
+        <y>6700873.0984</y>
+      </point>
+      <point>
+        <x>780721.6309</x>
+        <y>6700871.4914</y>
+      </point>
+      <point>
+        <x>780719.3325</x>
+        <y>6700870.6176</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="2076"/>
+    <successor ref="2080"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1267"/>
+  </lanelet>
+  <lanelet id="2080">
+    <leftBound>
+      <point>
+        <x>780720.4887</x>
+        <y>6700867.3153</y>
+      </point>
+      <point>
+        <x>780715.8061</x>
+        <y>6700865.8183</y>
+      </point>
+      <point>
+        <x>780712.5278</x>
+        <y>6700865.104</y>
+      </point>
+      <point>
+        <x>780709.6534</x>
+        <y>6700864.8519</y>
+      </point>
+      <point>
+        <x>780707.7388</x>
+        <y>6700865.0037</y>
+      </point>
+      <point>
+        <x>780705.9382</x>
+        <y>6700865.5164</y>
+      </point>
+      <point>
+        <x>780705.6256</x>
+        <y>6700865.6637</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780719.3325</x>
+        <y>6700870.6176</y>
+      </point>
+      <point>
+        <x>780715.0473</x>
+        <y>6700869.2351</y>
+      </point>
+      <point>
+        <x>780712.1965</x>
+        <y>6700868.5883</y>
+      </point>
+      <point>
+        <x>780709.8651</x>
+        <y>6700868.3455</y>
+      </point>
+      <point>
+        <x>780708.6485</x>
+        <y>6700868.3834</y>
+      </point>
+      <point>
+        <x>780707.4251</x>
+        <y>6700868.6848</y>
+      </point>
+      <point>
+        <x>780707.1818</x>
+        <y>6700868.7983</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="862"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="2076">
+    <leftBound>
+      <point>
+        <x>780746.7253</x>
+        <y>6700899.8712</y>
+      </point>
+      <point>
+        <x>780746.7232</x>
+        <y>6700896.9766</y>
+      </point>
+      <point>
+        <x>780746.3705</x>
+        <y>6700894.1795</y>
+      </point>
+      <point>
+        <x>780745.6797</x>
+        <y>6700891.4562</y>
+      </point>
+      <point>
+        <x>780744.6734</x>
+        <y>6700888.8321</y>
+      </point>
+      <point>
+        <x>780743.1299</x>
+        <y>6700885.8911</y>
+      </point>
+      <point>
+        <x>780741.292</x>
+        <y>6700883.1735</y>
+      </point>
+      <point>
+        <x>780739.5693</x>
+        <y>6700881.0519</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780743.2298</x>
+        <y>6700899.7146</y>
+      </point>
+      <point>
+        <x>780743.2487</x>
+        <y>6700897.3981</y>
+      </point>
+      <point>
+        <x>780742.9742</x>
+        <y>6700895.0254</y>
+      </point>
+      <point>
+        <x>780742.4063</x>
+        <y>6700892.6952</y>
+      </point>
+      <point>
+        <x>780741.5688</x>
+        <y>6700890.4482</y>
+      </point>
+      <point>
+        <x>780740.2265</x>
+        <y>6700887.8457</y>
+      </point>
+      <point>
+        <x>780738.5737</x>
+        <y>6700885.3783</y>
+      </point>
+      <point>
+        <x>780736.9173</x>
+        <y>6700883.3337</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <successor ref="862"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="451">
+    <leftBound>
+      <point>
+        <x>780753.6683</x>
+        <y>6700778.9934</y>
+      </point>
+      <point>
+        <x>780753.6521</x>
+        <y>6700779.2566</y>
+      </point>
+      <point>
+        <x>780753.6366</x>
+        <y>6700779.5108</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780757.1606</x>
+        <y>6700779.2252</y>
+      </point>
+      <point>
+        <x>780757.1456</x>
+        <y>6700779.4707</y>
+      </point>
+      <point>
+        <x>780757.13</x>
+        <y>6700779.7249</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1753"/>
+    <successor ref="1756"/>
+    <adjacentLeft ref="450" drivingDir="opposite"/>
+    <adjacentRight ref="452" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1187"/>
+  </lanelet>
+  <lanelet id="450">
+    <leftBound>
+      <point>
+        <x>780753.6366</x>
+        <y>6700779.5108</y>
+      </point>
+      <point>
+        <x>780753.6521</x>
+        <y>6700779.2566</y>
+      </point>
+      <point>
+        <x>780753.6683</x>
+        <y>6700778.9934</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780750.1431</x>
+        <y>6700779.297</y>
+      </point>
+      <point>
+        <x>780750.1587</x>
+        <y>6700779.0426</y>
+      </point>
+      <point>
+        <x>780750.1748</x>
+        <y>6700778.7808</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1747"/>
+    <successor ref="1755"/>
+    <adjacentLeft ref="451" drivingDir="opposite"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="452">
+    <leftBound>
+      <point>
+        <x>780757.1606</x>
+        <y>6700779.2252</y>
+      </point>
+      <point>
+        <x>780757.1456</x>
+        <y>6700779.4707</y>
+      </point>
+      <point>
+        <x>780757.13</x>
+        <y>6700779.7249</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780760.6541</x>
+        <y>6700779.4378</y>
+      </point>
+      <point>
+        <x>780760.639</x>
+        <y>6700779.6847</y>
+      </point>
+      <point>
+        <x>780760.6235</x>
+        <y>6700779.939</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="1754"/>
+    <successor ref="1757"/>
+    <adjacentLeft ref="451" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+    <trafficSignRef ref="1187"/>
+  </lanelet>
+  <lanelet id="1753">
+    <leftBound>
+      <point>
+        <x>780754.6194</x>
+        <y>6700765.3565</y>
+      </point>
+      <point>
+        <x>780754.1439</x>
+        <y>6700772.174</y>
+      </point>
+      <point>
+        <x>780753.6683</x>
+        <y>6700778.9934</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780758.1109</x>
+        <y>6700765.6016</y>
+      </point>
+      <point>
+        <x>780757.6354</x>
+        <y>6700772.4175</y>
+      </point>
+      <point>
+        <x>780757.1606</x>
+        <y>6700779.2252</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <successor ref="451"/>
+    <adjacentLeft ref="1755" drivingDir="opposite"/>
+    <adjacentRight ref="1754" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1755">
+    <leftBound>
+      <point>
+        <x>780753.6683</x>
+        <y>6700778.9934</y>
+      </point>
+      <point>
+        <x>780754.1439</x>
+        <y>6700772.174</y>
+      </point>
+      <point>
+        <x>780754.6194</x>
+        <y>6700765.3565</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780750.1748</x>
+        <y>6700778.7808</y>
+      </point>
+      <point>
+        <x>780750.6516</x>
+        <y>6700771.9432</y>
+      </point>
+      <point>
+        <x>780751.1277</x>
+        <y>6700765.1157</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <predecessor ref="450"/>
+    <adjacentLeft ref="1753" drivingDir="opposite"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <lanelet id="1754">
+    <leftBound>
+      <point>
+        <x>780758.1109</x>
+        <y>6700765.6016</y>
+      </point>
+      <point>
+        <x>780757.6354</x>
+        <y>6700772.4175</y>
+      </point>
+      <point>
+        <x>780757.1606</x>
+        <y>6700779.2252</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </leftBound>
+    <rightBound>
+      <point>
+        <x>780761.6021</x>
+        <y>6700765.8486</y>
+      </point>
+      <point>
+        <x>780761.1278</x>
+        <y>6700772.6483</y>
+      </point>
+      <point>
+        <x>780760.6541</x>
+        <y>6700779.4378</y>
+      </point>
+      <lineMarking>no_marking</lineMarking>
+    </rightBound>
+    <successor ref="452"/>
+    <adjacentLeft ref="1753" drivingDir="same"/>
+    <laneletType>urban</laneletType>
+  </lanelet>
+  <trafficSign id="1185">
+    <trafficSignElement>
+      <trafficSignID>274</trafficSignID>
+      <additionalValue>13.88888888888889</additionalValue>
+    </trafficSignElement>
+    <position>
+      <point>
+        <x>780759.7601</x>
+        <y>6700794.0564</y>
+      </point>
+    </position>
+    <virtual>false</virtual>
+  </trafficSign>
+  <trafficSign id="1315">
+    <trafficSignElement>
+      <trafficSignID>274</trafficSignID>
+      <additionalValue>8.333333333333334</additionalValue>
+    </trafficSignElement>
+    <position>
+      <point>
+        <x>780755.6719</x>
+        <y>6700855.0932</y>
+      </point>
+    </position>
+    <virtual>false</virtual>
+  </trafficSign>
+  <trafficSign id="1187">
+    <trafficSignElement>
+      <trafficSignID>274</trafficSignID>
+      <additionalValue>13.88888888888889</additionalValue>
+    </trafficSignElement>
+    <position>
+      <point>
+        <x>780760.6541</x>
+        <y>6700779.4378</y>
+      </point>
+    </position>
+    <virtual>false</virtual>
+  </trafficSign>
+  <trafficSign id="1161">
+    <trafficSignElement>
+      <trafficSignID>274</trafficSignID>
+      <additionalValue>13.88888888888889</additionalValue>
+    </trafficSignElement>
+    <position>
+      <point>
+        <x>780726.9498</x>
+        <y>6700858.7087</y>
+      </point>
+    </position>
+    <virtual>false</virtual>
+  </trafficSign>
+  <trafficSign id="1162">
+    <trafficSignElement>
+      <trafficSignID>274</trafficSignID>
+      <additionalValue>13.88888888888889</additionalValue>
+    </trafficSignElement>
+    <position>
+      <point>
+        <x>780762.6628</x>
+        <y>6700812.4772</y>
+      </point>
+    </position>
+    <virtual>false</virtual>
+  </trafficSign>
+  <trafficSign id="1163">
+    <trafficSignElement>
+      <trafficSignID>274</trafficSignID>
+      <additionalValue>8.333333333333334</additionalValue>
+    </trafficSignElement>
+    <position>
+      <point>
+        <x>780754.9091</x>
+        <y>6700865.9128</y>
+      </point>
+    </position>
+    <virtual>false</virtual>
+  </trafficSign>
+  <trafficSign id="1138">
+    <trafficSignElement>
+      <trafficSignID>274</trafficSignID>
+      <additionalValue>13.88888888888889</additionalValue>
+    </trafficSignElement>
+    <position>
+      <point>
+        <x>780757.1919</x>
+        <y>6700832.2672</y>
+      </point>
+    </position>
+    <virtual>false</virtual>
+  </trafficSign>
+  <trafficSign id="1267">
+    <trafficSignElement>
+      <trafficSignID>274</trafficSignID>
+      <additionalValue>13.88888888888889</additionalValue>
+    </trafficSignElement>
+    <position>
+      <point>
+        <x>780736.9173</x>
+        <y>6700883.3337</y>
+      </point>
+    </position>
+    <virtual>false</virtual>
+  </trafficSign>
+  <trafficSign id="1109">
+    <trafficSignElement>
+      <trafficSignID>274</trafficSignID>
+      <additionalValue>13.88888888888889</additionalValue>
+    </trafficSignElement>
+    <position>
+      <point>
+        <x>780773.2637</x>
+        <y>6700830.8165</y>
+      </point>
+    </position>
+    <virtual>false</virtual>
+  </trafficSign>
+  <trafficSign id="1269">
+    <trafficSignElement>
+      <trafficSignID>274</trafficSignID>
+      <additionalValue>13.88888888888889</additionalValue>
+    </trafficSignElement>
+    <position>
+      <point>
+        <x>780724.8125</x>
+        <y>6700832.0953</y>
+      </point>
+    </position>
+    <virtual>false</virtual>
+  </trafficSign>
+  <trafficSign id="1270">
+    <trafficSignElement>
+      <trafficSignID>274</trafficSignID>
+      <additionalValue>13.88888888888889</additionalValue>
+    </trafficSignElement>
+    <position>
+      <point>
+        <x>780607.709</x>
+        <y>6700887.7666</y>
+      </point>
+    </position>
+    <virtual>false</virtual>
+  </trafficSign>
+  <intersection id="2400">
+    <incoming id="2398">
+      <incomingLanelet ref="354"/>
+      <incomingLanelet ref="355"/>
+      <successorsStraight ref="1685"/>
+      <successorsLeft ref="1684"/>
+    </incoming>
+  </intersection>
+  <intersection id="2397">
+    <incoming id="2395">
+      <incomingLanelet ref="341"/>
+      <successorsStraight ref="1675"/>
+      <isLeftOf ref="2396"/>
+    </incoming>
+    <incoming id="2396">
+      <incomingLanelet ref="862"/>
+      <successorsRight ref="2080"/>
+    </incoming>
+  </intersection>
+  <intersection id="2361">
+    <incoming id="2360">
+      <incomingLanelet ref="346"/>
+      <incomingLanelet ref="347"/>
+      <successorsStraight ref="1678"/>
+      <successorsStraight ref="1679"/>
+    </incoming>
+  </intersection>
+  <intersection id="2317">
+    <incoming id="2314">
+      <incomingLanelet ref="136"/>
+      <incomingLanelet ref="135"/>
+      <successorsRight ref="1521"/>
+      <successorsRight ref="1522"/>
+      <successorsStraight ref="1521"/>
+      <successorsStraight ref="1522"/>
+      <successorsLeft ref="1520"/>
+      <isLeftOf ref="2316"/>
+    </incoming>
+    <incoming id="2315">
+      <incomingLanelet ref="235"/>
+      <successorsStraight ref="1595"/>
+      <isLeftOf ref="2314"/>
+    </incoming>
+    <incoming id="2316">
+      <incomingLanelet ref="1072"/>
+      <incomingLanelet ref="1071"/>
+      <successorsStraight ref="2248"/>
+      <successorsLeft ref="2249"/>
+    </incoming>
+  </intersection>
+  <intersection id="2358">
+    <incoming id="2355">
+      <incomingLanelet ref="233"/>
+      <incomingLanelet ref="234"/>
+      <successorsStraight ref="1593"/>
+      <successorsLeft ref="1592"/>
+      <successorsLeft ref="1594"/>
+      <isLeftOf ref="2357"/>
+    </incoming>
+    <incoming id="2356">
+      <incomingLanelet ref="441"/>
+      <incomingLanelet ref="442"/>
+      <successorsStraight ref="1749"/>
+      <successorsLeft ref="1748"/>
+    </incoming>
+    <incoming id="2357">
+      <incomingLanelet ref="872"/>
+      <incomingLanelet ref="873"/>
+      <incomingLanelet ref="874"/>
+      <successorsRight ref="2090"/>
+      <successorsRight ref="2091"/>
+      <successorsStraight ref="2089"/>
+      <successorsStraight ref="2090"/>
+      <successorsStraight ref="2091"/>
+      <successorsLeft ref="2088"/>
+      <isLeftOf ref="2356"/>
+    </incoming>
+  </intersection>
+  <dynamicObstacle id="30401">
+    <type>car</type>
+    <shape>
+      <rectangle>
+        <length>5.0</length>
+        <width>2.0</width>
+      </rectangle>
+    </shape>
+    <initialState>
+      <time>
+        <exact>0</exact>
+      </time>
+      <position>
+        <point>
+          <x>780672.2115</x>
+          <y>6700860.2443</y>
+        </point>
+      </position>
+      <orientation>
+        <exact>-0.4615</exact>
+      </orientation>
+      <velocity>
+        <exact>13.3379</exact>
+      </velocity>
+      <acceleration>
+        <exact>-0.8523</exact>
+      </acceleration>
+    </initialState>
+  </dynamicObstacle>
+  <dynamicObstacle id="30402">
+    <type>car</type>
+    <shape>
+      <rectangle>
+        <length>5.0</length>
+        <width>2.0</width>
+      </rectangle>
+    </shape>
+    <initialState>
+      <time>
+        <exact>0</exact>
+      </time>
+      <position>
+        <point>
+          <x>780647.2952</x>
+          <y>6700880.1473</y>
+        </point>
+      </position>
+      <orientation>
+        <exact>-0.4254</exact>
+      </orientation>
+      <velocity>
+        <exact>14.4895</exact>
+      </velocity>
+      <acceleration>
+        <exact>-0.0039</exact>
+      </acceleration>
+    </initialState>
+  </dynamicObstacle>
+  <dynamicObstacle id="30403">
+    <type>car</type>
+    <shape>
+      <rectangle>
+        <length>5.0</length>
+        <width>2.0</width>
+      </rectangle>
+    </shape>
+    <initialState>
+      <time>
+        <exact>0</exact>
+      </time>
+      <position>
+        <point>
+          <x>780749.0355</x>
+          <y>6700874.7616</y>
+        </point>
+      </position>
+      <orientation>
+        <exact>-1.4814</exact>
+      </orientation>
+      <velocity>
+        <exact>13.6660</exact>
+      </velocity>
+      <acceleration>
+        <exact>-5.1279</exact>
+      </acceleration>
+    </initialState>
+  </dynamicObstacle>
+  <dynamicObstacle id="30404">
+    <type>car</type>
+    <shape>
+      <rectangle>
+        <length>5.0</length>
+        <width>2.0</width>
+      </rectangle>
+    </shape>
+    <initialState>
+      <time>
+        <exact>0</exact>
+      </time>
+      <position>
+        <point>
+          <x>780785.9139</x>
+          <y>6700817.8784</y>
+        </point>
+      </position>
+      <orientation>
+        <exact>2.3210</exact>
+      </orientation>
+      <velocity>
+        <exact>14.8669</exact>
+      </velocity>
+      <acceleration>
+        <exact>-6.3253</exact>
+      </acceleration>
+    </initialState>
+  </dynamicObstacle>
+  <dynamicObstacle id="30405">
+    <type>car</type>
+    <shape>
+      <rectangle>
+        <length>5.0</length>
+        <width>2.0</width>
+      </rectangle>
+    </shape>
+    <initialState>
+      <time>
+        <exact>0</exact>
+      </time>
+      <position>
+        <point>
+          <x>780758.7958</x>
+          <y>6700781.2842</y>
+        </point>
+      </position>
+      <orientation>
+        <exact>1.6331</exact>
+      </orientation>
+      <velocity>
+        <exact>9.9735</exact>
+      </velocity>
+      <acceleration>
+        <exact>-0.9320</exact>
+      </acceleration>
+    </initialState>
+  </dynamicObstacle>
+  <planningProblem id="30407">
+    <initialState>
+      <time>
+        <exact>0</exact>
+      </time>
+      <position>
+        <point>
+          <x>780794.7442</x>
+          <y>6700808.7338</y>
+        </point>
+      </position>
+      <orientation>
+        <exact>-3.9130</exact>
+      </orientation>
+      <velocity>
+        <exact>10.4157</exact>
+      </velocity>
+      <yawRate>
+        <exact>0.0</exact>
+      </yawRate>
+      <slipAngle>
+        <exact>0.0</exact>
+      </slipAngle>
+    </initialState>
+    <goalState>
+      <time>
+        <intervalStart>1</intervalStart>
+        <intervalEnd>150</intervalEnd>
+      </time>
+      <position>
+        <lanelet ref="1519"/>
+      </position>
+    </goalState>
+  </planningProblem>
+</commonRoad>

@@ -1,0 +1,61 @@
+# CommonRoad Game-Theoretic Planner
+This repository implements an autonomous vehicle decision-making framework that integrates Social Value Orientation (SVO) and dynamic game theory to enhance multi-vehicle coordination in complex traffic scenarios. By incorporating drivers’ behavioral preferences through SVO, the framework enables trajectory planning that balances individual objectives with the utilities of other road users. Driving scenarios are modeled as Stackelberg games and Nash games. This game-theoretic planner is embedded into a Model Predictive Control (MPC) framework (MPC-IBR) for real-time decision-making under dynamic conditions while maintaining safety constraints. 
+
+## Folder structure
+```
+CommonRoad Game-Theoretic Planner
+├─ configurations                       # configurations for different scenarios
+│  ├─ configuration.py                  # scripts to construct configurations
+│  ├─ config_gt_planner.yaml            # configurations for gt planner
+├─ driving_environment                  # driving environment for the planner
+├─ driving_game                        
+│  ├── stackelberg_game.py              # leader–follower Stackelberg equilibrium planner
+│  ├── nash_game.py                     # iterative best-response Nash equilibrium planner
+│  ├── player.py                        # player class for the game
+├─ qp_planner                           # quadratic programming planner
+├─ scenarios                            # CommonRoad scenarios and notebooks to edit the scenarios
+├─ sumocr_test                          # simulation with SUMO
+├─ test_scripts                         # test scripts used during development
+├─ utils
+│  ├─ config_manager.py                 # scenario and planner initializer
+│  ├─ cost_function.py                  # cost function of the players
+│  ├─ data_structure.py                 # data structures used in the repository
+│  ├─ fail_safe_trajectory.py           # fail-safe trajectory generator for ego vehicle
+│  ├─ find_players.py                   # identify the interaction relationship between the ego vehicle and obstacle vehicle
+│  ├─ game_theoretical_planner.py       # integrates MPC-GT planner.
+│  ├─ generate_prediction.py            # generate prediction for other vehicles
+│  ├─ gt_planner                        # class for game-theoretic planner
+│  ├─ particle_filter_opt.py            # svo online estimation for other vehicles
+│  ├─ route_assign_for_ego.py           # assign route for ego vehicle
+│  ├─ tdim_opt_predictor_with_qpplanner.py # game-theoretic predictor for other vehicles with QP-based ego trajectory planning
+│  ├─ trajectory.py                     # multi-level reactive trajectory sampler with kinematic and collision filtering
+│  ├─ utilities.py                      # utilities for converting and processing trajectories, states, and observations
+│  ├─ vehicle_update                    # vehicle update function
+│  ├─ visualization.py                  # scripts to make plots for thesis
+└─ README.md         
+```
+# Getting Started
+
+## Requirements
+- The software is  written in Python 3.10 and tested on Ubuntu 22.04. The required python dependencies are listed in pyproject.toml.
+
+- For the python installation, we suggest the usage of Anaconda.
+
+- For the development IDE we suggest PyCharm.
+
+
+## Installation from Source
+1. Install system dependencies, 
+
+```sudo apt-get update && sudo apt-get install -y libgl1-mesa-glx libsuitesparse-dev build-essential python3-dev```
+
+2. Go to root directory and install the package:
+
+Install Poetry: ```pip install poetry```
+
+Install the package via poetry: ```poetry install --no-root```   
+
+## References
+- [1] Zanardi A, Bolognani S, Censi A, et al. Game theoretical motion planning: Tutorial icra 2021[J]. 2021.
+- [2] Schwarting W, Pierson A, Alonso-Mora J, et al. Social behavior for autonomous vehicles[J]. Proceedings of the National Academy of Sciences, 2019, 116(50): 24972-24978.
+- [3] Wang Y, Lin Y, Althoff M. Interaction-aware trajectory repair in compliance with formalized traffic rules[C]//2024 IEEE 27th International Conference on Intelligent Transportation Systems (ITSC). IEEE, 2024: 1850-1857.

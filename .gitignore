@@ -1,0 +1,65 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.coverage
+
+# C extensions
+*.so
+*.a
+.cproject
+.project
+
+# Distribution / packaging
+.Python
+build/
+cmake-build-debug/
+/build-debug/
+develop-eggs/
+dist/
+downloads/
+output/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Sphinx documentation
+doctrees
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# PyCharm
+**/.idea
+
+# Eclipse
+.settings
+
+# macOS
+.DS_Store
+
+# Ignore PDF files
+*.pdf
+
+# Ignore unnecessary environment files
+*.yml
+*.txt
+*.zip
+
+# Ignore the generated files
+*.gif
+*.png
+*.csv
+
+sumocr_test/videos
+vi_cost.py
+img

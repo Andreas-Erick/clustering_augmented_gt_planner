@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="truck" length="7.50" minGap="2.50" maxSpeed="36.11" probability="0.80" speedFactor="normc(0.93,0.11,0.20,2.00)" vClass="truck" impatience="0.07" guiShape="truck" width="2.60" lcStrategic="95.48" lcCooperative="2.46" lcSpeedGain="18.60" lcKeepRight="0.88" lcImpatience="0.47" lcMaxSpeedLatStanding="0.00" lcSigma="0.14" accel="1.19" decel="3.99" sigma="0.62" />
+    <vehicle id="0" depart="0.00" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="524 1509" />
+    </vehicle>
+    <vType id="passenger" length="5.00" minGap="2.50" maxSpeed="50.00" probability="4.00" speedFactor="normc(1.00,0.14,0.20,2.00)" vClass="passenger" impatience="0.41" guiShape="passenger" width="2.00" lcStrategic="40.08" lcCooperative="2.80" lcSpeedGain="6.75" lcKeepRight="0.85" lcImpatience="0.11" lcMaxSpeedLatStanding="0.00" lcSigma="0.14" accel="2.13" decel="5.68" sigma="0.63" />
+    <vehicle id="1" depart="0.68" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="1506 525" />
+    </vehicle>
+    <vehicle id="2" depart="1.36" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="524 1509" />
+    </vehicle>
+    <vehicle id="3" depart="2.03" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="524 1508" />
+    </vehicle>
+    <vehicle id="4" depart="2.71" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="524 1508" />
+    </vehicle>
+    <vehicle id="egoVehicle5" depart="3.39" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="1506 525" />
+    </vehicle>
+    <vehicle id="10" depart="6.78" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="524 1508" />
+    </vehicle>
+    <vehicle id="16" depart="10.85" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="1506 525" />
+    </vehicle>
+    <vehicle id="23" depart="15.59" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="1506 525" />
+    </vehicle>
+    <vehicle id="27" depart="18.31" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="524 1508" />
+    </vehicle>
+    <vehicle id="28" depart="18.98" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="1506 525" />
+    </vehicle>
+    <vehicle id="29" depart="19.66" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="1506 525" />
+    </vehicle>
+    <vehicle id="32" depart="21.70" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="524 1509" />
+    </vehicle>
+    <vehicle id="33" depart="22.37" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="524 1509" />
+    </vehicle>
+    <vehicle id="35" depart="23.73" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="1507 525" />
+    </vehicle>
+    <vehicle id="36" depart="24.41" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="524 1508" />
+    </vehicle>
+    <vehicle id="39" depart="26.44" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="1507 525" />
+    </vehicle>
+    <vehicle id="40" depart="27.12" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="1507 525" />
+    </vehicle>
+    <vehicle id="42" depart="28.48" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="1507 525" />
+    </vehicle>
+    <vehicle id="43" depart="29.15" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="524 1508" />
+    </vehicle>
+    <vehicle id="44" depart="29.83" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="524 1508" />
+    </vehicle>
+</routes>

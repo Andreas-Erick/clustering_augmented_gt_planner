@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='utf-8'?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="truck" length="7.50" minGap="2.50" maxSpeed="36.11" probability="0.80" speedFactor="normc(1.05,0.19,0.20,2.00)" vClass="truck" impatience="0.35" guiShape="truck" width="2.60" lcStrategic="88.17" lcCooperative="1.60" lcSpeedGain="7.68" lcKeepRight="0.80" lcImpatience="0.10" lcMaxSpeedLatStanding="0.00" lcSigma="0.10" accel="1.23" decel="3.12" sigma="0.63" />
+    <vehicle id="0" depart="0.00" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="277 274" />
+    </vehicle>
+    <vType id="passenger" length="5.00" minGap="2.50" maxSpeed="50.00" probability="4.00" speedFactor="normc(1.10,0.15,0.20,2.00)" vClass="passenger" impatience="0.40" guiShape="passenger" width="2.00" lcStrategic="69.05" lcCooperative="2.33" lcSpeedGain="19.28" lcKeepRight="0.80" lcImpatience="0.06" lcMaxSpeedLatStanding="0.00" lcSigma="0.17" accel="2.47" decel="5.37" sigma="0.54" />
+    <vehicle id="egoVehicle1" depart="0.48" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="118 278" />
+    </vehicle>
+    <vehicle id="2" depart="0.97" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="277 274" />
+    </vehicle>
+    <vehicle id="3" depart="1.45" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="277 119" />
+    </vehicle>
+    <vehicle id="4" depart="1.94" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="277 119" />
+    </vehicle>
+    <vehicle id="5" depart="2.42" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="118 278" />
+    </vehicle>
+    <vehicle id="7" depart="3.39" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="275 119" />
+    </vehicle>
+    <vehicle id="9" depart="4.36" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="118 274" />
+    </vehicle>
+    <vehicle id="10" depart="4.85" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="277 119" />
+    </vehicle>
+    <vehicle id="12" depart="5.82" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="275 119" />
+    </vehicle>
+    <vehicle id="13" depart="6.30" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="275 119" />
+    </vehicle>
+    <vehicle id="16" depart="7.76" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="118 278" />
+    </vehicle>
+    <vehicle id="18" depart="8.73" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="118 274" />
+    </vehicle>
+    <vehicle id="21" depart="10.18" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="118 274" />
+    </vehicle>
+    <vehicle id="22" depart="10.67" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="118 274" />
+    </vehicle>
+    <vehicle id="23" depart="11.15" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="118 278" />
+    </vehicle>
+    <vehicle id="27" depart="13.09" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="277 119" />
+    </vehicle>
+    <vehicle id="28" depart="13.58" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="118 278" />
+    </vehicle>
+    <vehicle id="29" depart="14.06" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="118 278" />
+    </vehicle>
+    <vehicle id="30" depart="14.55" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="118 274" />
+    </vehicle>
+    <vehicle id="32" depart="15.52" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="277 274" />
+    </vehicle>
+    <vehicle id="33" depart="16.00" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="277 274" />
+    </vehicle>
+    <vehicle id="35" depart="16.97" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="275 278" />
+    </vehicle>
+    <vehicle id="36" depart="17.46" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="277 119" />
+    </vehicle>
+    <vehicle id="38" depart="18.43" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="275 119" />
+    </vehicle>
+    <vehicle id="39" depart="18.91" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="275 278" />
+    </vehicle>
+    <vehicle id="40" depart="19.40" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="275 278" />
+    </vehicle>
+    <vehicle id="42" depart="20.37" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="275 278" />
+    </vehicle>
+    <vehicle id="43" depart="20.85" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="277 119" />
+    </vehicle>
+    <vehicle id="44" depart="21.34" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="277 119" />
+    </vehicle>
+    <vehicle id="45" depart="21.82" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="118 278" />
+    </vehicle>
+    <vehicle id="47" depart="22.79" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="275 119" />
+    </vehicle>
+    <vehicle id="48" depart="23.28" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="275 119" />
+    </vehicle>
+    <vehicle id="50" depart="24.25" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="275 119" />
+    </vehicle>
+    <vehicle id="52" depart="25.22" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="118 278" />
+    </vehicle>
+    <vType id="bus" length="12.40" minGap="2.50" maxSpeed="23.61" probability="0.30" speedFactor="normc(0.93,0.15,0.20,2.00)" vClass="bus" impatience="0.22" guiShape="bus" width="2.70" lcStrategic="10.28" lcCooperative="1.27" lcSpeedGain="4.63" lcKeepRight="0.86" lcImpatience="0.06" lcMaxSpeedLatStanding="0.00" lcSigma="0.13" accel="1.39" decel="3.30" sigma="0.64" />
+    <vehicle id="54" depart="26.19" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="118 274" />
+    </vehicle>
+    <vehicle id="55" depart="26.67" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="118 274" />
+    </vehicle>
+    <vehicle id="57" depart="27.64" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="275 278" />
+    </vehicle>
+    <vehicle id="58" depart="28.13" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="275 278" />
+    </vehicle>
+    <vehicle id="59" depart="28.61" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="275 278" />
+    </vehicle>
+    <vehicle id="60" depart="29.10" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="118 274" />
+    </vehicle>
+    <vehicle id="61" depart="29.58" departLane="best" departPos="random_free" departSpeed="max">
+        <route edges="118 278" />
+    </vehicle>
+</routes>

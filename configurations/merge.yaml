@@ -1,0 +1,167 @@
+# config for reactive planner
+planning:
+  dt: 0.1
+  planning_horizon: 3
+  replanning_frequency: 3
+  coordinate_system: "CVLN"
+  ego_id: 3
+  rule: 'R_G1'
+
+
+vehicle:
+  # CR vehicle type (see commonroad-vehicle-models): #1: Ford Escort, #2: BMW 320i, 3 = VW Vanagon
+  cr_vehicle_id: 2
+  a_max: 10 # * -1 to get a_min in reactive planner
+  a_min: -11
+  j_max: 10
+  j_min: -10
+  delta_max: 1.066
+
+obstacle:
+  # the assumption of the ego vehicle on a dynamic obstacle
+  cr_vehicle_id: 2
+  j_max: 10
+  j_min: -10
+
+# sampling configuration
+sampling:
+  # minimum time sampling in s (t_max is given by planning horizon)
+  t_min: 0.2
+  # velocity sampling interval
+  v_min: 0
+  v_max: 0
+  # lateral sampling interval
+  d_min: -1
+  d_max: 1
+
+debug:
+  show_plots: True
+  save_plots: False
+  draw_traj_set: True
+  num_workers: 6
+  plot_limits: [-50, 20, 2, 12]
+  game_search: False
+  use_reach: False
+  replan: False
+  interaction_unaware: False
+  draw_simulation: False
+  replan_interval: 2
+  contigent: False
+  indicator: False
+  type: 'merge'
+  num_workers_game: 6
+  repair_multi_process: False
+  obs_id: 1
+
+reachable_set:
+  mode_computation: 1
+  size_grid: 0.25
+  size_grid_2nd: 0.1
+  radius_terminal_split: 0.7
+
+traffic_rules:
+  activated_rules:
+    - NoBackwardDrivingRule
+    - NoOppositeDrivingRule
+    - LineMarkingRule
+    - TrafficLightRule
+#    - LTL G(F InFrontOf_V7)
+#    - LTL G(((InLanelet_2) | X(InLanelet_2)) -> X(X(G(InLanelet_1))))
+#    - LTL GF[10..15](InLanelet_4)
+
+# keep lane
+#    - LTL G(InLanelet_47238)
+#    - LTL G(!InLanelet_47240)
+# lane change
+#    - LTL FG(!InLanelet_47238)
+#    - LTL FG(InLanelet_47240)
+
+#    - LTL F[0..19](InLanelet_47240)
+
+#    - LTL G[0..2](!InLanelet_2)
+#    - LTL F[10..15](InLanelet_4)
+#    - LTL G(SafeFollowingDistanceTo_V202)
+#    - TPL SafeFollowingDistanceTo_V202
+reachable_set_scale:
+  coordinate_system: 1
+potential_scale:
+  u_max: 500
+
+# stl rule monitor
+ego_vehicle_param:
+  vehicle_number: 2
+  a_max: 10
+  a_min: -11
+  a_corr: 0.0
+  j_max: 10
+  j_min: -10
+  v_des: 30
+  t_react: 0.4
+  dynamics_param: None
+  fov: 200
+  v_min: 0
+  const_dist_offset: 0
+  emergency_profile: []
+  emergency_profile_num_steps_fb: 200
+  fov_speed_limit: 50 # compute with calc_v_max_fov(ego_vehicle_param, simulation_param)
+  braking_speed_limit: 43 # compute with calc_v_max_braking(ego_vehicle_param, simulation_param, traffic_rule_param)
+  road_condition_speed_limit: 50
+  wheelbase: 2.5789128
+
+other_vehicles_param:
+    vehicle_number: 2
+    v_max: 60
+    v_min: 0
+    a_max: 10
+    a_min: -11
+    j_max: 10
+    j_min: -10
+    t_react: 0.4 # for safe distance calculation of preceding vehicles
+    dynamics_param: None  # TODO replace dynamics parameter with worst case behavior
+    wheelbase: 2.5789128
+
+road_network_param:
+  num_chankins_corner_cutting: 1
+  polyline_resampling_step: 0.5
+  merging_length: 10000
+
+simulation_param:
+  dt: 0.1
+
+# configuration for IDM predictor
+#idm:
+#  dist_min: 1.5
+#  time_headway: 0.8
+#  a_lon_comfort: 1.5
+#  coef: 4
+#  tti_lim: 0.4
+#  sigma: 0.4
+#  a_long_max: 5
+#  a_long_min: -5
+#  awareness: True
+#  w_indicator: 0
+
+idm:
+  dist_min: 2
+  time_headway: 1
+  a_lon_comfort: 1.5
+  coef: 3
+  tti_lim: 0.4
+  sigma: 0.4
+  a_long_max: 5
+  a_long_min: -5
+  awareness: True
+  w_indicator: 0
+
+game:
+  ego_sample_level: 1
+  obs_sample_level: 1
+  max_follower_cost_increase: 1000000000  # * self.ego.gamma
+  ego_gamma: 0
+  other_gamma: 0
+  safety_threshold: 0
+  game_type: 2 # 1 for stackelberg driving_game, 2 for IDMstackelberg driving_game, 3 for leader-follower driving_game
+  leader_follower_threshold: 0.02
+  interaction_aware: True
+  w_R: [ 0.1, 0.1, 1 ] # weighting factor for v, s, A in leader-follower definition
+  mu_lim: 0

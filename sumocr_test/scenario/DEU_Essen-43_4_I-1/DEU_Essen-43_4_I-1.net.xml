@@ -1,0 +1,112 @@
+<!-- generated on 2024-07-11 11:44:54 by Eclipse SUMO netconvert Version 1.19.0
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="/home/florian/Desktop/sumocr-scenario-generation/files/output/intermediate/DEU_Essen-43/DEU_Essen-43.nod.xml"/>
+        <edge-files value="/home/florian/Desktop/sumocr-scenario-generation/files/output/intermediate/DEU_Essen-43/DEU_Essen-43.edg.xml"/>
+        <connection-files value="/home/florian/Desktop/sumocr-scenario-generation/files/output/intermediate/DEU_Essen-43/DEU_Essen-43.con.xml"/>
+        <tllogic-files value="/home/florian/Desktop/sumocr-scenario-generation/files/output/intermediate/DEU_Essen-43/DEU_Essen-43.tll.xml"/>
+        <type-files value="/home/florian/Desktop/sumocr-scenario-generation/files/output/intermediate/DEU_Essen-43/DEU_Essen-43.typ.xml"/>
+    </input>
+
+    <output>
+        <output-file value="/home/florian/Desktop/sumocr-scenario-generation/files/output/intermediate/DEU_Essen-43/DEU_Essen-43.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.remove.keep-edges.explicit value="true"/>
+        <geometry.remove.min-length value="0.0"/>
+        <geometry.avoid-overlap value="true"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <tls_building>
+        <tls.guess-signals value="true"/>
+        <tls.green.time value="50"/>
+        <tls.yellow.time value="10"/>
+        <tls.red.time value="50"/>
+        <tls.allred.time value="50"/>
+        <tls.left-green.time value="50"/>
+        <tls.crossing-min.time value="50"/>
+        <tls.crossing-clearance.time value="50"/>
+        <tls.group-signals value="true"/>
+    </tls_building>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.internal-link-detail value="20"/>
+    </junctions>
+
+    <random_number>
+        <seed value="1234"/>
+    </random_number>
+
+</configuration>
+--><net xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.16" junctionCornerDetail="5" junctionLinkDetail="20" limitTurnSpeed="5.50" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="781323.17,6700631.70,781509.71,6700815.29" origBoundary="781323.17,6700626.53,781510.67,6700815.29" projParameter="!"/>
+
+    <type id="highway.residential" priority="3" speed="13.89" disallow="pedestrian tram rail_urban rail rail_electric ship"/>
+    <type id="highway.residential_speed_13.89" priority="3" speed="13.89" disallow="pedestrian tram rail_urban rail rail_electric ship"/>
+    <type id="highway.residential_speed_8.33" priority="3" speed="8.33" disallow="pedestrian tram rail_urban rail rail_electric ship"/>
+
+    <edge id=":1_0" function="internal">
+        <lane id=":1_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric ship" speed="22.22" length="2.63" width="3.50" shape="781416.37,6700652.40 781417.75,6700650.16"/>
+    </edge>
+    <edge id=":11_0" function="internal">
+        <lane id=":11_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric ship" speed="5.04" length="4.61" width="3.50" shape="781431.29,6700628.06 781431.97,6700627.64 781433.47,6700627.06 781435.63,6700626.64"/>
+        <lane id=":11_0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric ship" speed="3.91" length="2.35" width="3.50" shape="781432.41,6700628.69 781432.95,6700628.60 781434.75,6700628.59"/>
+    </edge>
+    <edge id=":4_0" function="internal">
+        <lane id=":4_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric ship" speed="36.11" length="2.67" width="3.50" shape="781409.94,6700660.51 781411.35,6700658.24"/>
+    </edge>
+
+    <edge id="1732" from="4" to="1" priority="3" type="highway.residential" spreadType="center" length="7.71">
+        <lane id="1732_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric ship" speed="36.11" length="7.71" width="3.50" customShape="1" shape="781411.35,6700658.24 781411.76,6700657.64 781414.20,6700654.97 781415.93,6700653.04 781416.37,6700652.40"/>
+    </edge>
+    <edge id="421" from="8" to="4" priority="3" type="highway.residential" spreadType="center" length="175.88">
+        <lane id="421_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric ship" speed="36.11" length="175.88" width="3.50" customShape="1" shape="781323.17,6700813.50 781366.87,6700736.45 781409.94,6700660.51"/>
+    </edge>
+    <edge id="422" from="9" to="10" priority="3" type="highway.residential" spreadType="center" length="177.27">
+        <lane id="422_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric ship" speed="36.11" length="177.27" width="3.50" customShape="1" shape="781413.63,6700661.09 781369.91,6700738.18 781326.18,6700815.29"/>
+    </edge>
+    <edge id="883" from="11" to="7" priority="3" type="highway.residential_speed_13.89" spreadType="center" length="83.48">
+        <lane id="883_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric ship" speed="13.89" length="84.07" width="3.50" customShape="1" shape="781437.50,6700622.51 781466.99,6700636.17 781473.80,6700639.71 781481.70,6700644.28 781490.66,6700649.97 781510.69,6700663.46"/>
+        <lane id="883_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric ship" speed="13.89" length="83.48" width="3.50" customShape="1" shape="781436.06,6700625.70 781465.41,6700639.29 781472.08,6700642.76 781479.85,6700647.26 781488.72,6700652.88 781508.74,6700666.37"/>
+    </edge>
+    <edge id="94" from="1" to="11" priority="3" type="highway.residential_speed_8.33" spreadType="center" length="25.89">
+        <lane id="94_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric ship" speed="8.33" length="25.89" width="3.50" customShape="1" shape="781417.75,6700650.16 781422.81,6700641.10 781430.38,6700627.56"/>
+    </edge>
+    <edge id="990" from="5" to="6" priority="3" type="highway.residential_speed_13.89" spreadType="center" length="66.42">
+        <lane id="990_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric ship" speed="13.89" length="66.98" width="3.50" customShape="1" shape="781505.56,6700684.97 781479.77,6700667.61 781470.77,6700661.14 781463.21,6700655.26 781457.37,6700650.31 781451.81,6700645.16"/>
+        <lane id="990_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric ship" speed="13.89" length="66.42" width="3.50" customShape="1" shape="781507.51,6700682.07 781481.79,6700664.75 781472.90,6700658.36 781465.45,6700652.57 781459.72,6700647.72 781454.20,6700642.61"/>
+    </edge>
+
+    <junction id="1" type="priority" x="781417.10" y="6700651.31" incLanes="1732_0" intLanes=":1_0_0" shape="781419.27,6700651.01 781416.22,6700649.31 781414.92,6700651.42 781417.81,6700653.38">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="10" type="dead_end" x="781326.18" y="6700815.29" incLanes="422_0" intLanes="" shape="781327.70,6700816.16 781324.65,6700814.43"/>
+    <junction id="11" type="priority" x="781443.80" y="6700631.70" incLanes="94_0" intLanes=":11_0_0 :11_0_1" shape="781435.33,6700627.30 781438.22,6700620.92 781435.01,6700620.56 781433.44,6700621.24 781431.89,6700622.49 781430.36,6700624.31 781428.86,6700626.70 781431.91,6700628.41 781432.82,6700627.34 781433.37,6700627.06 781433.96,6700626.96 781434.62,6700627.04" rightOfWay="edgePriority">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="4" type="priority" x="781410.60" y="6700659.35" incLanes="421_0" intLanes=":4_0_0" shape="781412.80,6700659.22 781409.90,6700657.25 781408.42,6700659.65 781411.46,6700661.38">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="5" type="dead_end" x="781506.54" y="6700683.52" incLanes="" intLanes="" shape="781508.49,6700680.62 781504.58,6700686.42"/>
+    <junction id="6" type="dead_end" x="781453.01" y="6700643.89" incLanes="990_0 990_1" intLanes="" shape="781450.63,6700646.46 781455.39,6700641.32"/>
+    <junction id="7" type="dead_end" x="781509.71" y="6700664.91" incLanes="883_0 883_1" intLanes="" shape="781511.66,6700662.01 781507.75,6700667.82"/>
+    <junction id="8" type="dead_end" x="781323.17" y="6700813.50" incLanes="" intLanes="" shape="781324.69,6700814.37 781321.65,6700812.64"/>
+    <junction id="9" type="dead_end" x="781413.63" y="6700661.09" incLanes="" intLanes="" shape="781412.11,6700660.23 781415.15,6700661.96"/>
+
+    <connection from="1732" to="94" fromLane="0" toLane="0" contPos="-4.00" via=":1_0_0" dir="s" state="M"/>
+    <connection from="421" to="1732" fromLane="0" toLane="0" contPos="-4.00" via=":4_0_0" dir="s" state="M"/>
+    <connection from="94" to="883" fromLane="0" toLane="0" contPos="-4.00" shape="781428.52,6700630.90 781429.43,6700629.58 781430.60,6700628.48 781431.97,6700627.64 781433.47,6700627.06 781435.57,6700626.64 781438.24,6700626.53 781441.44,6700626.82 781445.12,6700627.55 781449.76,6700628.88 781455.29,6700630.91 781459.09,6700632.51" via=":11_0_0" dir="l" state="M"/>
+    <connection from="94" to="883" fromLane="0" toLane="1" contPos="-4.00" shape="781428.52,6700630.90 781429.14,6700630.07 781429.97,6700629.44 781431.41,6700628.86 781432.95,6700628.60 781435.03,6700628.59 781438.12,6700628.98 781442.18,6700629.93 781447.14,6700631.50 781453.46,6700633.92 781457.68,6700635.71" via=":11_0_1" dir="l" state="M"/>
+
+    <connection from=":1_0" to="94" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":11_0" to="883" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":11_0" to="883" fromLane="1" toLane="1" dir="l" state="M"/>
+    <connection from=":4_0" to="1732" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

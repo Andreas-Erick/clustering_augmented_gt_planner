@@ -1,0 +1,21 @@
+<?xml version="1.0" ?>
+<CommonRoadSolution benchmark_id="KS2:TR1:DEU_Augsburg-48_4_I-1:2020a" date="2025-04-10T12:22:30">
+  <ksTrajectory planningProblem="30405">
+    <ksState>
+      <x>1209038.9597</x>
+      <y>6170027.4036</y>
+      <steeringAngle>0</steeringAngle>
+      <velocity>14.3971</velocity>
+      <orientation>-0.6345</orientation>
+      <time>0</time>
+    </ksState>
+    <ksState>
+      <x>1209040.1191345719</x>
+      <y>6170026.550085729</y>
+      <steeringAngle>0.0</steeringAngle>
+      <velocity>14.19718324085145</velocity>
+      <orientation>-0.6345916316149015</orientation>
+      <time>1</time>
+    </ksState>
+  </ksTrajectory>
+</CommonRoadSolution>
