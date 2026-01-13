@@ -66,7 +66,7 @@ Install the package via poetry: ```poetry install --no-root```
 
 4. Install pacakges for clustering,
 
-```conda install scikit-learn=1.7.2```
+```conda install scikit-learn=1.7.2 numpy=1.26.4 numba=0.61.0 scipy=1.15.2```
 
 ```pip install frechetdist==0.6```
 
