@@ -18,7 +18,7 @@ trajectory_clusterer:
   application_stage: 0
   similarity_method: 3       # 1 for Euclidean distance, 2 for legacy_RMSD, 3 for RMSD, 4 for Frechet, 5 for Hausdorff
   clustering_method: 4       # 1 for HDBSCAN, 2 for KMeans, 3 for Agglomerative, 4 for Agglomerative_K, 5 for DBSCAN
-  multiproc: True            # if multiprocessing should be used
+  multiproc: False            # if multiprocessing should be used
   multithreading: False      # if multithreading should be used
   nr_processes: 12           # how many processes should be used (for multiprocessing)
   nr_threads: 12             # how many threads should be used (for multithreading)

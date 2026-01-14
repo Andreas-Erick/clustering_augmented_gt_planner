@@ -179,7 +179,8 @@ def extract_medoids_as_representatives(distance_matrix: np.ndarray, labels):
         trajectory_to_cluster_dict[cluster_index].append(trajectory_index)
 
     for cluster_id, trajectory_indices in trajectory_to_cluster_dict.items():
-        sub_matrix = distance_matrix[np.ix_(trajectory_indices, trajectory_indices)] #for considering only the trajectories in the specific cluster
+        sub_matrix = distance_matrix[np.ix_(trajectory_indices,
+                                            trajectory_indices)]  # for considering only the trajectories in the specific cluster
 
         row_sums = sub_matrix.sum(axis=1)
         min_submatrix_index = np.argmin(row_sums)
@@ -227,9 +228,7 @@ class TrajectoryClusterer:
         self.verbose_level = cluster_config.verbose_level
         self.skip_percentage = cluster_config.skip_percentage
         self.color = map_color_to_code(cluster_config.color)
-        # self.K = cluster_config.K
-        # self.agglomerative_K = cluster_config.agglomerative_K
-        # self.agglomerative_threshold = cluster_config.agglomerative_threshold
+
         self.config_DBSCAN = cluster_config.DBSCAN
         self.config_HDBSCAN = cluster_config.HDBSCAN
         self.config_KMeans = cluster_config.KMeans

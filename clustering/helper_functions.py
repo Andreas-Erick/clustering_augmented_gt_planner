@@ -27,7 +27,7 @@ def build_RMSE_distance_matrix_fast(samples):
         data_list = [np.stack([t.cartesian.x, t.cartesian.y], axis=1) for t in samples]
         data_matrix = np.array(data_list)
     except ValueError as e:
-        print("Error: All trajectories must be the same length for vectorized calculation!")
+        print("Error: All trajectories must be the same length for vectorized calculation.")
         raise e
     N_samples = data_matrix.shape[0]
     Length = data_matrix.shape[1]

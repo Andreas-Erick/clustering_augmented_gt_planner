@@ -12,9 +12,7 @@ def euclidean_distance(t1: TrajectorySample, t2: TrajectorySample):
     Calculates the Euclidean distance between two trajectories.
     """
     t1_trajectory, t2_trajectory = transform(t1, t2)
-    #pointwise_distance = np.linalg.norm(t1_trajectory - t2_trajectory, axis=1)
     euclidean_dist = np.linalg.norm(t1_trajectory - t2_trajectory)
-    #return pointwise_distance.mean()
     return euclidean_dist
 
 def RMSD(t1: TrajectorySample, t2: TrajectorySample):
@@ -47,7 +45,7 @@ def hausdorff_distance(t1: TrajectorySample, t2: TrajectorySample):
 
 def transform(t1: TrajectorySample, t2: TrajectorySample):
     """
-
+    Transforms a TrajectorySample object into a list of (x,y) points.
     """
     t1_cartesian = t1.cartesian
     t2_cartesian = t2.cartesian
@@ -59,6 +57,6 @@ def transform(t1: TrajectorySample, t2: TrajectorySample):
 
 def trajectory_to_vector(traj: np.ndarray):
     """
-
+    Converts a trajectory to a vector.
     """
     return traj.flatten()
