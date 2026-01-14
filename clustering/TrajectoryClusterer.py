@@ -25,6 +25,8 @@ RESET = "\033[0m"
 The parameters for the clustering algorithms are provided by scikit-learn:
 Scikit-learn: Machine Learning in Python, Pedregosa et al., JMLR 12, pp. 2825-2830, 2011.
 API design for machine learning software: experiences from the scikit-learn project, Buitinck et al., 2013.
+
+Link: https://scikit-learn.org/stable/api/sklearn.cluster.html
 """
 
 
