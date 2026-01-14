@@ -302,7 +302,7 @@ class TrajectoryClusterer:
                                                         min_samples=self.config_HDBSCAN.min_samples)
 
             self.print_info(f"Number of unique labels: {len(np.unique(labels))}", for_level=2)
-            # medoids = get_cluster_medoids(cluster_labels=labels, distance_matrix=distance_matrix)
+
             medoids = extract_medoids_as_representatives(distance_matrix=distance_matrix, labels=labels)
             return medoids, labels, clusterer, "HDBSCAN"
         elif cluster_method == "KMeans":
@@ -326,7 +326,7 @@ class TrajectoryClusterer:
             labels, clusterer = clustering_with_AgglomerativeClustering(distance_matrix=distance_matrix,
                                                                         threshold=self.config_Agglomerative.distance_threshold,
                                                                         linkage=self.config_Agglomerative.linkage)
-            # medoids = get_cluster_medoids(cluster_labels=labels, distance_matrix=distance_matrix)
+
             self.print_info(f"Number of unique labels: {len(np.unique(labels))}", for_level=2)
             medoids = extract_medoids_as_representatives(distance_matrix=distance_matrix, labels=labels)
             return medoids, labels, clusterer, "Agglomerative"
@@ -337,7 +337,7 @@ class TrajectoryClusterer:
                 n_clusters=self.config_Agglomerative_K.n_clusters,
                 linkage=self.config_Agglomerative_K.linkage,
                 distance_matrix=distance_matrix)
-            # medoids = get_cluster_medoids(cluster_labels=labels, distance_matrix=distance_matrix)
+
             self.print_info(f"Number of unique labels: {len(np.unique(labels))}", for_level=2)
             medoids = extract_medoids_as_representatives(distance_matrix=distance_matrix, labels=labels)
             return medoids, labels, clusterer, "Agglomerative_K"
@@ -346,7 +346,7 @@ class TrajectoryClusterer:
             distance_matrix = self.get_distance_matrix(trajectories=trajectories, similarity_measure=similarity_measure)
             labels, clusterer = clustering_with_DBSCAN(distance_matrix=distance_matrix, eps=self.config_DBSCAN.eps,
                                                        min_samples=self.config_DBSCAN.min_samples)
-            # medoids = get_cluster_medoids(cluster_labels=labels, distance_matrix=distance_matrix)
+
             self.print_info(f"Number of unique labels: {len(np.unique(labels))}", for_level=2)
             medoids = extract_medoids_as_representatives(distance_matrix=distance_matrix, labels=labels)
             return medoids, labels, clusterer, "DBSCAN"
