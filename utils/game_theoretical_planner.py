@@ -167,7 +167,7 @@ class GameTheorecialPlanner:
                 ref_path, start_time, state_current_ego, verbose=verbose,
             )
             return best_trajectory_ego, None
-        else:  #TODO Interesting for time measurement
+        else:
             # estimate obstacle's SVO online
             start = time.time()
             self.update_players_svo()

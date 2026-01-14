@@ -95,7 +95,7 @@ def simulate_with_gt_planner(
         "scenario_name"
     ] = current_scenario.scenario_id
 
-    # TODO Place for adding the name to the config to use later in clustering
+
     config.plotting.scenario_name = current_scenario.scenario_id
 
     print("[SUMO] GT planner running ...")
@@ -258,7 +258,7 @@ def simulate_with_gt_planner(
                 ego_id=ego_id,
             )
 
-            # trajectory  TODO Interesting times_planner
+            # trajectory
             start = time.time()
             result_ego, result_obs = gt_planner.planner(reference_path, planner_x_0)
             next_state = result_ego.state_list[1]

@@ -68,7 +68,7 @@ plt.rcParams.update(
 )
 
 
-# TODO Interesting
+#
 def visualize_sample_result(
         scenario: Scenario,
         timestep: int,
@@ -158,7 +158,7 @@ def visualize_sample_result(
 
                     label="Sampled Trajectories",
                 )
-            # TODO Change width
+            #
         # # visualize reference path
         # if sample_result.ref_path is not None:
         #     rnd.ax.plot(
@@ -1264,7 +1264,7 @@ def plot_mpc_ibr_profiles(
     plt.show()
 
 
-# TODO Interesting
+#
 def plot_scenario_with_traj(
         scenario, plot_limits, fig_size, title=None, save_plot=None, mode=None, passed_ego_id=None
 ):

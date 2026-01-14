@@ -192,7 +192,7 @@ class NashGameIBR(Game):
             return math.inf
         return cost
 
-    #TODO CLUSTER ERROR
+
     def ego_traj_sampler_filter(self, state_current_ego, ref_path, verbose=False):
         sample_ego = self.traj_sampler.generate_trajectories(
             sample_level=self.config.game.ego_sample_level,
