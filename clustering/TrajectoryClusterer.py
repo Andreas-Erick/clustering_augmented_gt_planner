@@ -52,14 +52,7 @@ def clustering_with_HDBSCAN(distance_matrix: np.ndarray, min_cluster_size=2, min
     :param min_cluster_size
     :param min_samples
     """
-    # m_samples = None if min_samples == "None" else min_samples
-    # clusterer = hdbscan.HDBSCAN(
-    #     metric="precomputed",
-    #     min_cluster_size=min_cluster_size,
-    #     min_samples=m_samples,
-    # )
-    # labels = clusterer.fit_predict(distance_matrix)
-    # return labels, clusterer
+
     m_samples = None if min_samples == "None" else min_samples
     clusterer = HDBSCAN(
         metric="precomputed",
