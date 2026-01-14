@@ -382,7 +382,7 @@ class TrajectoryClusterer:
             distance_matrix = build_RMSE_distance_matrix_fast(new_trajectories)
             end_time = time.perf_counter()
             total_time = end_time - start_time
-            self.print_info(f"Computing the fast RMSD distance matrix took: {total_time:.2f} seconds", for_level=2)
+            self.print_info(f"Computing the fast RMSD distance matrix took: {total_time:.4f} seconds", for_level=2)
             return distance_matrix
 
         if self.multiproc:
