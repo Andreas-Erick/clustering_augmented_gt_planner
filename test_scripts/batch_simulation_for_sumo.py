@@ -122,7 +122,7 @@ if __name__ == "__main__":
     print(f"find {len(all_scenario_folders)} scenarios in {scenario_dir}")
     results = []
     count = 0
-    scenarios_that_pass = load_names_into_set()
+    #scenarios_that_pass = load_names_into_set()
     for scenario_folder in tqdm(all_scenario_folders, desc="Processing Scenarios"):
         # if scenario_folder not in scenarios_that_pass:
         #     continue

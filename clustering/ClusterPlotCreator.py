@@ -1,4 +1,3 @@
-
 import matplotlib.pyplot as plt
 import numpy as np
 from pathlib import Path
@@ -9,13 +8,12 @@ directory_of_this_file = Path(__file__).resolve().parent
 root_directory = directory_of_this_file.parent
 plots_directory = root_directory / "clustering" / "plots"
 
-colors = [
-    '#3b0f70', '#51127c', '#641a80', '#782281', '#8c2981',
-    '#a1307e', '#b73779', '#ca3e72', '#de4968', '#ed5a5f',
-    '#f7705c', '#fc8961', '#fe9f6d', '#feb77e', '#fecf92'
-]
 
 class ClusterPlotCreator:
+    """
+    class for creating cluster-specific plots
+    """
+
     def __init__(self, cluster_method, measure_name, plot_config, cartesian_samples, labels, clusterer,
                  initial_nr_trajectories, final_nr_trajectories):
         self.cluster_method = cluster_method
@@ -78,7 +76,9 @@ class ClusterPlotCreator:
         plt.show()
 
     def plot_cluster_sizes(self):
-
+        """
+        method for creating bar charts that show the trajectory distribution
+        """
 
         path, other_path = self.create_directory_path(cluster_method=self.cluster_method,
                                                       measure_name=self.measure_name,
@@ -87,14 +87,13 @@ class ClusterPlotCreator:
             unique, counts = np.unique(self.labels, return_counts=True)
             x_labels = [("noise" if lab == -1 else str(lab)) for lab in unique]
 
-
             plt.figure(figsize=self.plot_config.bar_chart_figure_size)
             plt.bar(x_labels, counts)
             plt.xlabel("Cluster label")
             plt.ylabel("Cluster size")
             plt.gca().yaxis.set_major_locator(MaxNLocator(integer=True))
             plt.gca().xaxis.set_major_locator(MaxNLocator(integer=True))
-            #plt.title("Cluster sizes (including noise)") if self.cluster_method == "HDBSCAN" else plt.title("Cluster sizes")
+            # plt.title("Cluster sizes (including noise)") if self.cluster_method == "HDBSCAN" else plt.title("Cluster sizes")
             # plt.text(
             #     0.99, 0.99, additional_info,
             #     transform=plt.gca().transAxes,
@@ -107,7 +106,6 @@ class ClusterPlotCreator:
             plt.savefig(path, dpi=300)
             plt.savefig(other_path, dpi=300)
             plt.show()
-
 
     def create_directory_path(self, cluster_method, measure_name, bar_chart=False):
         plots_dir = plots_directory / str(self.scenario_name)
@@ -125,7 +123,7 @@ class ClusterPlotCreator:
                 other_path = plots_dir / f"{self.cluster_method}_{self.initial_nr_trajectories}_bar_chart.pdf"
             else:
                 path = plots_dir / f"{self.cluster_method}_{measure_name}.pdf"
-        return path,other_path
+        return path, other_path
 
     def create_information_for_plots(self):
         info = f"Initial Number of Trajectories: {self.initial_nr_trajectories}\n"

@@ -21,13 +21,11 @@ CYAN = "\033[36m"
 WHITE = "\033[37m"
 RESET = "\033[0m"
 
-
 """
 The parameters for the clustering algorithms are provided by scikit-learn:
 Scikit-learn: Machine Learning in Python, Pedregosa et al., JMLR 12, pp. 2825-2830, 2011.
 API design for machine learning software: experiences from the scikit-learn project, Buitinck et al., 2013.
 """
-
 
 
 def map_color_to_code(color):
@@ -164,6 +162,9 @@ def clustering_with_Agglomerative_K_Clustering(distance_matrix: np.ndarray, n_cl
 
 
 def extract_medoids_as_representatives(distance_matrix: np.ndarray, labels):
+    """
+    Method for extracting the medoid as a cluster representative
+    """
     trajectory_to_cluster_dict = {}
     medoids_dict = {}
     for _, cluster_index in enumerate(labels):
@@ -178,7 +179,7 @@ def extract_medoids_as_representatives(distance_matrix: np.ndarray, labels):
         trajectory_to_cluster_dict[cluster_index].append(trajectory_index)
 
     for cluster_id, trajectory_indices in trajectory_to_cluster_dict.items():
-        sub_matrix = distance_matrix[np.ix_(trajectory_indices, trajectory_indices)]
+        sub_matrix = distance_matrix[np.ix_(trajectory_indices, trajectory_indices)] #for considering only the trajectories in the specific cluster
 
         row_sums = sub_matrix.sum(axis=1)
         min_submatrix_index = np.argmin(row_sums)
@@ -190,6 +191,9 @@ def extract_medoids_as_representatives(distance_matrix: np.ndarray, labels):
 
 
 def extract_closest_trajectories_to_centroids(cluster_labels: np.ndarray, centroids, matrix):
+    """
+    Method for extracting the closest trajectory to the centroid as a cluster representative
+    """
     representatives = []
     trajectory_to_cluster_dict = {}
     for _, cluster_index in enumerate(cluster_labels):
@@ -378,6 +382,7 @@ class TrajectoryClusterer:
 
         new_trajectories, nr_skipped, initial_nr, percentage = skip_trajectory_states(trajectories=trajectories,
                                                                                       percentage=self.skip_percentage)
+        self.print_info(f"Number of states skipped: {nr_skipped} out of {initial_nr} ({percentage}%)\n", for_level=2)
         if self.name_measure == "rmsd":
             start_time = time.perf_counter()
             distance_matrix = build_RMSE_distance_matrix_fast(new_trajectories)
@@ -386,7 +391,6 @@ class TrajectoryClusterer:
             self.print_info(f"Computing the fast RMSD distance matrix took: {total_time:.2f} seconds", for_level=2)
             return distance_matrix
 
-        self.print_info(f"Number of states skipped: {nr_skipped} out of {initial_nr} ({percentage}%)\n", for_level=2)
         if self.multiproc:
             start_time = time.perf_counter()
             distance_matrix = build_distance_matrix_multiproc(new_trajectories, similarity_measure, self.nr_processes)

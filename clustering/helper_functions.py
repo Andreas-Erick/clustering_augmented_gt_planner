@@ -143,10 +143,12 @@ def map_to_similarity_measure(similarity_int):
     if similarity_int == 1:
         return euclidean_distance, "euclidean"
     elif similarity_int == 2:
-        return RMSD, "rmsd"
+        return RMSD, "legacy_rmsd"
     elif similarity_int == 3:
-        return frechet_distance, "frechet_distance"
+        return RMSD, "rmsd"
     elif similarity_int == 4:
+        return frechet_distance, "frechet_distance"
+    elif similarity_int == 5:
         return hausdorff_distance, "hausdorff_distance"
     else:
         raise ValueError(f"Invalid similarity_int: {similarity_int}")
