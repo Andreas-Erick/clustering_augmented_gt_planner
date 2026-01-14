@@ -2,7 +2,7 @@
 name = "commonroad-game-theoretic-planner"
 version = "0.2.0"
 description = "CommonRoad Game-Theoretic Planner"
-authors = ["Junjie Wang <junjie.wang@tum.de>"]
+authors = ["Junjie Wang <junjie.wang@tum.de>", "Andreas-Erick Lazar <andreas.erick.lazar@tum.de>"]
 
 [tool.poetry.dependencies]
 python = ">=3.10,<3.12"
