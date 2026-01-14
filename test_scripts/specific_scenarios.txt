@@ -1,0 +1,3 @@
+../interactive_scenarios/DEU_Augsburg-45_2_I-1
+../interactive_scenarios/DEU_Augsburg-44_2_I-1
+../interactive_scenarios/DEU_Essen-53_3_I-1
