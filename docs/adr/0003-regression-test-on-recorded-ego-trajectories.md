@@ -45,5 +45,10 @@ every push and pull request.
   fixed. Check the log for fallback warnings before re-recording.
 - The tolerance absorbs solver round-off across machines; a change
   smaller than 1 mm is not detected.
+- The closed loop can amplify floating-point differences between
+  environments: on GitHub Actions (pip) `NASH_CLOSED_LOOP` drifts by
+  up to 0.84 m from the reference recorded in the conda environment.
+  CI skips that mode (`MACHINE_DEPENDENT` in the test); run the full
+  test locally before re-recording or merging planner changes.
 - Re-recording is a deliberate step, so it cannot be done by
   accident, but a careless re-record would also accept a bug.
