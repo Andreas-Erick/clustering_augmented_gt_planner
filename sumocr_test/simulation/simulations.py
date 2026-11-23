@@ -17,20 +17,12 @@ import sys
 import time
 from collections import defaultdict
 from enum import Enum, unique
-from math import cos, sin
 from typing import Dict, Optional, Tuple
 import csv
 from pathlib import Path
 
 from commonroad_route_planner.route_planner import RoutePlanner
 
-from utils.visualization import (
-    plot_cost_history_with_sumo,
-    plot_position_history_with_sumo,
-    plot_profile_history_with_sumo,
-    plot_reference_path,
-    plot_svo_history_with_sumo,
-)
 
 sys.path.append("../../")
 import commonroad_route_planner.utility.polyline_operations.polyline_operations as pops
@@ -39,7 +31,6 @@ from commonroad.common.file_reader import CommonRoadFileReader
 from commonroad.common.solution import Solution
 from commonroad.planning.planning_problem import PlanningProblemSet
 from commonroad.scenario.scenario import Scenario
-from commonroad.scenario.state import CustomState, InitialState
 from sumocr.interface.ego_vehicle import EgoVehicle
 from sumocr.interface.sumo_simulation import SumoSimulation
 from sumocr.scenario import ScenarioWrapper
@@ -48,10 +39,6 @@ from sumocr.sumo_docker.interface.docker_interface import SumoInterface
 from sumocr.visualization.video import create_video
 
 from driving_environment.vehicle import STORE_ROUTE_BY_ID
-from sumocr_test.planner.commonroad_rp.exemplary_planner import (
-    simulate_with_exemplary_planner,
-)
-from sumocr_test.simulation import visualize_id_convert
 from test_scripts.gt_planner_for_sumo import (
     cost_hist_court,
     cost_hist_ego,

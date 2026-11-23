@@ -19,6 +19,12 @@
 - **Without online SVO estimation** (`game.online_estimate_svo: False`) the follower SVO falls back to
   `game.default_svo` when none is given.
 
+### Lint fixes
+- `QPPlanner` compared the solver status with `is not "optimal"` (string identity); it now uses `!=`.
+- `driving_environment.helper` called `create_curvilinear_states`, which is defined nowhere; a stub now
+  raises `NotImplementedError` (only the unused `create_vehicle` / `update_vehicle` helpers reach it).
+- Unused and duplicate imports were removed across the repository.
+
 ### Configuration
 - `trajectory_clusterer.application_stage` accepts 0 (before collision checks) or 1 (after); 2 is still read as 1,
   any other value is an error. Previously 1 and 2 each worked in only one sampling mode.

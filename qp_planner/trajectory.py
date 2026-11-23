@@ -1,7 +1,6 @@
 import copy
 import enum
 import logging
-import math
 from typing import List
 
 import commonroad.common.validity as val

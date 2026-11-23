@@ -24,7 +24,6 @@ from sumocr_test.simulation.solution_check import (
     SolutionCheckerException,
     valid_solution,
 )
-from visualize_scenarios import visualize_scenarios
 scenario_dir = "../interactive_scenarios"
 solution_dir = "../interactive_scenarios_solutions"
 

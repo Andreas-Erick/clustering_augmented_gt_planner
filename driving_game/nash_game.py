@@ -193,7 +193,7 @@ class NashGameIBR(Game):
             state_list = self.ego_traj_sampler_filter(state_current_ego, ref_path)
             if state_list is not None:
                 print(
-                    f"[BestResponsePlayer] use sample trajectory as ego vehicle trajectory"
+                    "[BestResponsePlayer] use sample trajectory as ego vehicle trajectory"
                 )
                 first_state = state_list[0]
                 print(

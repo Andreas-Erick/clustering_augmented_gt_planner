@@ -14,7 +14,7 @@ from commonroad.planning.planning_problem import PlanningProblemSet
 from commonroad.prediction.prediction import TrajectoryPrediction
 from commonroad.scenario.obstacle import ObstacleType, StaticObstacle
 from commonroad.scenario.scenario import Scenario
-from commonroad.scenario.state import InitialState, KSState
+from commonroad.scenario.state import InitialState
 from commonroad.scenario.trajectory import Trajectory
 from commonroad_dc.boundary import construction
 from commonroad_dc.collision.collision_detection.pycrcc_collision_dispatch import (
@@ -24,7 +24,6 @@ from commonroad_dc.collision.collision_detection.pycrcc_collision_dispatch impor
 from commonroad_dc.feasibility.feasibility_checker import FeasibilityException
 from commonroad_dc.feasibility.vehicle_dynamics import (
     VehicleDynamics,
-    VehicleParameterMapping,
 )
 from commonroad_dc.pycrcc import CollisionChecker, CollisionObject
 

@@ -1,25 +1,18 @@
 import logging
-import time
 from typing import List, Tuple, Union
 
 import commonroad.common.validity as val
 import cvxpy
-import mosek
 import numpy as np
 from commonroad_dc.geometry.geometry import CurvilinearCoordinateSystem
 from cvxpy import (
-    ECOS,
-    GUROBI,
     MOSEK,
-    OSQP,
     Minimize,
     Parameter,
     Problem,
     SolverError,
     Variable,
-    abs,
     norm,
-    norm1,
     quad_form,
     square,
 )

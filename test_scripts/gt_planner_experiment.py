@@ -32,9 +32,7 @@ from utils.utilities import update_prediction
 from utils.visualization import (
     plot_ego_obs_computation_times_scatter,
     plot_MPC_IBR_computation_times_boxplot,
-    plot_reference_path,
     plot_scenario_with_traj,
-    plot_svo_evolution,
 )
 
 plt.rcParams["text.usetex"] = True

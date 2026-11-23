@@ -120,7 +120,7 @@ def simulate_with_gt_planner(
             next_state.steering_angle = 0
         if not hasattr(next_state, "yaw_rate"):
             next_state.yaw_rate = 0
-        print(f"[SUMO] GT planner failed ...")
+        print("[SUMO] GT planner failed ...")
         if planning_problem.goal.is_reached(next_state):
             print("[SUMO] GT planner reached goal.")
             GOAL_REACHED_EGO_IDS.add(ego_id)
@@ -176,7 +176,7 @@ def _plan_step(current_scenario, state_current_ego, planning_problem, planning_p
     planning_Stackelberg_times.extend(gt_planner.stackelberg_game_times)
     next_state = result_ego.state_list[1]
     times_planner.append(time.time() - start)
-    print(f"[SUMO] GT planner finished ...")
+    print("[SUMO] GT planner finished ...")
 
     if planning_problem.goal.is_reached(next_state):
         print("[SUMO] GT planner reached goal.")

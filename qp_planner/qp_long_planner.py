@@ -1,15 +1,10 @@
 import logging
-import os
-import time
 from typing import List, Tuple, Union
 
 import cvxpy
-import mosek
 import numpy as np
 from cvxpy import (
-    GUROBI,
     MOSEK,
-    OSQP,
     Minimize,
     Parameter,
     Problem,
@@ -30,7 +25,7 @@ except ImportError:
     pass
 import commonroad.common.validity as val
 
-from qp_planner.abstract import TrajectoryPlanner, is_valid_duration
+from qp_planner.abstract import TrajectoryPlanner
 from qp_planner.constraints import LonConstraints, TIConstraints
 from qp_planner.trajectory import Trajectory, TrajectoryType, TrajPoint
 

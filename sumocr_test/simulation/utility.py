@@ -64,7 +64,7 @@ def visualize_scenario_with_trajectory(
 
         plt.close(fig)
     imageio.mimsave(gif_path, frames, fps=fps)
-    print(f"GIF is saved.")
+    print("GIF is saved.")
 
 
 def save_solution(

@@ -18,7 +18,6 @@ from commonroad_dc.geometry.util import (
     resample_polyline,
 )
 from commonroad_route_planner.route_planner import RoutePlanner
-from commonroad_route_planner.utility.visualization import visualize_route
 
 from qp_planner.configuration import (
     ConfigurationBuilder,

@@ -1,19 +1,15 @@
 import datetime
 import logging
-import math
-from decimal import Decimal
 from typing import Dict, List, Tuple, Union
 
-import cvxpy
 import matplotlib.pyplot as plt
 import numpy as np
-from commonroad.common.util import make_valid_orientation, subtract_orientations
+from commonroad.common.util import make_valid_orientation
 from commonroad.planning.planning_problem import PlanningProblem
 from commonroad.scenario.scenario import Scenario
-from commonroad.scenario.state import CustomState, InitialState, State
+from commonroad.scenario.state import CustomState, State
 
 # commonroad-io
-from commonroad.scenario.trajectory import State
 from commonroad.scenario.trajectory import Trajectory as CRTrajectory
 
 from qp_planner.configuration import (
@@ -225,7 +221,7 @@ class QPPlanner:
 
         LOGGER.debug("\t\t Longitudinal optimization")
         traj_lon, status = self.longitudinal_trajectory_planning(c_tv.lon, lon_traj_des)
-        if status is not "optimal":
+        if status != "optimal":
             raise LongitudinalTrajectoryPlanningError(
                 f"<QPPlanner/_longitudinal_trajectory_planning> "
                 f"failed, status: {status}"
@@ -615,7 +611,6 @@ class QPPlanner:
                 LOGGER.warning("\t\t\t Ref state: {}".format(s))
 
             if self.verbose:
-                from qp_planner.utils import validate_orientation
 
                 self.lat_planner.ax1.set_xlabel("s position[m]")
                 self.lat_planner.ax1.set_ylabel("d position[m]")

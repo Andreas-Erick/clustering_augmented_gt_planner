@@ -1,21 +1,15 @@
 import os
-import warnings
-from dataclasses import field
 from enum import IntEnum
-from pathlib import Path
-from typing import List, Optional, Union
+from typing import List, Union
 
 import numpy as np
 
 # commonroad-io
 from commonroad.common.solution import VehicleType
-from commonroad.planning.planning_problem import PlanningProblem
-from commonroad.scenario.scenario import Scenario
 
 # commonroad-dc
 from commonroad_dc.feasibility.vehicle_dynamics import VehicleParameterMapping
 from omegaconf import DictConfig, ListConfig, OmegaConf
-from ruamel.yaml import YAML
 from vehiclemodels.vehicle_parameters import VehicleParameters
 
 

@@ -1,47 +1,31 @@
-import glob
-import math
-import multiprocessing
-import os
-import sys
-import time
-from copy import deepcopy
-from multiprocessing.context import Process
 
-import commonroad_dc.pycrcc as pycrcc
 
 # third party
 import numpy as np
 
 # commonroad-io
-from commonroad.common.file_reader import CommonRoadFileReader
-from commonroad.common.file_writer import CommonRoadFileWriter, OverwriteExistingFile
 from commonroad.common.util import AngleInterval, Interval
 from commonroad.geometry.shape import Rectangle
 from commonroad.planning.goal import GoalRegion
 from commonroad.planning.planning_problem import PlanningProblem
 from commonroad.prediction.prediction import TrajectoryPrediction
 from commonroad.scenario.obstacle import ObstacleType
-from commonroad.scenario.scenario import DynamicObstacle, Scenario, Tag
+from commonroad.scenario.scenario import DynamicObstacle, Scenario
 from commonroad.scenario.state import (
     CustomState,
     ExtendedPMState,
     InitialState,
     KSState,
 )
-from commonroad.scenario.trajectory import State, Trajectory
-from commonroad.visualization.mp_renderer import MPRenderer
+from commonroad.scenario.trajectory import Trajectory
 from commonroad_dc.geometry.util import (
-    compute_curvature_from_polyline,
     compute_orientation_from_polyline,
     compute_pathlength_from_polyline,
 )
 from commonroad_dc.pycrccosy import CurvilinearCoordinateSystem
 
 # commonroad-route-planner
-from commonroad_route_planner.route_planner import RoutePlanner
-from matplotlib import pyplot as plt
 
-from utils.data_structure import CartesianState
 from utils.utilities import update_lanelet_assignment
 
 

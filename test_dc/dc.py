@@ -1,8 +1,7 @@
-import os
 import matplotlib.pyplot as plt
 
 from commonroad.common.file_reader import CommonRoadFileReader
-from commonroad.scenario.state import TraceState, CustomState
+from commonroad.scenario.state import CustomState
 from commonroad.visualization.mp_renderer import MPRenderer
 
 # load the exemplary CommonRoad scenario using the CommonRoad file reader
@@ -11,7 +10,7 @@ scenario, planning_problem_set = CommonRoadFileReader('ZAM_Tutorial-1_2_T-1.xml'
 from commonroad_dc.collision.collision_detection.pycrcc_collision_dispatch import create_collision_checker, \
     create_collision_object
 import numpy as np
-from commonroad.scenario.trajectory import State, Trajectory
+from commonroad.scenario.trajectory import Trajectory
 from commonroad.prediction.prediction import TrajectoryPrediction
 from commonroad.geometry.shape import Rectangle
 # create a trajectory for the ego vehicle starting at time step 0

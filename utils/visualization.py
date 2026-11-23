@@ -1,16 +1,13 @@
 import copy
 import os
 from enum import Enum
-from itertools import cycle
 from pathlib import Path
-from typing import List, Tuple
+from typing import List
 
 import matplotlib
 import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
-import matplotlib.ticker as ticker
 import numpy as np
-import seaborn as sns
 from commonroad.planning.planning_problem import PlanningProblem
 from commonroad.scenario.obstacle import DynamicObstacle
 
@@ -96,7 +93,6 @@ def visualize_sample_result(
     will visualize on the existing object)
     :param save_path: Path to save plot as .png (optional)
     """
-    from utils.trajectory import SampleResult
 
     # create renderer object (if no existing renderer is passed)
     # plot_limits = [1218975, 1219050, 6376550, 6376600]

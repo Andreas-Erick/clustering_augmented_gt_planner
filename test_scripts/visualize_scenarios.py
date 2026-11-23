@@ -4,16 +4,12 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 from commonroad.common.file_reader import CommonRoadFileReader
-from utils.visualization import plot_scenario_with_traj
 
 from commonroad.visualization.mp_renderer import (
-    DynamicObstacleParams,
     MPRenderer,
-    OccupancyParams,
 )
 from sumocr_test.simulation.simulations import (
     load_sumo_configuration,
-    simulate_with_planner,
 )
 
 

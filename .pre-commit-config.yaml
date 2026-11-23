@@ -1,3 +1,4 @@
+exclude: ^sumocr_test/planner/  # vendored commonroad reactive planner
 repos:
   - repo: https://github.com/psf/black
     rev: 25.1.0
@@ -9,3 +10,15 @@ repos:
     hooks:
       - id: isort
         language_version: python3.10
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.4
+    hooks:
+      - id: ruff  # settings in pyproject.toml [tool.ruff]
+  - repo: local
+    hooks:
+      - id: unit-tests
+        name: unit tests (tests/)
+        entry: python -m pytest tests -q
+        language: system
+        pass_filenames: false
+        types: [python]

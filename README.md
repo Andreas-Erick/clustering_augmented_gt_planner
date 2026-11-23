@@ -75,9 +75,11 @@ Install the package via poetry: ```poetry install --no-root```
 ## Tests
 From the repository root:
 
-```python -m pytest tests test_scripts/test.py```
+```python -m pytest```
 
-`tests/` holds fast unit tests (clustering on plain point arrays, candidate evaluation); `test_scripts/test.py` runs every solve mode end to end on the highway scenario.
+`tests/` holds fast unit tests (clustering on plain point arrays, candidate evaluation, import rules); `test_scripts/test.py` runs every solve mode end to end on the highway scenario, and `test_scripts/test_planner_regression.py` compares the planned ego trajectories with a recorded reference.
+
+Install the git hooks (black, isort, ruff, unit tests) once with `pip install pre-commit && pre-commit install`. CI (`.github/workflows/ci.yml`) runs the hooks on all files and the full test suite.
 
 
 ## References

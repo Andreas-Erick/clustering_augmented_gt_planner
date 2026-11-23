@@ -8,7 +8,7 @@ from typing import Dict, List, Optional, Set, Tuple, Union
 import numba
 import numpy as np
 from commonroad.common.util import AngleInterval, Interval
-from commonroad.geometry.shape import Rectangle, Shape
+from commonroad.geometry.shape import Rectangle
 from commonroad.planning.goal import GoalRegion
 from commonroad.planning.planning_problem import PlanningProblem
 from commonroad.scenario.obstacle import DynamicObstacle, ObstacleType

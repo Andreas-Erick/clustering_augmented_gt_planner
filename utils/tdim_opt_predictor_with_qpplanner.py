@@ -7,11 +7,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 from commonroad.scenario.scenario import Scenario
 from commonroad.scenario.state import CustomState, State
-from commonroad_dc.collision.collision_detection.pycrcc_collision_dispatch import (
-    create_collision_checker,
-    create_collision_object,
-)
-from shapely import LineString
 from configurations.configuration import Configuration
 from driving_game.player import Player
 from qp_planner.constraints import LatConstraints, LonConstraints, TVConstraints
@@ -19,10 +14,8 @@ from qp_planner.initialization import set_up
 from qp_planner.qp_long_planner import QPLongDesired, QPLongState
 from qp_planner.qp_planner import QPPlanner
 from qp_planner.trajectory import Trajectory
-from qp_planner.utils import plot_position_constraints, plot_result
 from utils.utilities import update_lanelet_assignment
 from utils.vehicle_update import update_ego_vehicle
-from utils.visualization import plot_clcs_domain
 
 
 def two_dim_casadi(x, u):

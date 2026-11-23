@@ -1,10 +1,7 @@
-import math
 
 from commonroad.geometry.shape import Rectangle
 from commonroad.scenario.obstacle import DynamicObstacle, ObstacleType
 
-from scenarios.edit_scenario import add_dynamic_obstacle
-from utils.generate_prediction import generate_prediction
 
 
 def pp_to_dynamic_obstacle(

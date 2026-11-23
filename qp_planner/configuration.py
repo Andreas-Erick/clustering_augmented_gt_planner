@@ -9,12 +9,10 @@ import commonroad_dc.pycrccosy as pycrccosy
 import commonroad_reach.utility.logger as util_logger
 import numpy as np
 from commonroad.common.solution import VehicleType
-from commonroad.common.validity import is_real_number
 from commonroad.scenario.lanelet import LaneletNetwork
 from commonroad_dc.feasibility.vehicle_dynamics import VehicleParameterMapping
 
 util_logger.print_and_log_info = lambda logger, msg: None
-from commonroad_dc.geometry.geometry import CurvilinearCoordinateSystem
 
 # commonroad-reach
 from commonroad_reach.data_structure.configuration_builder import (
@@ -23,7 +21,6 @@ from commonroad_reach.data_structure.configuration_builder import (
 from omegaconf import DictConfig, ListConfig, OmegaConf
 
 # commonroad-io
-from vehiclemodels.vehicle_parameters import VehicleParameters
 
 LOGGER = logging.getLogger(__name__)
 

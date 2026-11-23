@@ -108,5 +108,16 @@ pre-commit = "^4.1.0"
 requires = ["poetry-core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"
 
+[tool.pytest.ini_options]
+testpaths = ["tests", "test_scripts/test.py", "test_scripts/test_planner_regression.py"]
+pythonpath = ["."]
+
+[tool.ruff]
+extend-exclude = ["sumocr_test/planner", "*.ipynb"]  # vendored reactive planner; scratch notebooks
+
+[tool.ruff.lint]
+select = ["F"]  # pyflakes: undefined names, unused imports, duplicate definitions, literal comparisons
+ignore = ["F841"]  # unused locals are kept on purpose for debugging and commented-out plots
+
 [tool.isort]
 profile = "black"

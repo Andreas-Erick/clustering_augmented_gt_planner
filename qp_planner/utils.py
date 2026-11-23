@@ -7,7 +7,6 @@ from commonroad.common.file_reader import CommonRoadFileReader
 from commonroad.visualization.draw_params import (
     DynamicObstacleParams,
     OccupancyParams,
-    TrajectoryParams,
 )
 from commonroad.visualization.mp_renderer import MPRenderer
 from matplotlib import pyplot as plt

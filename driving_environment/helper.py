@@ -23,6 +23,14 @@ from driving_environment.road_network import Lane, RoadNetwork
 from driving_environment.vehicle import Vehicle
 
 
+def create_curvilinear_states(*args, **kwargs):
+    """
+    Placeholder: this function was never ported into this repository, so create_vehicle,
+    update_vehicle and the *_scenario_vehicles helpers built on them cannot run.
+    """
+    raise NotImplementedError("create_curvilinear_states is not available in this repository")
+
+
 @enum.unique
 class OperatingMode(enum.Enum):
     MONITOR = "monitor"

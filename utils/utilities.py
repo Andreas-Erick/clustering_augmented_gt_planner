@@ -1,7 +1,7 @@
 import copy
 import math
 import warnings
-from typing import List, Tuple, Union
+from typing import List, Union
 
 import commonroad_rp.trajectories as trajectories
 import numpy as np

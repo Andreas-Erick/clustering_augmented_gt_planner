@@ -6,7 +6,6 @@ from copy import deepcopy
 from multiprocessing.context import Process
 from typing import List, Optional
 
-import commonroad_dc.pycrcc as pycrcc
 import numpy as np
 from commonroad.planning.planning_problem import PlanningProblem
 from commonroad.scenario.obstacle import DynamicObstacle
@@ -20,7 +19,6 @@ from commonroad_rp.utility.config import ReactivePlannerConfiguration
 from commonroad_rp.utility.utils_coordinate_system import CoordinateSystem
 
 from clustering.TrajectoryClusterer import Stage, TrajectoryClusterer
-from configurations.configuration import Configuration
 from utils.utilities import find_target_lane
 
 LOGGER_PRINT = False
@@ -234,7 +232,7 @@ class TrajectorySampler:
             logger.info(
                 "=================== Starting Planning Cycle ==================="
             )
-            logger.info(f"==== Initial state Cartesian ====")
+            logger.info("==== Initial state Cartesian ====")
             logger.info(f"time_step={self.planner.x_0.time_step}")
             logger.info(
                 f"position={self.planner.x_0.position}, steering_angle={self.planner.x_0.steering_angle}, velocity={self.planner.x_0.velocity}"
@@ -242,10 +240,10 @@ class TrajectorySampler:
             logger.info(
                 f"orientation={self.planner.x_0.orientation}, acceleration={self.planner.x_0.acceleration}, yaw_rate={self.planner.x_0.yaw_rate}"
             )
-            logger.info(f"==== Initial state Curvilinear ====")
+            logger.info("==== Initial state Curvilinear ====")
             logger.info(f"longitudinal state = {x_0_lon}")
             logger.info(f"lateral state = {x_0_lat}")
-            logger.info(f"==== Target states ====")
+            logger.info("==== Target states ====")
             logger.info(
                 f"longitudinal driving mode: {self.config.sampling.longitudinal_mode}"
             )
