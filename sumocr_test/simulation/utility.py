@@ -1,5 +1,6 @@
 import copy
 import io
+import logging
 from typing import Dict
 
 import imageio
@@ -18,6 +19,8 @@ from commonroad.scenario.trajectory import Trajectory
 from commonroad.visualization.mp_renderer import MPRenderer
 from IPython import display
 from sumocr.interface.ego_vehicle import EgoVehicle
+
+logger = logging.getLogger(__name__)
 
 
 def visualize_scenario_with_trajectory(
@@ -64,7 +67,7 @@ def visualize_scenario_with_trajectory(
 
         plt.close(fig)
     imageio.mimsave(gif_path, frames, fps=fps)
-    print("GIF is saved.")
+    logger.info("saved %s", gif_path)
 
 
 def save_solution(
@@ -127,4 +130,4 @@ def save_solution(
     # write solution
     csw = CommonRoadSolutionWriter(solution)
     csw.write_to_file(output_path=output_path, overwrite=overwrite)
-    print("Trajectory saved to solution file.")
+    logger.info("trajectory saved to solution file in %s", output_path)

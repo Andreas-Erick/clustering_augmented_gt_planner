@@ -1,3 +1,4 @@
+import logging
 import os
 
 from commonroad.common.file_reader import CommonRoadFileReader
@@ -8,6 +9,9 @@ from sumocr_test.simulation.simulations import (
     load_sumo_configuration,
 )
 from sumocr_test.simulation.solution_check import valid_solution
+from utils.logging_setup import configure_logging, log_context, log_run_provenance
+
+logger = logging.getLogger(__name__)
 
 scenario_dir = "../interactive_scenarios"
 solution_dir = "../interactive_scenarios_solutions"
@@ -50,29 +54,30 @@ def check_solutions(scenario_folder, simulated_scenario_dir, solution_dir):
 
 
 if __name__ == "__main__":
+    configure_logging()
     all_scenario_folders = [
         os.path.join(scenario_dir, d)
         for d in os.listdir(scenario_dir)
         if os.path.isdir(os.path.join(scenario_dir, d))
     ]
-    print(f"find {len(all_scenario_folders)} scenarios in {scenario_dir}")
+    log_run_provenance(
+        logger, scenario_dir=scenario_dir, scenarios=len(all_scenario_folders)
+    )
     passed_count = 0
 
     for scenario_folder in tqdm(all_scenario_folders, desc="Processing Scenarios"):
-        print("-------------------------------------------------")
-        passed, info = check_solutions(
-            scenario_folder=scenario_folder,
-            simulated_scenario_dir=simulated_scenario_dir,
-            solution_dir=solution_dir,
-        )
+        with log_context(scenario=os.path.basename(scenario_folder)):
+            passed, info = check_solutions(
+                scenario_folder=scenario_folder,
+                simulated_scenario_dir=simulated_scenario_dir,
+                solution_dir=solution_dir,
+            )
+            logger.info(
+                "scenario %s: %s",
+                "passed" if passed else "not passed",
+                info,
+                extra={"passed": passed},
+            )
+        passed_count += passed
 
-        if passed:
-            print(f"Passed: {scenario_folder} => {info}")
-            passed_count += 1
-        else:
-            print(f"Not Passed: {scenario_folder} => {info}")
-        print("-------------------------------------------------")
-
-    print(
-        f"\nSummary: {passed_count} out of {len(all_scenario_folders)} scenarios passed."
-    )
+    logger.info("%d of %d scenarios passed", passed_count, len(all_scenario_folders))

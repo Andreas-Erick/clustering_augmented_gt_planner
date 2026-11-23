@@ -1,3 +1,4 @@
+import logging
 import time
 from typing import List, Union
 
@@ -21,6 +22,8 @@ from driving_game.player import Player
 from utils.fail_safe_trajectory import fail_safe
 from utils.tdim_opt_predictor_with_qpplanner import TDIMOptPredictor
 from utils.utilities import shift_orientation
+
+logger = logging.getLogger(__name__)
 
 
 class Game:
@@ -98,7 +101,7 @@ class StackelbergGameOpt(Game):
 
     def update_players_svo(self, player_id, new_svo):
         self.svo_follower = new_svo
-        print(f"[OnlineEstimateSVO] Player {player_id} => SVO updated => {new_svo}")
+        logger.info("player %s: SVO estimate updated to %s", player_id, new_svo)
 
     def determine_initial_cost(self):
         """
@@ -125,9 +128,12 @@ class StackelbergGameOpt(Game):
         try:
             self.predictor.construct_problem()
             state_list = self.predictor.solve()
-        except Exception as e:
-            print("[BestResponsePlayer] follower predictor failed, use observation")
-            print("[BestResponsePlayer]", e)
+        except Exception:
+            logger.warning(
+                "follower %s: predictor failed, using fail-safe constant trajectory",
+                self.ego_follower.id,
+                exc_info=True,
+            )
             time_step, safe_traj, fail_safe_cost = fail_safe(
                 self.config,
                 current_state=self.ego_follower.initial_state,
@@ -144,7 +150,11 @@ class StackelbergGameOpt(Game):
         t1 = time.time()
         self.result = self.best_action_ego(state_current_ego)
         t2 = time.time()
-        print(f"[StackelbergGame]: Stackelberg solve time: {t2 - t1:.2f} seconds")
+        logger.info(
+            "Stackelberg game solved in %.2f s",
+            t2 - t1,
+            extra={"duration_ms": round((t2 - t1) * 1000, 1)},
+        )
         self.solve_time.append(t2 - t1)
 
     def collides_with_leader(self) -> bool:
@@ -202,7 +212,14 @@ class StackelbergGameOpt(Game):
                 best_states_follower = self.ego_follower.temp_act
 
         if min_cost == np.inf:
-            print("[StackelbergGame]: No solution is robust enough for ego.")
+            logger.warning(
+                "no ego candidate is robust to the follower's response%s",
+                (
+                    ", using fail-safe brake trajectory"
+                    if self.config.game.use_fail_safe
+                    else ""
+                ),
+            )
             if not self.config.game.use_fail_safe:
                 return GameResult()
             time_step, safe_traj, fail_safe_cost = fail_safe(
@@ -236,12 +253,13 @@ class StackelbergGameOpt(Game):
         )
         if best_trajectory_ego.state_list:
             first_state = best_trajectory_ego.state_list[0]
-            print(
-                f"First: time_step={first_state.time_step}, position={first_state.position}"
-            )
             last_state = best_trajectory_ego.state_list[-1]
-            print(
-                f"Last: time_step={last_state.time_step}, position={last_state.position}"
+            logger.debug(
+                "ego trajectory: time step %s at %s -> time step %s at %s",
+                first_state.time_step,
+                first_state.position,
+                last_state.time_step,
+                last_state.position,
             )
         return GameResult(
             ego=best_trajectory_ego,
@@ -262,12 +280,10 @@ class StackelbergGameOpt(Game):
             self.ego_follower
         )
         cost = svo_weighted_cost(self.svo_ego, cost_egoismus, cost_courtesy)
-        print(
-            "[EvaluateCostMulti] ego Cost: cost_ego: ",
+        logger.debug(
+            "ego candidate cost: egoistic %s, courtesy %s, total %s",
             cost_egoismus,
-            "cost_courtesy: ",
             cost_courtesy,
-            "cost_total: ",
             cost,
         )
         self.log_costs(cost_egoismus, cost_courtesy, cost)

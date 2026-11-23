@@ -1,16 +1,17 @@
 import copy
+import logging
 import math
 
 import numpy as np
 
 from driving_game.player import Player
 
+logger = logging.getLogger(__name__)
+
 
 def generate_brake_trajectory(current_state, horizon, dt=0.1, a=-2.0):
-
-    print()
-    print("*** Planner failed, generating fail-safe brake trajectory. ***")
-    print()
+    # callers log why the fail-safe is used
+    logger.debug("generating fail-safe brake trajectory over %d steps", horizon)
 
     traj = []
     state = copy.deepcopy(current_state)
@@ -32,9 +33,7 @@ def generate_brake_trajectory(current_state, horizon, dt=0.1, a=-2.0):
 
 
 def generate_constant_trajectory(current_state, horizon, dt=0.1, a=-2.0):
-    print()
-    print("*** Planner failed, generating fail-safe constant trajectory. ***")
-    print()
+    logger.debug("generating fail-safe constant trajectory over %d steps", horizon)
 
     traj = []
     state = copy.deepcopy(current_state)

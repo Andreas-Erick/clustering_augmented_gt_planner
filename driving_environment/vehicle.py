@@ -511,9 +511,11 @@ class Vehicle:
         )
         try:
             candidate_holder = route_planner.plan_routes()
-        except Exception as e:
-            print(
-                f"[Vehicle] obs_id={self.id}  route_planner.plan_routes() failed: {e}"
+        except Exception:
+            logger.warning(
+                "vehicle %s: route planning failed, using fallback route",
+                self.id,
+                exc_info=True,
             )
             return self._fallback_route(road_network, goal)
 
@@ -658,7 +660,7 @@ class Vehicle:
 
     def _fallback_route(self, road_network: RoadNetwork, goal):
         if self.id in STORE_ROUTE_BY_ID:
-            print(f"[FallbackRoute] obs_id={self.id} => use stored route")
+            logger.info("vehicle %s: using stored route", self.id)
             old_data = STORE_ROUTE_BY_ID[self.id]
             old_lanelets = old_data["lanelets"]
             return (

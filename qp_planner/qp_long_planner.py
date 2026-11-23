@@ -331,10 +331,10 @@ class QPLongPlanner(TrajectoryPlanner):
                 break
 
         if self.verbose and not prob.status == "infeasible":
-            print(
-                "Created optimization with |x|={} and |u|={}".format(
-                    self._x.size, self._u.size
-                )
+            LOGGER.debug(
+                "Created optimization with |x|=%s and |u|=%s",
+                self._x.size,
+                self._u.size,
             )
             if self._slack_soft_pos:
                 LOGGER.debug(
@@ -575,10 +575,10 @@ class QPLongPlanner(TrajectoryPlanner):
         # Check result and create output trajectory
         ##########################
         if self.verbose and not self.prob.status == "infeasible":
-            print(
-                "Created optimization with |x|={} and |u|={}".format(
-                    self._x.size, self._u.size
-                )
+            LOGGER.debug(
+                "Created optimization with |x|=%s and |u|=%s",
+                self._x.size,
+                self._u.size,
             )
             if self._slack_soft_pos:
                 LOGGER.debug(

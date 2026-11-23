@@ -1,6 +1,6 @@
+import logging
 import os
 import random
-import traceback
 from pathlib import Path
 
 import numpy as np
@@ -25,6 +25,9 @@ from sumocr_test.simulation.solution_check import (
     SolutionCheckerException,
     valid_solution,
 )
+from utils.logging_setup import configure_logging, log_context, log_run_provenance
+
+logger = logging.getLogger(__name__)
 
 scenario_dir = "../interactive_scenarios"
 solution_dir = "../interactive_scenarios_solutions"
@@ -89,9 +92,10 @@ def simulate_and_check_scenario(scenario_folder: str, solution_dir: str):
             return False, ";".join(reason)
 
     except SolutionCheckerException as e:
+        logger.warning("solution check raised: %s", e)
         return False, f"SolutionCheckerException: {str(e)}"
     except Exception as e:
-        traceback.print_exc()
+        logger.exception("scenario failed")
         return False, f"Exception: {str(e)}"
 
 
@@ -114,6 +118,7 @@ def load_names_into_set():
 
 
 if __name__ == "__main__":
+    configure_logging()
 
     all_scenario_folders = [
         os.path.join(scenario_dir, d)
@@ -121,7 +126,9 @@ if __name__ == "__main__":
         if os.path.isdir(os.path.join(scenario_dir, d))
     ]
     # chosen_scenario = "../interactive_scenarios/DEU_Essen-53_3_I-1"
-    print(f"find {len(all_scenario_folders)} scenarios in {scenario_dir}")
+    log_run_provenance(
+        logger, scenario_dir=scenario_dir, scenarios=len(all_scenario_folders)
+    )
     results = []
     count = 0
     # scenarios_that_pass = load_names_into_set()
@@ -132,23 +139,21 @@ if __name__ == "__main__":
         #     continue
         np.random.seed(count)
         random.seed(count)
-        print("-------------------------------------------------")
-        print(f"Start processing scenario: {scenario_folder}")
-        print("-------------------------------------------------")
         # visualize_scenarios(scenario_folder=scenario_folder)
         # continue
-        passed, info = simulate_and_check_scenario(
-            scenario_folder=scenario_folder,
-            solution_dir=solution_dir,
-        )
-
-        if passed:
-            print(f"Passed: {scenario_folder} => {info}")
-            # write_if_passed(scenario=scenario_folder, passes=passed)
-
-        else:
-            print(f"Not Passed: {scenario_folder} => {info}")
-            # write_if_passed(scenario=scenario_folder, passes=False)
+        with log_context(scenario=os.path.basename(scenario_folder), seed=count):
+            logger.info("scenario started")
+            passed, info = simulate_and_check_scenario(
+                scenario_folder=scenario_folder,
+                solution_dir=solution_dir,
+            )
+            logger.info(
+                "scenario %s: %s",
+                "passed" if passed else "not passed",
+                info,
+                extra={"passed": passed},
+            )
+        # write_if_passed(scenario=scenario_folder, passes=passed)
 
         results.append((scenario_folder, passed, info))
         count += 1
@@ -156,4 +161,8 @@ if __name__ == "__main__":
     # Save results to CSV
     results_df = pd.DataFrame(results, columns=["Scenario", "Passed", "Info"])
     results_df.to_csv("simulation_results.csv", index=False)
-    print("Simulation results saved to simulation_results.csv")
+    logger.info(
+        "%d of %d scenarios passed, results saved to simulation_results.csv",
+        sum(passed for _, passed, _ in results),
+        len(results),
+    )

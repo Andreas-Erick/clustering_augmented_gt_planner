@@ -1,3 +1,4 @@
+import logging
 import math
 from typing import Dict, Tuple
 
@@ -26,6 +27,8 @@ from commonroad_dc.feasibility.vehicle_dynamics import (
     VehicleDynamics,
 )
 from commonroad_dc.pycrcc import CollisionChecker, CollisionObject
+
+logger = logging.getLogger(__name__)
 
 WB_REAR_AXLE = 1.4227170936
 POS_TOL = 0.02  # m
@@ -483,26 +486,26 @@ def valid_solution(
                 not ego_collision(scenario, planning_problem_set, solution),
             ]
         )
-        print("[GeneralCheck] general checks passed")
+        logger.info("general solution checks passed")
     except SolutionCheckerException as e:
-        print("[GeneralCheck] general checks NOT passed: ", e)
+        logger.warning("general solution checks failed: %s", e)
         valid_general = False
 
     try:
         feasibility_list = solution_feasible(
             solution, scenario.dt, planning_problem_set
         )
-        print("feasibility check results:", feasibility_list)
+        logger.debug("feasibility check results: %s", feasibility_list)
         all_feasible = all([result[0] for pp_id, result in feasibility_list.items()])
-        print("[FeasibilityCheck] feasibility checks passed")
+        logger.info("feasibility checks done, all feasible: %s", all_feasible)
     except SolutionCheckerException as e:
-        print("[FeasibilityCheck] feasibility checks NOT passed: ", e)
+        logger.warning("feasibility checks failed: %s", e)
         all_feasible = False
 
     valid = valid_general and all_feasible
 
     if valid:
-        print("[SolutionCheck] Solution is valid!")
+        logger.info("solution is valid")
     else:
-        print("[SolutionCheck] Solution is NOT valid.")
+        logger.warning("solution is not valid")
     return valid_general, all_feasible, valid

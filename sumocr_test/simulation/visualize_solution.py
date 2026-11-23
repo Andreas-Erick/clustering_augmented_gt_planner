@@ -1,3 +1,4 @@
+import logging
 import os
 import xml.etree.ElementTree as ET
 
@@ -14,6 +15,8 @@ from commonroad.visualization.mp_renderer import DynamicObstacleParams
 
 # from commonroad.visualization.mp_renderer import MPDrawParams, MPRenderer
 from sumocr_test.simulation.renderer import MPDrawParams, MPRenderer
+
+logger = logging.getLogger(__name__)
 
 try:
     from commonroad.prediction.prediction import TrajectoryPrediction
@@ -89,7 +92,7 @@ def visualize_solution(
     # save gif
     gif_path = "../videos/"
     if verbose:
-        print("Saving gif to", gif_path)
+        logger.info("saving gif to %s", gif_path)
         rnd.create_video(
             [scenario, planning_problem],
             gif_path + str(scenario.scenario_id) + ".gif",

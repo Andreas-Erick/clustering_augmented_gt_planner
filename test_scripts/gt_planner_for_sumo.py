@@ -1,10 +1,10 @@
 import copy
 import functools
+import logging
 import math
 import os
 import sys
 import time
-import traceback
 from math import cos, sin
 
 import numpy as np
@@ -23,6 +23,8 @@ from utils.find_players import FindPlayers
 from utils.game_theoretical_planner import GameTheoreticalPlanner
 from utils.route_assign_for_ego import assign_route_to_ego_vehicle
 from utils.utilities import update_prediction
+
+logger = logging.getLogger(__name__)
 
 # just for debugging: let planner exceptions propagate instead of falling back to the crawl step
 RAISE_PLANNER_EXCEPTIONS = False
@@ -70,10 +72,12 @@ def simulate_with_gt_planner(
     ego_id = planning_problem.planning_problem_id
 
     if ego_id in GOAL_REACHED_EGO_IDS:
-        print(f"[SUMO] Ego {ego_id} already reached goal region, skip GT Planner.")
         next_state = crawl_step(state_current_ego)
-        print(
-            f"[SUMO] Ego {ego_id} is in goal phase => next_state: pos={next_state.position}, v={next_state.velocity}"
+        logger.info(
+            "ego %s already reached the goal, crawling: pos=%s v=%.2f",
+            ego_id,
+            next_state.position,
+            next_state.velocity,
         )
         return next_state
 
@@ -104,8 +108,7 @@ def simulate_with_gt_planner(
     ] = current_scenario.scenario_id
     config.plotting.scenario_name = current_scenario.scenario_id
 
-    print("[SUMO] GT planner running ...")
-    print(f"[SUMO] {SolveMode(config.game.solve_type).name} running ...")
+    logger.debug("GT planner running with %s", SolveMode(config.game.solve_type).name)
     planner_x_0 = state_current_ego
     if not hasattr(planner_x_0, "steering_angle"):
         planner_x_0.steering_angle = 0
@@ -127,24 +130,20 @@ def simulate_with_gt_planner(
             svo_follower,
             planner_x_0,
         )
-    except Exception as e:
+    except Exception:
         if RAISE_PLANNER_EXCEPTIONS:
             raise
-        print(f"Exception: {e}")
-        traceback.print_exc()
         # decelerate to full stop if the planner failed
-        print("[SUMO] GT planner failed, generating fail-safe trajectory.")
+        logger.exception("GT planner failed for ego %s, using the crawl step", ego_id)
         next_state = crawl_step(state_current_ego)
         if not hasattr(next_state, "steering_angle"):
             next_state.steering_angle = 0
         if not hasattr(next_state, "yaw_rate"):
             next_state.yaw_rate = 0
-        print("[SUMO] GT planner failed ...")
         if planning_problem.goal.is_reached(next_state):
-            print("[SUMO] GT planner reached goal.")
+            logger.info("ego %s reached the goal", ego_id)
             GOAL_REACHED_EGO_IDS.add(ego_id)
-        for attr in next_state.attributes:
-            print(f"{attr}: {getattr(next_state, attr)}")
+        _log_state(next_state)
         cost_hist_ego.append(0)
         cost_hist_court.append(0)
         cost_hist_total.append(0)
@@ -152,9 +151,21 @@ def simulate_with_gt_planner(
 
     sys.stderr = sys.__stderr__
     planner_time = time.time() - start
-    print("[SUMO] GT planner time: ", planner_time)
+    logger.info(
+        "planning step took %.2f s",
+        planner_time,
+        extra={"duration_ms": round(planner_time * 1000, 1)},
+    )
     planner_times.append(planner_time)
     return next_state
+
+
+def _log_state(state):
+    if logger.isEnabledFor(logging.DEBUG):
+        logger.debug(
+            "next ego state: %s",
+            ", ".join(f"{a}={getattr(state, a, None)}" for a in state.attributes),
+        )
 
 
 def _plan_step(
@@ -211,17 +222,11 @@ def _plan_step(
     planning_Stackelberg_times.extend(gt_planner.stackelberg_game_times)
     next_state = result_ego.state_list[1]
     times_planner.append(time.time() - start)
-    print("[SUMO] GT planner finished ...")
-
     if planning_problem.goal.is_reached(next_state):
-        print("[SUMO] GT planner reached goal.")
+        logger.info("ego %s reached the goal", ego_id)
         GOAL_REACHED_EGO_IDS.add(ego_id)
 
-    for attr in next_state.attributes:
-        try:
-            print(f"{attr}: {getattr(next_state, attr)}")
-        except Exception as exception:
-            print(f"ATTRIBUTE EXCEPTION........................: {attr}: {exception}")
+    _log_state(next_state)
 
     # update the planned trajectory of ego
     update_prediction(ego_id, current_scenario, result_ego.state_list)
@@ -252,8 +257,11 @@ def _crawl_mode_step(findplayers, ego_id, state_current_ego, planning_problem):
         if left_steps > 0:
             next_state = crawl_step(state_current_ego)
             CRAWL_COUNT[ego_id] = left_steps - 1
-            print(
-                f"[SUMO] Ego {ego_id} crawl ({left_steps})  v={next_state.velocity:.2f}"
+            logger.info(
+                "ego %s crawling (%d steps left), v=%.2f",
+                ego_id,
+                left_steps,
+                next_state.velocity,
             )
             return next_state
         CRAWL_ACTIVE[ego_id] = False
@@ -262,14 +270,19 @@ def _crawl_mode_step(findplayers, ego_id, state_current_ego, planning_problem):
             state_current_ego.velocity = 3.0
             state_current_ego.acceleration = 0.0
             planning_problem.initial_state.velocity = 3.0
-        print(f"[SUMO] Ego {ego_id} exit crawl, v={state_current_ego.velocity:.2f}")
+        logger.info(
+            "ego %s leaves crawl mode, v=%.2f", ego_id, state_current_ego.velocity
+        )
 
     if (not ego_crawl_prev) and crawl_needed:
         CRAWL_ACTIVE[ego_id] = True
         CRAWL_COUNT[ego_id] = CRAWL_STEPS - 1
         next_state = crawl_step(state_current_ego)
-        print(
-            f"[SUMO] Ego {ego_id} enter crawl (still {CRAWL_STEPS - 1}) v={next_state.velocity:.2f}"
+        logger.info(
+            "ego %s enters crawl mode for %d steps, v=%.2f",
+            ego_id,
+            CRAWL_STEPS,
+            next_state.velocity,
         )
         return next_state
     return None

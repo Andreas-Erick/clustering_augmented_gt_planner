@@ -202,4 +202,7 @@ class GTPlannerTest(unittest.TestCase):
 
 
 if __name__ == "__main__":
+    from utils.logging_setup import configure_logging
+
+    configure_logging()
     unittest.main()

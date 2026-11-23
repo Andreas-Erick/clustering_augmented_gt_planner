@@ -268,8 +268,12 @@ class ConfigurationBuilder:
                     config_partial = OmegaConf.load(file_config)
                     name_file = path_file.split("/")[-1].split(".")[0]
 
-                except Exception as e:
-                    print(e)
+                except Exception:
+                    LOGGER.error(
+                        "could not parse default configuration %s, skipping it",
+                        path_file,
+                        exc_info=True,
+                    )
 
                 else:
                     config_default[name_file] = config_partial
@@ -308,8 +312,12 @@ class ConfigurationBuilder:
                 try:
                     config_scenario = OmegaConf.load(file_config)
 
-                except Exception as e:
-                    print(e)
+                except Exception:
+                    LOGGER.error(
+                        "could not parse %s, using the default configuration",
+                        path_config_scenario,
+                        exc_info=True,
+                    )
 
         # add scenario name to the config file
         config_scenario["general"] = {"name_scenario": name_scenario}

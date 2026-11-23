@@ -12,6 +12,7 @@ __status__ = "Integration"
 
 import copy
 import csv
+import logging
 import os
 import pickle
 import sys
@@ -49,6 +50,9 @@ from test_scripts.gt_planner_for_sumo import (
     solve_time,
     times_planner,
 )
+from utils.logging_setup import log_context
+
+logger = logging.getLogger(__name__)
 
 ego_pos_hist = []
 obs_pos_hist = defaultdict(list)
@@ -185,92 +189,97 @@ def simulate_scenario(
                 )
 
                 for idx, ego_vehicle in enumerate(ego_vehicles.values()):
-                    # retrieve the current state of the ego vehicle
-                    print()
-                    print("==============================================")
-                    print("executing time step: ", step + 1)
-                    state_current_ego = ego_vehicle.current_state  # CustomState
-                    ########################################################################
-                    # todo: Please implement your own planner here.
-                    ########################################################################
-                    # ====== Example motion planner 1: Dummy planner that decelerates to full stop
-                    """
-                    next_state = copy.deepcopy(state_current_ego)
-                    next_state.steering_angle = 0.0
-                    a = -10.0
-                    dt = 0.1
-                    if next_state.velocity > 0:
-                        v = next_state.velocity
-                        x, y = next_state.position
-                        o = next_state.orientation
-                        next_state.position = np.array(
-                            [x + v * cos(o) * dt, y + v * sin(o) * dt]
-                        )
-                        next_state.velocity += a * dt
-                    # """
-                    # ====== Example motion planner 2: CommonRoad reactive planner
-                    # Please see more details about this exemplary planner at
-                    # https://commonroad.in.tum.de/tools/commonroad-reactive-planner
-                    """
-                    next_state, cost_hist_ego_rp = simulate_with_exemplary_planner(
-                        current_scenario,
-                        state_current_ego,
-                        list(planning_problem_set.planning_problem_dict.values())[0],
-                    )
-                    solve_type = 7
-                    cost_ego.append(cost_hist_ego_rp)
-                    cost_hist_court.append(0)
-                    cost_hist_total.append(0)
-                    """
-                    # ====== motion planner 3: CommonRoad Game Theoretic Planner
-                    # """
-                    next_state = simulate_with_gt_planner(
-                        current_scenario,
-                        state_current_ego,
-                        list(planning_problem_set.planning_problem_dict.values())[0],
-                        reference_path=reference_path,
-                        route=route,
-                    )
-                    cost_ego = cost_hist_ego
-                    # """
-                    ########################################################################
-                    # todo: End of motion planner.
-                    ########################################################################
-                    # update the ego vehicle with new trajectory with only 1 state for the current step
-
-                    # planning_problem = list(planning_problem_set.planning_problem_dict.values())[0]
-                    # if abs(next_state.velocity) <= 0.3 and not planning_problem.goal.is_reached(next_state):
-                    # print(f"[SUMO] Ego velocity = 0, but goal not reached ⇒ terminate simulation loop.")
-                    # stop_simulation = True
-                    ego_pos_hist.append(next_state.position)
-                    for dyn_obs in current_scenario.dynamic_obstacles:
-                        if (
-                            dyn_obs.obstacle_id
-                            != list(
-                                planning_problem_set.planning_problem_dict.values()
-                            )[0].planning_problem_id
-                        ):
-                            obs_pos_hist[dyn_obs.obstacle_id].append(
-                                dyn_obs.initial_state.position.copy()
+                    with log_context(
+                        scenario=str(conf.scenario_name),
+                        ego_id=ego_vehicle.id,
+                        step=step + 1,
+                    ):
+                        logger.info("time step %d/%d", step + 1, num_of_steps)
+                        # retrieve the current state of the ego vehicle
+                        state_current_ego = ego_vehicle.current_state  # CustomState
+                        ########################################################################
+                        # todo: Please implement your own planner here.
+                        ########################################################################
+                        # ====== Example motion planner 1: Dummy planner that decelerates to full stop
+                        """
+                        next_state = copy.deepcopy(state_current_ego)
+                        next_state.steering_angle = 0.0
+                        a = -10.0
+                        dt = 0.1
+                        if next_state.velocity > 0:
+                            v = next_state.velocity
+                            x, y = next_state.position
+                            o = next_state.orientation
+                            next_state.position = np.array(
+                                [x + v * cos(o) * dt, y + v * sin(o) * dt]
                             )
-                    speed_hist.append(next_state.velocity)
-                    acc_hist.append(next_state.acceleration)
-                    t2 = time.time()
-                    time_his.append(t2 - t1)
-                    # """
-                    ########################################################################
-                    # todo: End of motion planner.
-                    ########################################################################
-                    # update the ego vehicle with new trajectory with only 1 state for the current step
+                            next_state.velocity += a * dt
+                        # """
+                        # ====== Example motion planner 2: CommonRoad reactive planner
+                        # Please see more details about this exemplary planner at
+                        # https://commonroad.in.tum.de/tools/commonroad-reactive-planner
+                        """
+                        next_state, cost_hist_ego_rp = simulate_with_exemplary_planner(
+                            current_scenario,
+                            state_current_ego,
+                            list(planning_problem_set.planning_problem_dict.values())[0],
+                        )
+                        solve_type = 7
+                        cost_ego.append(cost_hist_ego_rp)
+                        cost_hist_court.append(0)
+                        cost_hist_total.append(0)
+                        """
+                        # ====== motion planner 3: CommonRoad Game Theoretic Planner
+                        # """
+                        next_state = simulate_with_gt_planner(
+                            current_scenario,
+                            state_current_ego,
+                            list(planning_problem_set.planning_problem_dict.values())[
+                                0
+                            ],
+                            reference_path=reference_path,
+                            route=route,
+                        )
+                        cost_ego = cost_hist_ego
+                        # """
+                        ########################################################################
+                        # todo: End of motion planner.
+                        ########################################################################
+                        # update the ego vehicle with new trajectory with only 1 state for the current step
 
-                    # planning_problem = list(planning_problem_set.planning_problem_dict.values())[0]
-                    # if abs(next_state.velocity) <= 0.3 and not planning_problem.goal.is_reached(next_state):
-                    # print(f"[SUMO] Ego velocity = 0, but goal not reached ⇒ terminate simulation loop.")
-                    # stop_simulation = True
+                        # planning_problem = list(planning_problem_set.planning_problem_dict.values())[0]
+                        # if abs(next_state.velocity) <= 0.3 and not planning_problem.goal.is_reached(next_state):
+                        # print(f"[SUMO] Ego velocity = 0, but goal not reached ⇒ terminate simulation loop.")
+                        # stop_simulation = True
+                        ego_pos_hist.append(next_state.position)
+                        for dyn_obs in current_scenario.dynamic_obstacles:
+                            if (
+                                dyn_obs.obstacle_id
+                                != list(
+                                    planning_problem_set.planning_problem_dict.values()
+                                )[0].planning_problem_id
+                            ):
+                                obs_pos_hist[dyn_obs.obstacle_id].append(
+                                    dyn_obs.initial_state.position.copy()
+                                )
+                        speed_hist.append(next_state.velocity)
+                        acc_hist.append(next_state.acceleration)
+                        t2 = time.time()
+                        time_his.append(t2 - t1)
+                        # """
+                        ########################################################################
+                        # todo: End of motion planner.
+                        ########################################################################
+                        # update the ego vehicle with new trajectory with only 1 state for the current step
 
-                    next_state.time_step = 1
-                    trajectory_ego = [next_state]
-                    ego_vehicle.set_planned_trajectory(trajectory_ego)
+                        # planning_problem = list(planning_problem_set.planning_problem_dict.values())[0]
+                        # if abs(next_state.velocity) <= 0.3 and not planning_problem.goal.is_reached(next_state):
+                        # print(f"[SUMO] Ego velocity = 0, but goal not reached ⇒ terminate simulation loop.")
+                        # stop_simulation = True
+
+                        next_state.time_step = 1
+                        trajectory_ego = [next_state]
+                        ego_vehicle.set_planned_trajectory(trajectory_ego)
 
                 if use_sumo_manager:
                     # set the modified ego vehicles to synchronize in case of using sumo_docker
@@ -290,8 +299,10 @@ def simulate_scenario(
                     avg_solve_time = np.mean(clean_solve_times)
                 else:
                     avg_solve_time = 0
-            except Exception as e:
-                print("Exception: ", e)
+            except Exception:
+                logger.warning(
+                    "could not average the solve times, reporting -1", exc_info=True
+                )
                 avg_solve_time = -1
             # avg_solve_time = np.mean(solve_time)
             avg_time_history = np.mean(time_his)
@@ -319,34 +330,44 @@ def simulate_scenario(
             )
             avg_total_sum_R_S = total_sum_R_S / len(reactive_Stackelberg_planning_times)
 
-            print("[SUMO] pos_profiles: ", ego_pos_hist)
-            print("[SUMO] ego_speed_profiles", speed_hist)
-            print("[SUMO] ego_acc_profiles", acc_hist)
-            print("[SUMO] ego_cost_hist", cost_ego)
-            print("[SUMO] court_cost_hist", cost_hist_court)
-            print("[SUMO] total_cost_hist", cost_hist_total)
-            print("[SUMO] solve_time: ", solve_time)
-            print(
-                f"[SUMO] average_solve_time: {avg_solve_time} for a length of {clean_solve_times}"
-            )
-            print("[SUMO] time_his: ", time_his)
-            print(
-                f"[SUMO] average time_his: {avg_time_history} given a length of {len(time_his)} time steps"
-            )
             time_elapsed = time_end - time_start
-
-            print(
-                f"[SUMO] average planner times: {avg_planner_times} given a length of {len(planner_times)}"
+            summary_context = {"scenario": str(conf.scenario_name)}
+            logger.info(
+                "simulation profiles",
+                extra={
+                    **summary_context,
+                    "ego_positions": ego_pos_hist,
+                    "ego_speeds": speed_hist,
+                    "ego_accelerations": acc_hist,
+                    "cost_ego": cost_ego,
+                    "cost_courtesy": cost_hist_court,
+                    "cost_total": cost_hist_total,
+                    "solve_times": solve_time,
+                    "step_times": time_his,
+                },
             )
-            print(
-                f"[SUMO] average times planner: {avg_times_planner} given a length of {len(times_planner)}"
+            logger.info(
+                "simulation finished: %d steps in %.1f s",
+                len(time_his),
+                time_elapsed,
+                extra={
+                    **summary_context,
+                    "steps": len(time_his),
+                    "time_elapsed_s": time_elapsed,
+                    "avg_step_time_s": avg_time_history,
+                    "avg_solve_time_s": avg_solve_time,
+                    "solves": len(clean_solve_times),
+                    "avg_planner_time_s": avg_planner_times,
+                    "planner_calls": len(planner_times),
+                    "avg_gt_plan_time_s": avg_times_planner,
+                    "gt_plans": len(times_planner),
+                    "avg_stackelberg_time_s": avg_Stackelberg,
+                    "avg_reactive_time_s": avg_Reactive,
+                    "total_reactive_plus_stackelberg_s": total_sum_R_S,
+                    "avg_reactive_plus_stackelberg_s": avg_total_sum_R_S,
+                    "avg_stackelberg_game_time_s": avg_just_Stackelberg,
+                },
             )
-            print(f"[SUMO] average Stackelberg time: {avg_Stackelberg}")
-            print(f"[SUMO average Reactive time: {avg_Reactive}")
-            print(f"[SUMO] total time (R+S): {total_sum_R_S}")
-            print(f"[SUMO] average of total time (R+S): {avg_total_sum_R_S}")
-            print(f"[SUMO] average just Stackelberg: {avg_just_Stackelberg}")
-            print("[SUMO] Time elapsed: ", time_elapsed)
             # plot_position_history_with_sumo(current_scenario, ego_pos_hist, obs_pos_hist, 1, save_plot=True, show_time=True, ego_id=<ego planning problem id>)
             # plot_profile_history_with_sumo(speed_hist, acc_hist, 1, save_plot=True,
             #                                scenario_name=current_scenario.scenario_id)
@@ -692,7 +713,7 @@ def create_video_for_simulation(
 ):
     """Creates the mp4 animation for the simulation result."""
     if not output_folder_path:
-        print("Output folder not specified, skipping mp4 generation.")
+        logger.info("no output folder given, skipping the mp4")
         return
 
     # create mp4 animation

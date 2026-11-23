@@ -1,4 +1,5 @@
 import copy
+import logging
 import os
 from enum import Enum
 from pathlib import Path
@@ -26,6 +27,8 @@ from driving_environment.world import World
 from utils.data_structure import CartesianState
 from utils.trajectory import SampleResult
 from utils.utilities import calculate_safe_distance
+
+logger = logging.getLogger(__name__)
 
 
 class TUMcolor(Enum):
@@ -1220,7 +1223,7 @@ def plot_mpc_ibr_profiles(
     if save_plot:
         filename = save_dir / "Speed Profile.pdf"
         fig.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
-        print(f"saved: {filename}")
+        logger.info("saved %s", filename)
     plt.show()
 
     # for acceleration
@@ -1254,7 +1257,7 @@ def plot_mpc_ibr_profiles(
     if save_plot:
         filename = save_dir / "Acceleration Profile.pdf"
         fig.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
-        print(f"saved: {filename}")
+        logger.info("saved %s", filename)
     plt.show()
 
 
@@ -1376,7 +1379,7 @@ def plot_scenario_with_traj(
         #             {"facecolor": "none", "edgecolor": "none", "transparent": True}
         #         )
         #     fig.savefig(filename, **save_args)
-        #     print("save", f"{fmt}", "file success!")
+        #     logger.info("saved %s", filename)
         cwd = Path.cwd()
         save_dir = cwd / "scenario_visualizations"
         save_dir.mkdir(parents=True, exist_ok=True)
@@ -1388,7 +1391,7 @@ def plot_scenario_with_traj(
                     {"facecolor": "none", "edgecolor": "none", "transparent": True}
                 )
             fig.savefig(filename, **save_args)
-            print("save", f"{fmt}", "file success!")
+            logger.info("saved %s", filename)
     plt.show()
 
 
@@ -1423,7 +1426,7 @@ def plot_cost_history(cost_history_ego, cost_history_obs, save_plot=None):
     if save_plot:
         filename = save_dir / "Cost Evolution per Planning Cycle.pdf"
         plt.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
-        print(f"saved: {filename}")
+        logger.info("saved %s", filename)
 
     plt.show()
 
@@ -1446,7 +1449,7 @@ def plot_cost_diff_per_iteration_ego(cost_history_rounds, save_plot=None):
     if save_plot:
         filename = save_dir / "Cost Difference per Iteration EGO.pdf"
         plt.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
-        print(f"saved: {filename}")
+        logger.info("saved %s", filename)
 
     plt.show()
 
@@ -1467,7 +1470,7 @@ def plot_cost_diff_per_iteration_obs(cost_history_rounds, save_plot=None):
     if save_plot:
         filename = save_dir / "Cost Difference per Iteration OBS.pdf"
         plt.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
-        print(f"saved: {filename}")
+        logger.info("saved %s", filename)
 
     plt.show()
 
@@ -1490,7 +1493,7 @@ def plot_MPC_IBR_computation_times(rounds_times, save_plot=None):
     if save_plot:
         filename = save_dir / "round_computation_times.pdf"
         plt.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
-        print(f"saved: {filename}")
+        logger.info("saved %s", filename)
     plt.show()
 
 
@@ -1515,7 +1518,7 @@ def plot_MPC_IBR_computation_times_boxplot(execution_times, save_plot=None):
     if save_plot:
         filename = save_dir / "round_computation_times_boxplot.pdf"
         plt.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
-        print(f"saved: {filename}")
+        logger.info("saved %s", filename)
     plt.show()
 
 
@@ -1557,7 +1560,7 @@ def plot_ego_obs_computation_times_scatter(execution_times, save_plot=None):
         save_dir.mkdir(parents=True, exist_ok=True)
         filename = save_dir / "round_computation_times_scatter.pdf"
         plt.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
-        print(f"saved: {filename}")
+        logger.info("saved %s", filename)
 
     plt.show()
 
@@ -1575,7 +1578,7 @@ def plot_svo_evolution(svo_list, save_plot=None):
     if save_plot:
         filename = save_dir / "Obstacle's SVO Evolution per Planning Cycle.pdf"
         plt.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
-        print(f"saved: {filename}")
+        logger.info("saved %s", filename)
     plt.show()
 
 
@@ -1664,7 +1667,7 @@ def plot_cost_history_with_sumo(
         elif solve_type == 7:
             filename = save_dir / "Reactive Planner Cost Evolution per Time-Step.pdf"
         plt.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
-        print(f"saved: {filename}")
+        logger.info("saved %s", filename)
 
     plt.show()
 
@@ -1724,7 +1727,7 @@ def plot_cost_history_with_sumo_log(
         elif solve_type == 7:
             filename = save_dir / "Reactive Planner Cost Evolution per Time-Step.pdf"
         plt.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
-        print(f"saved: {filename}")
+        logger.info("saved %s", filename)
 
     plt.show()
 
@@ -1764,7 +1767,7 @@ def plot_profile_history_with_sumo(
         elif solve_type == 7:
             filename = save_dir / "Reactive Planner Speed Profile per Time-Step.pdf"
         plt.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
-        print(f"saved: {filename}")
+        logger.info("saved %s", filename)
 
     # plot acceleration
     plt.figure(figsize=(9, 5))
@@ -1799,7 +1802,7 @@ def plot_profile_history_with_sumo(
                 save_dir / "Reactive Planner Acceleration Profile per Time-Step.pdf"
             )
         plt.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
-        print(f"saved: {filename}")
+        logger.info("saved %s", filename)
 
     plt.show()
 
@@ -1969,7 +1972,7 @@ def plot_position_history_with_sumo(
         elif solve_type == 7:
             filename = save_dir / "Reactive Planner Position Profile per Time-Step.pdf"
         plt.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
-        print(f"saved: {filename}")
+        logger.info("saved %s", filename)
 
     plt.show()
 
@@ -2012,7 +2015,7 @@ def plot_jerk_history_with_sumo(
         filename = save_dir / "Jerk Profile per Time-Step.pdf"
 
         plt.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
-        print(f"saved: {filename}")
+        logger.info("saved %s", filename)
 
     plt.show()
 
@@ -2045,7 +2048,7 @@ def plot_acc_history_with_sumo(
         filename = save_dir / "Acceleration Profile per Time-Step.pdf"
 
         plt.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
-        print(f"saved: {filename}")
+        logger.info("saved %s", filename)
 
     plt.show()
 
@@ -2078,7 +2081,7 @@ def plot_vel_history_with_sumo(
         filename = save_dir / "Speed Profile per Time-Step.pdf"
 
         plt.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
-        print(f"saved: {filename}")
+        logger.info("saved %s", filename)
 
     plt.show()
 
@@ -2108,7 +2111,7 @@ def plot_svo_history_with_sumo(svo_history, save_plot=None):
         filename = save_dir / "SVO Evolution of Different Players.pdf"
 
         plt.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
-        print(f"saved: {filename}")
+        logger.info("saved %s", filename)
 
     plt.show()
 
@@ -2183,6 +2186,6 @@ def plot_solve_time_from_scenarios(
         filename = save_dir / "Solve Time Comparison.pdf"
 
         plt.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
-        print(f"saved: {filename}")
+        logger.info("saved %s", filename)
 
     plt.show()

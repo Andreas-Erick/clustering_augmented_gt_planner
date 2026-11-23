@@ -1,3 +1,4 @@
+import logging
 import math
 import time
 from collections import defaultdict
@@ -24,6 +25,20 @@ from utils.tdim_opt_predictor_with_qpplanner import TDIMOptPredictor
 from utils.trajectory import TrajectorySampler
 from utils.utilities import shift_orientation
 from utils.visualization import visualize_sample_result
+
+logger = logging.getLogger(__name__)
+
+
+def _log_trajectory_span(player_id, state_list):
+    first, last = state_list[0], state_list[-1]
+    logger.debug(
+        "player %s trajectory: time step %s at %s -> time step %s at %s",
+        player_id,
+        first.time_step,
+        first.position,
+        last.time_step,
+        last.position,
+    )
 
 
 def find_critical_opponent(ego_player: Player, other_players: List[Player]):
@@ -87,7 +102,7 @@ class NashGameIBR(Game):
 
     def update_players_svo(self, player_id, new_svo):
         self.player_svo_map[player_id] = new_svo
-        print(f"[OnlineEstimateSVO] Player {player_id} => SVO updated => {new_svo}")
+        logger.info("player %s: SVO estimate updated to %s", player_id, new_svo)
         self.svo_history[player_id].append(new_svo)
 
     def determine_initial_cost(self):
@@ -121,18 +136,16 @@ class NashGameIBR(Game):
             costs_map[player.id] = total_cost_player
 
             if player.id == self.ego_player.id:
-                print(
-                    "[EvaluateCostMulti] ego Cost: cost_ego: ",
+                logger.info(
+                    "ego cost: egoistic %s, courtesy %s, total %s",
                     cost_self,
-                    "cost_courtesy: ",
                     total_cost_other,
-                    "cost_total: ",
                     total_cost_player,
                 )
                 self.log_costs(cost_self, total_cost_other, total_cost_player)
 
         for player_id, cost in costs_map.items():
-            print(f"[EvaluateCostMulti] Player {player_id}: Cost = {cost}")
+            logger.debug("player %s: total cost %s", player_id, cost)
 
         return costs_map
 
@@ -149,7 +162,7 @@ class NashGameIBR(Game):
             ego_player.vehicle.shape,
             self.config.planning.dt,
         ):
-            print("collision")
+            logger.info("ego %s trajectory collides with another player", ego_player.id)
             return True
         return False
 
@@ -188,12 +201,10 @@ class NashGameIBR(Game):
                     other_player
                 )
             cost = svo_weighted_cost(self.svo_ego, cost_egoismus, cost_courtesy)
-            print(
-                "[ReactivePlanner] ego_egoismus_cost: ",
+            logger.debug(
+                "ego sample cost: egoistic %s, others %s, total %s",
                 cost_egoismus,
-                "obs_egoismus_cost: ",
                 cost_courtesy,
-                "total_cost: ",
                 cost,
             )
             if cost < best_cost:
@@ -211,22 +222,13 @@ class NashGameIBR(Game):
         ):
             state_list = self.ego_traj_sampler_filter(state_current_ego, ref_path)
             if state_list is not None:
-                print(
-                    "[BestResponsePlayer] use sample trajectory as ego vehicle trajectory"
-                )
-                first_state = state_list[0]
-                print(
-                    f"[BestResponsePlayer] First: time_step={first_state.time_step}, position={first_state.position}"
-                )
-                last_state = state_list[-1]
-                print(
-                    f"[BestResponsePlayer] Last: time_step={last_state.time_step}, position={last_state.position}"
-                )
+                logger.debug("ego uses the best reactive sample")
+                _log_trajectory_span(player.id, state_list)
                 return state_list
 
         # use qp planner to solve the trajectory
         if player == self.ego_player:
-            print("[BestResponsePlayer] use qp planner to solve ego vehicle trajectory")
+            logger.debug("ego trajectory from the QP planner")
             other_players = self.all_players.copy()
             other_players.remove(player)
             # in ego perspective, choose the closest opponent as the reference vehicle
@@ -254,10 +256,11 @@ class NashGameIBR(Game):
         try:
             predictor_player.construct_problem()
             state_list = predictor_player.solve()
-        except Exception as e:
-            print("[BestResponsePlayer]", e)
-            print(
-                f"[BestResponsePlayer] {player.id} predictor failed, use fail-safe constant trajectory"
+        except Exception:
+            logger.warning(
+                "player %s: predictor failed, using fail-safe constant trajectory",
+                player.id,
+                exc_info=True,
             )
             time_step, safe_traj, fail_safe_cost = fail_safe(
                 self.config,
@@ -268,14 +271,7 @@ class NashGameIBR(Game):
             state_list = safe_traj
 
         if state_list:
-            first_state = state_list[0]
-            print(
-                f"[BestResponsePlayer] First: time_step={first_state.time_step}, position={first_state.position}"
-            )
-            last_state = state_list[-1]
-            print(
-                f"[BestResponsePlayer] Last: time_step={last_state.time_step}, position={last_state.position}"
-            )
+            _log_trajectory_span(player.id, state_list)
         return state_list
 
     def play_game(self, state_current_ego, ref_path, global_time_step=0):
@@ -289,11 +285,7 @@ class NashGameIBR(Game):
             prev_costs[player.id] = player.initial_cost
         t1 = time.time()
         while not converged and iteration < self.max_iterations:
-            print()
-            print("=============================")
-            print(f"[NashGameIBR] Iteration: {iteration}")
-            print("=============================")
-            print()
+            logger.info("Nash IBR iteration %d", iteration)
             # update ego and players trajectory
             for player in self.all_players:
                 self.best_response_player(
@@ -310,7 +302,11 @@ class NashGameIBR(Game):
                 cost_diffs.append(abs(costs_map[player.id] - prev_costs[player.id]))
             max_diff = max(cost_diffs)
             if max_diff < self.tolerance:
-                print("[NashGameIBR] Converged!")
+                logger.info(
+                    "Nash IBR converged after %d iterations (max cost change %s)",
+                    iteration + 1,
+                    max_diff,
+                )
                 converged = True
 
             for player in self.all_players:
@@ -342,26 +338,29 @@ class NashGameIBR(Game):
         )
         t2 = time.time()
         solve_time = t2 - t1
-        print(f"[NashGameIBR] Nash solve time: {solve_time:.2f} seconds")
+        logger.info(
+            "Nash game solved in %.2f s",
+            solve_time,
+            extra={
+                "duration_ms": round(solve_time * 1000, 1),
+                "iterations": iteration,
+                "converged": converged,
+            },
+        )
         self.solve_time.append(solve_time)
 
     def best_response_player(self, state_current_ego, ref_path, player: Player):
         collision = False
         use_fail_safe = self.config.game.use_fail_safe
-        print("----------------------------------------------------------------")
-        print(f"[BestResponsePlayer] best_response_player => player {player.id}")
-
         # get the player SVO
         player_svo = self.player_svo(player)
-        print(f"player {player.id} SVO: {player_svo}")
-        print(
-            f"player {player.id} initial_state before prediction: time step:",
+        logger.debug(
+            "best response for player %s (SVO %s) from time step %s: pos=%s v=%s a=%s",
+            player.id,
+            player_svo,
             player.initial_state.time_step,
-            "; pos =",
             player.initial_state.position,
-            "; v =",
             player.initial_state.velocity,
-            "; a =",
             player.initial_state.acceleration,
         )
 
@@ -370,7 +369,10 @@ class NashGameIBR(Game):
         )
         if use_fail_safe:
             if player.temp_act is None:
-                print("[BestResponsePlayer] solve failed => call fail_safe")
+                logger.warning(
+                    "player %s: no trajectory found, using fail-safe brake trajectory",
+                    player.id,
+                )
                 time_step, safe_traj, fail_safe_cost = fail_safe(
                     self.config,
                     current_state=player.initial_state,
@@ -388,7 +390,10 @@ class NashGameIBR(Game):
 
         if collision:
             if use_fail_safe:
-                print("[BestResponsePlayer] collision => call fail_safe")
+                logger.warning(
+                    "player %s: trajectory collides, using fail-safe brake trajectory",
+                    player.id,
+                )
                 time_step, safe_traj, fail_safe_cost = fail_safe(
                     self.config,
                     current_state=player.initial_state,
@@ -402,16 +407,12 @@ class NashGameIBR(Game):
                 st.steering_angle = 0.0
 
         # update_prediction(player.id, self.scenario, player.temp_act)
-        print(
-            f"player {player.id} state after prediction: time step:",
-            player.temp_act[-1].time_step,
-            "; pos =",
-            player.temp_act[-1].position,
-            "; v =",
-            player.temp_act[-1].velocity,
-            "; a =",
-            player.temp_act[-1].acceleration,
+        last = player.temp_act[-1]
+        logger.debug(
+            "player %s best response ends at time step %s: pos=%s v=%s a=%s",
+            player.id,
+            last.time_step,
+            last.position,
+            last.velocity,
+            last.acceleration,
         )
-        print(f"[BestResponsePlayer] get a best solution for player {player.id}")
-        print("----------------------------------------------------------------")
-        print()

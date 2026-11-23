@@ -1,3 +1,4 @@
+import logging
 import math
 import pickle
 from copy import deepcopy
@@ -16,6 +17,8 @@ from driving_environment.vehicle import Vehicle
 from driving_game.player import Player
 from utils.data_structure import CartesianState, Observation
 from utils.tdim_opt_predictor_with_qpplanner import TDIMOptPredictor
+
+logger = logging.getLogger(__name__)
 
 """
 partical filter to estimate SVO. work in process. 
@@ -194,8 +197,12 @@ class ParticleFilterOpt:
             )
             predictor_obs.construct_problem()
             follower_traj = predictor_obs.solve()
-        except:
-            print("[OnlineEstimateSVO] predictor failed, use observation")
+        except Exception:
+            logger.warning(
+                "player %s: SVO particle predictor failed, using its observations",
+                self.ego_follower.id,
+                exc_info=True,
+            )
             follower_traj = self.ego_follower.observations
         return follower_traj
 
@@ -318,7 +325,7 @@ class ParticleFilterOpt:
         if save_plot:
             filename = save_dir / "SVO Evolution.pdf"
             plt.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
-            print(f"saved: {filename}")
+            logger.info("saved %s", filename)
         plt.show()
 
     def save_result_svo(self, true_svo):

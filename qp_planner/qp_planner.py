@@ -539,7 +539,7 @@ class QPPlanner:
 
                 s_constraints = np.vstack([c_long.s_hard_min, c_long.s_hard_max]).T
                 for idx, (s_constr, v) in enumerate(zip(s_constraints, sv_min[1:, 1])):
-                    print(
+                    LOGGER.debug(
                         f"time_step={idx + 1}, s_min={c_long.s_hard_min[idx]}, s_max={c_long.s_hard_max[idx]}, "
                         f"s_acc={sv_max[idx + 1, 0]}, s_brake={sv_min[idx + 1, 0]}, s_ref={ref_sv[idx, 0]}"
                     )

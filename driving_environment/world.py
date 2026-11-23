@@ -32,6 +32,8 @@ from driving_environment.vehicle import (
     Vehicle,
 )
 
+logger = logging.getLogger(__name__)
+
 
 @lru_cache(maxsize=None)
 def get_world_config():
@@ -207,10 +209,12 @@ class World:
                                     road_network,
                                 )
                             )
-                        except:
-                            print(
-                                "Warning: Cannot find the lanelets_dir of obstacle with ID %i at scenario %s"
-                                % (obs.obstacle_id, scenario.scenario_id)
+                        except Exception:
+                            logger.warning(
+                                "skipping obstacle %i in scenario %s: could not build its vehicle model",
+                                obs.obstacle_id,
+                                scenario.scenario_id,
+                                exc_info=True,
                             )
                 else:
                     cls.augment_state_acceleration_jerk(scenario.dt, obs)
@@ -295,7 +299,7 @@ class World:
             if veh.id == id:
                 break
         else:
-            logging.warning(f"Vehicle with ID {id} not found!")
+            logger.warning("vehicle with ID %s not found", id)
             veh = None
         return veh
 
@@ -308,5 +312,5 @@ class World:
 
     def __del__(self):
         if isinstance(self.cache, shelve.Shelf):
-            logging.info("Cache close!")
+            logger.debug("closing persistent cache")
             self.cache.close()

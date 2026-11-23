@@ -1,3 +1,4 @@
+import logging
 import os
 from enum import IntEnum
 from typing import List, Union
@@ -11,6 +12,8 @@ from commonroad.common.solution import VehicleType
 from commonroad_dc.feasibility.vehicle_dynamics import VehicleParameterMapping
 from omegaconf import DictConfig, ListConfig, OmegaConf
 from vehiclemodels.vehicle_parameters import VehicleParameters
+
+logger = logging.getLogger(__name__)
 
 
 class Configuration:
@@ -259,9 +262,7 @@ def build_configuration(
         conf_scenario = OmegaConf.load(path_scenario_config)
     else:
         conf_scenario = OmegaConf.create()
-        print(
-            "No scenario-specific config file provided ... Using Default Configuration"
-        )
+        logger.info("no scenario-specific configuration given, using the defaults")
     conf_cli = OmegaConf.from_cli()
     config_merged = OmegaConf.merge(conf_default, conf_scenario, conf_cli)
     return Configuration(config_merged)

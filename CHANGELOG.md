@@ -1,5 +1,23 @@
 # Changelog
 
+## Logging
+
+No planner behaviour changes: trajectories, costs and clustering results are unchanged (the planner regression test passes
+without re-recording). Console output changes:
+- `print()` in the planner modules is replaced by module loggers. Per-candidate and per-iteration detail (player
+  filtering, sample costs, trajectory spans, state dumps) moved to DEBUG; use `LOG_LEVEL=DEBUG` to see it.
+- New `utils/logging_setup.py`: `configure_logging()` (stderr, `LOG_LEVEL` / `LOG_FORMAT` / `LOG_FILE`), `log_context()`
+  for scenario/ego/step fields, an uncaught-exception hook and a `run started` provenance record. See README "Logging".
+- Fail-safe fallbacks (Nash and Stackelberg predictors, the GT planner chain, the SVO particle filter, route planning,
+  the SUMO planning step) log a warning with the traceback instead of printing only the exception message.
+- Bare `except:` in `utils/cost_function.py`, `driving_environment/world.py` and `utils/particle_filter_opt.py` became
+  `except Exception:` with a log record; they no longer swallow `KeyboardInterrupt`.
+- Unreadable YAML files in `qp_planner/configuration.py` are logged as errors (the run still continues with defaults).
+- `qp_planner` no longer configures logging when imported (`qp_planner/logger_conf.yaml` is removed) and no longer
+  ignores every `UserWarning` in the process; `configure_logging()` ignores matplotlib's and cvxpy's `*`-product warnings only.
+- The SUMO end-of-run summary is one `simulation finished` record with numeric fields plus one `simulation profiles` record.
+- `TrajectoryClusterer` messages go through its logger; the configured colour is applied on a terminal only.
+
 ## Architecture refactor (branch `architecture-deepening`)
 
 ### Behaviour changes: re-run experiments before comparing with earlier results

@@ -11,6 +11,7 @@ Two entry points:
   Plotting is an optional observer (see ``ClusterPlotCreator``).
 """
 
+import logging
 import time
 from dataclasses import dataclass, field
 from enum import IntEnum
@@ -20,6 +21,8 @@ import numpy as np
 
 from .methods import METHODS, closest_to_centroids, medoids, resolve_method
 from .metrics import distance_matrix, resolve_metric
+
+logger = logging.getLogger(__name__)
 
 RED = "\033[31m"
 CYAN = "\033[36m"
@@ -256,12 +259,14 @@ class TrajectoryClusterer:
         return final
 
     def _print(self, info, level: int, color: Optional[str] = None):
-        """level -1 = warning (always printed); otherwise printed if verbose_level >= level."""
+        """level -1 = warning (always logged); otherwise logged at INFO if verbose_level >= level.
+
+        The colour is applied by the console formatter on a terminal only (see utils.logging_setup).
+        """
         if level == -1:
-            print(f"{RED}Clustering warning [WARNING]: {info}{RESET}")
+            logger.warning("%s", info)
         elif self.verbose_level >= level:
-            name = {0: "None", 1: "INFO", 2: "DEBUG, INFO"}.get(level)
-            print(f"{color or self.color}Clustering info [{name}]: {info}{RESET}")
+            logger.info("%s", info, extra={"ansi_color": color or self.color})
 
     def _description(self) -> str:
         stage = "Before" if self.stage == Stage.BEFORE_COLLISION_CHECK else "After"

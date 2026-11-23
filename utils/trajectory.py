@@ -21,19 +21,7 @@ from commonroad_rp.utility.utils_coordinate_system import CoordinateSystem
 from clustering.TrajectoryClusterer import Stage, TrajectoryClusterer
 from utils.utilities import find_target_lane
 
-LOGGER_PRINT = False
-if LOGGER_PRINT:
-    logger = logging.getLogger("RP_LOGGER")
-    logger.setLevel(logging.ERROR)
-
-    console_handler = logging.StreamHandler()
-    console_handler.setLevel(logging.DEBUG)
-
-    formatter = logging.Formatter("[%(levelname)s] %(name)s: %(message)s")
-    console_handler.setFormatter(formatter)
-
-    if not logger.handlers:
-        logger.addHandler(console_handler)
+logger = logging.getLogger(__name__)
 
 
 class SampleResult(object):
@@ -131,7 +119,7 @@ class TrajectorySampler:
         a = 0
         j = 1
         # compute reference path
-        print([attr for attr in dir(Maneuver) if not attr.startswith("_")])
+        logger.debug("maneuver %s", action)
 
         if action in [Maneuver.STEERRIGHT]:
             ref_path, target_lanelet_ids = find_target_lane(
@@ -193,7 +181,7 @@ class TrajectorySampler:
         :param ref_path_out: possible to define reference path by input
         :return: sample result, or None if no level produced a collision-free trajectory
         """
-        print(f"[ReactivePlanner] sampling trajectories for vehicle {self.ego_id}")
+        logger.debug("sampling trajectories for vehicle %s", self.ego_id)
         # set collision checker
         self.update_collision_checker()
         # *************************************
@@ -211,8 +199,11 @@ class TrajectorySampler:
                 desired_velocity = 8.0
             elif desired_velocity > 5.0:
                 desired_velocity = 5.0
-        print(
-            f"[ReactivePlanner] desired velocity is too high, set to {desired_velocity} m/s"
+        logger.debug(
+            "vehicle %s: desired velocity %.2f m/s (current %.2f m/s)",
+            self.ego_id,
+            desired_velocity,
+            v_cur,
         )
 
         self.planner.set_desired_velocity(desired_velocity)
@@ -231,31 +222,25 @@ class TrajectorySampler:
             if self.planner.x_0.velocity < self.config.planning.low_vel_mode_threshold
             else False
         )
-        if LOGGER_PRINT:
-            logger.info(
-                "==============================================================="
-            )
-            logger.info(
-                "=================== Starting Planning Cycle ==================="
-            )
-            logger.info("==== Initial state Cartesian ====")
-            logger.info(f"time_step={self.planner.x_0.time_step}")
-            logger.info(
-                f"position={self.planner.x_0.position}, steering_angle={self.planner.x_0.steering_angle}, velocity={self.planner.x_0.velocity}"
-            )
-            logger.info(
-                f"orientation={self.planner.x_0.orientation}, acceleration={self.planner.x_0.acceleration}, yaw_rate={self.planner.x_0.yaw_rate}"
-            )
-            logger.info("==== Initial state Curvilinear ====")
-            logger.info(f"longitudinal state = {x_0_lon}")
-            logger.info(f"lateral state = {x_0_lat}")
-            logger.info("==== Target states ====")
-            logger.info(
-                f"longitudinal driving mode: {self.config.sampling.longitudinal_mode}"
-            )
-            logger.info(f"desired velocity: {self.planner._desired_speed} m/s")
-            logger.info(
-                f"desired longitudinal position: {self.planner._desired_lon_position} m"
+        if logger.isEnabledFor(logging.DEBUG):
+            x_0 = self.planner.x_0
+            logger.debug(
+                "planning cycle for vehicle %s at time step %s: position=%s, steering_angle=%s, "
+                "velocity=%s, orientation=%s, acceleration=%s, yaw_rate=%s; curvilinear lon=%s, "
+                "lat=%s; mode %s, desired velocity %s m/s, desired lon position %s m",
+                self.ego_id,
+                x_0.time_step,
+                x_0.position,
+                getattr(x_0, "steering_angle", None),
+                x_0.velocity,
+                x_0.orientation,
+                x_0.acceleration,
+                getattr(x_0, "yaw_rate", None),
+                x_0_lon,
+                x_0_lat,
+                self.config.sampling.longitudinal_mode,
+                self.planner._desired_speed,
+                self.planner._desired_lon_position,
             )
         if self.config.game.increasing_sampling_level:
             levels = range(2, sample_level + 1)
@@ -272,8 +257,10 @@ class TrajectorySampler:
                     ref_path=ref_path_out,
                     desired_v=desired_velocity,
                 )
-            print(
-                f"[ReactivePlanner] No valid trajectories at level {level}, trying next..."
+            logger.info(
+                "vehicle %s: no valid trajectories at sampling level %s, trying the next",
+                self.ego_id,
+                level,
             )
         return None
 
@@ -293,10 +280,9 @@ class TrajectorySampler:
         feasible_trajectories = self._kinematically_feasible(
             trajectory_bundle.trajectories
         )
-        print(
-            "[ReactivePlanner] delete {} kinematic infeasible trajectories".format(
-                len(trajectory_bundle.trajectories) - len(feasible_trajectories)
-            )
+        logger.debug(
+            "removed %d kinematically infeasible trajectories",
+            len(trajectory_bundle.trajectories) - len(feasible_trajectories),
         )
 
         candidates = self.clusterer.reduce(
@@ -310,12 +296,11 @@ class TrajectorySampler:
             temp_bundle.trajectories = [copy.deepcopy(traj)]
             if self.planner._check_collisions(temp_bundle) is not None:
                 nc_trajectories.append(traj)
-        print(
-            "[ReactivePlanner] delete {} collision trajectories".format(
-                len(candidates) - len(nc_trajectories)
-            )
+        logger.debug(
+            "removed %d colliding trajectories, %d remain",
+            len(candidates) - len(nc_trajectories),
+            len(nc_trajectories),
         )
-        print("[ReactivePlanner] remain {} trajectories".format(len(nc_trajectories)))
 
         return self.clusterer.reduce(nc_trajectories, Stage.AFTER_COLLISION_CHECK)
 

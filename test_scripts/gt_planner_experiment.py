@@ -1,4 +1,5 @@
 import copy
+import logging
 import warnings
 
 import commonroad_route_planner.utility.polyline_operations.polyline_operations as pops
@@ -27,6 +28,7 @@ from utils.config_manager import (
 )
 from utils.find_players import FindPlayers
 from utils.game_theoretical_planner import GameTheoreticalPlanner
+from utils.logging_setup import config_digest, configure_logging, log_run_provenance
 from utils.route_assign_for_ego import assign_route_to_ego_vehicle
 from utils.utilities import update_prediction
 from utils.visualization import (
@@ -37,6 +39,8 @@ from utils.visualization import (
 
 plt.rcParams["text.usetex"] = True
 warnings.filterwarnings("ignore")
+
+logger = logging.getLogger(__name__)
 
 
 def gt_planner_run_experiment():
@@ -188,7 +192,7 @@ def gt_planner_run_experiment_iterations():
     obs_execution_times = []
 
     for i in range(num_runs):
-        print(f"=========== {i+1}th Run ===========")
+        logger.info("experiment run %d/%d", i + 1, num_runs)
 
         round_times, ego_times, obs_times = gt_planner_run_experiment()
 
@@ -200,9 +204,14 @@ def gt_planner_run_experiment_iterations():
     round_times_by_round = [[] for _ in range(rounds_num)]
     ego_times_by_round = [[] for _ in range(rounds_num)]
     obs_times_by_round = [[] for _ in range(rounds_num)]
-    print("execution_times", execution_times)
-    print("ego_execution_times", ego_execution_times)
-    print("obs_execution_times", obs_execution_times)
+    logger.info(
+        "execution times",
+        extra={
+            "round_times": execution_times,
+            "ego_times": ego_execution_times,
+            "obs_times": obs_execution_times,
+        },
+    )
     for i in range(num_runs):
         for r in range(rounds_num):
             round_times_by_round[r].append(execution_times[i][r])
@@ -219,6 +228,14 @@ def gt_planner_run_experiment_iterations():
 
 
 if __name__ == "__main__":
+    configure_logging()
+    log_run_provenance(
+        logger,
+        scenario=str(id_scenario),
+        mode=str(mode),
+        svo_ego=svo_ego,
+        config_digest=config_digest(config),
+    )
 
     gt_planner_run_experiment()
 

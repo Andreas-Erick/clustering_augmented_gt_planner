@@ -18,6 +18,8 @@ from qp_planner.trajectory import Trajectory
 from utils.utilities import update_lanelet_assignment
 from utils.vehicle_update import update_ego_vehicle
 
+logger = logging.getLogger(__name__)
+
 
 def two_dim_casadi(x, u):
     """
@@ -319,9 +321,12 @@ class TDIMOptPredictor:
             + math.cos(self.w_courtesy) * self_cost
         )
         if verbose:
-            print("courtesy cost: ", courtesy_cost)
-            print("self cost: ", self_cost)
-            print("cost: ", cost)
+            logger.info(
+                "predictor cost: courtesy %s, self %s, total %s",
+                courtesy_cost,
+                self_cost,
+                cost,
+            )
 
     def construct_problem(self):
         self.states, self.controls, f = self.define_state_variables_and_dynamic()
@@ -406,9 +411,9 @@ class TDIMOptPredictor:
             if verbose:
                 # print(cost_func)
                 if status:
-                    print("The problem was solved successfully!")
+                    logger.info("predictor problem solved")
                 else:
-                    print(f"Solver failed with status: {status}")
+                    logger.info("predictor solver failed with status %s", status)
             X_opt = (
                 optimal_values[0 : self.X.numel()]
                 .reshape(self.horizon + 1, self.num_states)
@@ -525,8 +530,12 @@ class TDIMOptPredictor:
                         state.position[0], state.position[1]
                     )
                     obs_s_arr.append(o_s)
-            except Exception as e:
-                print(e)
+            except Exception:
+                logger.info(
+                    "obstacle %s: prediction leaves the projection domain, using its first 10 states",
+                    o.obstacle_id,
+                    exc_info=logger.isEnabledFor(logging.DEBUG),
+                )
                 obs_s_arr = []
                 for state in obstacle_states[:10]:
                     o_s, o_d = vehicle_configuration.CLCS.convert_to_curvilinear_coords(
@@ -590,14 +599,14 @@ class TDIMOptPredictor:
             self.initial_state, c_tv, desired_long_states
         )
         if trajectory is None:
-            print("[Ego QPPlanner frenet] no solution => None")
+            logger.info("ego QP planner found no curvilinear solution")
             return None
 
         trajectory_cartesian = qp_planner.transform_trajectory_to_cartesian_coordinates(
             trajectory
         )
         if trajectory_cartesian is None:
-            print("[Ego QPPlanner cartesian] no solution => None")
+            logger.info("ego QP trajectory could not be converted to Cartesian")
             return None
 
         ############################

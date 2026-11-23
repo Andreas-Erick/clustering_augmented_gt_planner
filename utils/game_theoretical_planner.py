@@ -1,4 +1,5 @@
 import copy
+import logging
 import math
 import time
 from pathlib import Path
@@ -20,6 +21,8 @@ from utils.utilities import (
     shift_orientation,
 )
 from utils.visualization import visualize_sample_result
+
+logger = logging.getLogger(__name__)
 
 
 class GameTheoreticalPlanner:
@@ -119,7 +122,7 @@ class GameTheoreticalPlanner:
             return the executed ego state-list segments and {obstacle id: list of segments}.
         """
         mode = self.solve_mode
-        print(f"[GTPlanner] Solving using {mode.name}")
+        logger.info("planning with %s", mode.name)
         if mode == SolveMode.STACKELBERG:
             return self.stackelberg_solve(reference_path, 0, state_current_ego)
         if mode in (SolveMode.NASH_QP, SolveMode.NASH_REACTIVE):
@@ -137,7 +140,7 @@ class GameTheoreticalPlanner:
         """estimates/sets the SVO of the other players; returns {player id: svo}"""
         estimates = {}
         if self.config.game.online_estimate_svo:
-            print("[OnlineEstimateSVO] Estimate svo of obs by Particle Filter")
+            logger.debug("estimating the other players' SVO with the particle filter")
             for player in (self.ego_leader or []) + (self.ego_follower or []):
                 estimates[player.id] = self.estimate_svo_by_PF(player)
         else:
@@ -147,7 +150,7 @@ class GameTheoreticalPlanner:
                 if self.svo_follower is not None
                 else self.config.game.default_svo
             )
-            print(f"predicted SVO for follower: {svo}")
+            logger.debug("follower SVO (no online estimation): %s", svo)
             # todo: add svo estimation for leader
             for follower in self.ego_follower or []:
                 self.game.update_players_svo(follower.id, svo)
@@ -233,7 +236,7 @@ class GameTheoreticalPlanner:
         result = self.game.result
         best_trajectory_follower = result.others.get(self.game.ego_follower.id)
         if result.ego is None or best_trajectory_follower is None:
-            print("<GameTheoreticalPlanner>: No feasible trajectory found.")
+            logger.warning("Stackelberg game found no feasible trajectory")
             return None, None
         stop = time.time()
         self.stackelberg_game_times.append(stop - start_stackelberg)
@@ -258,7 +261,7 @@ class GameTheoreticalPlanner:
         )
         result = self.game.result
         if result.ego is None:
-            print("<GameTheoreticalPlanner>: No feasible trajectory found.")
+            logger.warning("Nash game found no feasible trajectory")
             return None, None
         return result.ego, result.others
 
@@ -317,11 +320,7 @@ class GameTheoreticalPlanner:
         svo_history = []
 
         for r in range(total_rounds):
-            print()
-            print("*" * 81)
-            print(f"[Round {r + 1}/{total_rounds}] Receding horizon planning ...")
-            print("*" * 81)
-            print()
+            logger.info("receding-horizon round %d/%d", r + 1, total_rounds)
 
             # estimate obstacle's SVO online
             svo_history.append(self.update_players_svo())
@@ -339,7 +338,9 @@ class GameTheoreticalPlanner:
                     ref_path=ref_path,
                 )
                 if sample_ego is None:
-                    print("No collision-free ego sample in this round")
+                    logger.warning(
+                        "round %d: no collision-free ego sample, stopping", r + 1
+                    )
                     break
                 self.game.ego_player.sample_update(sample_ego)
                 if reactive_planner_mode or not self.ego_follower:
@@ -365,7 +366,7 @@ class GameTheoreticalPlanner:
                 )
 
             if best_trajectory_ego is None:
-                print("No feasible ego solution in this round")
+                logger.warning("round %d: no feasible ego solution, stopping", r + 1)
                 break
             for st in best_trajectory_ego.state_list:
                 st.time_step += self.global_time_step
@@ -411,29 +412,42 @@ class GameTheoreticalPlanner:
             round_time = time.time() - t_start
             round_times.append(round_time)
 
-            print(f"Round {r + 1} time: {round_time:.4f} sec")
-            print(
-                f"  => Round {r + 1}: executed {actual_steps_1} steps out of the horizon."
-            )
-            print(
-                f"     new ego_state (id={self.ego_player.id}) = (pos={self.ego_player.initial_state.position}, v={self.ego_player.initial_state.velocity:.2f})"
+            logger.info(
+                "round %d: executed %d steps in %.3f s; ego %s at %s, v=%.2f",
+                r + 1,
+                actual_steps_1,
+                round_time,
+                self.ego_player.id,
+                self.ego_player.initial_state.position,
+                self.ego_player.initial_state.velocity,
             )
             for player in self.ego_follower + self.ego_leader:
-                print(
-                    f"     new obs_state (id={player.id}) = (pos={player.initial_state.position}, v={player.initial_state.velocity:.2f})"
+                logger.debug(
+                    "round %d: player %s at %s, v=%.2f",
+                    r + 1,
+                    player.id,
+                    player.initial_state.position,
+                    player.initial_state.velocity,
                 )
-            print("*" * 81)
-            print()
 
-        print("pos_profiles:", ego_pos_profiles)
-        print("ego_speed_profiles:", ego_speed_profiles)
-        print("ego_acc_profiles:", ego_acc_profiles)
-        print("cost_hist_ego:", cost_hist_ego)
-        print("cost_hist_court:", cost_hist_court)
-        print("cost_hist_total:", cost_hist_total)
         total_time = time.time() - t_total_start
-        print("[run_closed_loop_receding_horizon] completed.")
-        print(f"Total MPC-IBR time: {total_time:.4f} sec")
+        logger.info(
+            "receding-horizon planning finished: %d rounds in %.3f s",
+            len(round_times),
+            total_time,
+            extra={"duration_ms": round(total_time * 1000, 1)},
+        )
+        logger.debug(
+            "closed-loop profiles",
+            extra={
+                "ego_positions": ego_pos_profiles,
+                "ego_speeds": ego_speed_profiles,
+                "ego_accelerations": ego_acc_profiles,
+                "cost_ego": cost_hist_ego,
+                "cost_courtesy": cost_hist_court,
+                "cost_total": cost_hist_total,
+            },
+        )
         return all_traj_ego, all_traj_others
 
     def find_player_by_id(self, player_id):
@@ -455,32 +469,31 @@ class GameTheoreticalPlanner:
         best reactive-planner sample for the ego vehicle; with `game.use_fail_safe` a failure falls
         back to a constant (then braking) fail-safe trajectory instead of raising.
         """
-        print(
-            "[GTPlanner] No follower found, fallback to single-vehicle reactive planner."
-        )
+        logger.info("no interacting players, using the single-vehicle reactive planner")
         start = time.time()
         try:
             best_trajectory_ego = self._best_sampled_trajectory(
                 ref_path, start_time, state_current_ego, verbose
             )
-        except Exception as e1:
+        except Exception:
             if not self.config.game.use_fail_safe:
                 raise
-            print(
-                "[GTPlanner] planner failed, fallback to fail-safe constant trajectory.",
-                e1,
+            logger.warning(
+                "reactive planner failed, using fail-safe constant trajectory",
+                exc_info=True,
             )
             best_trajectory_ego = self._fail_safe_ego_trajectory()
         self.reactive_stackelberg_times.append((time.time() - start, -1))
 
         if best_trajectory_ego.state_list:
             first_state = best_trajectory_ego.state_list[0]
-            print(
-                f"First: time_step={first_state.time_step}, position={first_state.position}"
-            )
             last_state = best_trajectory_ego.state_list[-1]
-            print(
-                f"Last: time_step={last_state.time_step}, position={last_state.position}"
+            logger.debug(
+                "ego trajectory: time step %s at %s -> time step %s at %s",
+                first_state.time_step,
+                first_state.position,
+                last_state.time_step,
+                last_state.position,
             )
         return best_trajectory_ego
 
@@ -504,7 +517,7 @@ class GameTheoreticalPlanner:
         sample_ego.sort()
         best_trajectory_sample = sample_ego.traj_set[0]
         cost_ego = best_trajectory_sample.cost
-        print("[SINGLE-VEHICLE] Cost of best trajectory:", cost_ego)
+        logger.info("single-vehicle planner: best sample cost %s", cost_ego)
         self.cost_log_egoism.append(cost_ego)
         self.cost_log_courtesy.append(0)
         self.cost_log_total.append(0)
@@ -532,10 +545,10 @@ class GameTheoreticalPlanner:
                 fail_safe_player=self.ego_player,
                 fail_mode="constant",
             )
-        except Exception as e2:
-            print(
-                "[GTPlanner] constant trajectory failed too, fallback to brake trajectory.",
-                e2,
+        except Exception:
+            logger.warning(
+                "fail-safe constant trajectory failed too, using brake trajectory",
+                exc_info=True,
             )
             time_step, safe_traj, fail_safe_cost = fail_safe(
                 self.config,

@@ -1,3 +1,4 @@
+import logging
 import os
 from enum import Enum
 from pathlib import Path
@@ -11,6 +12,8 @@ from commonroad.visualization.mp_renderer import (
 from sumocr_test.simulation.simulations import (
     load_sumo_configuration,
 )
+
+logger = logging.getLogger(__name__)
 
 
 class TUMcolor(Enum):
@@ -52,7 +55,7 @@ def visualize_scenarios(scenario_folder):
                 {"facecolor": "none", "edgecolor": "none", "transparent": True}
             )
         plt.savefig(filename, **save_args)
-        print("save", f"{fmt}", "file success!")
+        logger.info("saved %s", filename)
 
     # fig_size = (15, 15)
     # plot_scenario_with_traj(scenario=scenario, plot_limits=None, fig_size=fig_size, title=scenario.scenario_id,

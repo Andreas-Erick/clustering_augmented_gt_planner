@@ -81,6 +81,21 @@ From the repository root:
 
 Install the git hooks (black, isort, ruff, unit tests) once with `pip install pre-commit && pre-commit install`. CI (`.github/workflows/ci.yml`) runs the hooks on all files and the full test suite.
 
+## Logging
+Planner modules log through `logging.getLogger(__name__)`; the scripts in `test_scripts/` call
+`utils.logging_setup.configure_logging()` once. Output goes to stderr and is controlled by environment variables:
+
+| Variable | Values | Default |
+|---|---|---|
+| `LOG_LEVEL` | `DEBUG` (per-candidate and per-iteration detail), `INFO`, `WARNING`, ... | `INFO` |
+| `LOG_FORMAT` | `pretty` (one line per record) or `json` | `pretty` |
+| `LOG_FILE` | path for an additional JSON-lines log (rotated at 10 MB, 5 files) | none |
+
+For example `LOG_FILE=output/logs/batch.jsonl python batch_simulation_for_sumo.py`. Every record from the SUMO loop and the
+batch runners carries `scenario`, `ego_id` and `step`; each run starts with a `run started` record (git revision, Python, seed
+or configuration digest). Fail-safe fallbacks are logged as warnings with the traceback of the failure they recover from.
+In a notebook or your own script, call `configure_logging()` first, otherwise only warnings and errors are shown.
+
 
 ## References
 - [1] Zanardi A, Bolognani S, Censi A, et al. Game theoretical motion planning: Tutorial icra 2021[J]. 2021.

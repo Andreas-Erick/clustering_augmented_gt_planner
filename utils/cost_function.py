@@ -1,6 +1,9 @@
+import logging
 from abc import ABC
 
 import numpy as np
+
+logger = logging.getLogger(__name__)
 
 
 class CostFunction(ABC):
@@ -60,7 +63,12 @@ class DefaultCostFunction(CostFunction):
                 + (50 * (np.abs(curv_theta[-1]))) ** 2
             )
             metric_eff = -(curv_s[-1] - curv_s[0])
-        except:
+        except Exception:
+            logger.debug(
+                "player %s: curvilinear conversion failed, orientation and efficiency costs set to 0",
+                player.id,
+                exc_info=True,
+            )
             metric_theta = 0
             metric_eff = 0
         # metric_1: comfort cost

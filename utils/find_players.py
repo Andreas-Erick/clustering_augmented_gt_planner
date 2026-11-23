@@ -1,3 +1,4 @@
+import logging
 from typing import List
 
 import numpy as np
@@ -7,6 +8,8 @@ from configurations.configuration import Configuration
 from driving_environment.world import World
 from driving_game.player import Player
 from utils.generate_prediction import generate_prediction
+
+logger = logging.getLogger(__name__)
 
 
 class FindPlayers:
@@ -115,7 +118,9 @@ class FindPlayers:
                     + (obs_init_pos[1] - ego_init_pos[1]) ** 2
                 )
                 if distance > range_threshold:
-                    print(f"{player.id}: distance: {distance}, skip")
+                    logger.debug(
+                        "player %s skipped: distance %.1f m", player.id, distance
+                    )
                     continue
 
                 # 2. check if the player is in the adjacency or same lanelet of ego
@@ -134,8 +139,9 @@ class FindPlayers:
                     not (set(potential_lanelets_ego) & set(lanelets_other))
                     and list(lanelets_other)[0] not in left_lanelets | right_lanelets
                 ):
-                    print(
-                        f"{player.id}: not in same, left or right lanelet of ego, skip"
+                    logger.debug(
+                        "player %s skipped: not in the ego lane or an adjacent lane",
+                        player.id,
                     )
                     continue
 
@@ -151,10 +157,16 @@ class FindPlayers:
 
                 score = 1.0 * distance + 1.0 * ttc
                 if score > self.config_idm.game.player_score_threshold:
-                    print(f"{player.id}: score: {score}, skip")
+                    logger.debug("player %s skipped: score %.1f", player.id, score)
                     continue
 
-                print(f"{player.id}: score: {score}, distance: {distance}, ttc: {ttc}")
+                logger.debug(
+                    "player %s: score %.1f, distance %.1f m, ttc %.1f",
+                    player.id,
+                    score,
+                    distance,
+                    ttc,
+                )
 
                 # 4. find the best leader and follower
                 if self.config_idm.game.solve_type == 1:
@@ -187,24 +199,17 @@ class FindPlayers:
                     if s_obs_init > s_ego_init:
                         if distance < 15:
                             self.crawl_needed = True
-                            print("[FindPlayers] crawl needed")
+                            logger.info(
+                                "leader %s is %.1f m ahead, crawl needed",
+                                player.id,
+                                distance,
+                            )
 
-        if self.ego_leaders:
-            leader_ids = ", ".join(
-                str(player.vehicle.id) for player in self.ego_leaders
-            )
-            print(f"[FindPlayers] Leaders ({len(self.ego_leaders)}), id: {leader_ids}")
-        else:
-            print("[FindPlayers] no leader")
-        if self.ego_followers:
-            follower_ids = ", ".join(
-                str(player.vehicle.id) for player in self.ego_followers
-            )
-            print(
-                f"[FindPlayers] Followers ({len(self.ego_followers)}), id: {follower_ids}"
-            )
-        else:
-            print("[FindPlayers] no follower")
+        logger.info(
+            "interacting players: leaders [%s], followers [%s]",
+            ", ".join(str(player.vehicle.id) for player in self.ego_leaders),
+            ", ".join(str(player.vehicle.id) for player in self.ego_followers),
+        )
 
         self.ranked_players = [self.ego_leaders, self.ego_player, self.ego_followers]
         # generate prediction for players
