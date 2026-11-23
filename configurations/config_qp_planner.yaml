@@ -4,7 +4,7 @@ scenario_settings:
     draw: True
 
 general_planning_settings:
-    time_horizon: 5.0            # (planning) horizon
+    time_horizon: 5.0            # not used by the game planner: the ego QP in TDIMOptPredictor plans over the predictor horizon (20 steps)
 
 
 vehicle_settings:

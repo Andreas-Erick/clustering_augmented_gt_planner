@@ -24,7 +24,6 @@ from utils.fail_safe_trajectory import fail_safe
 from utils.tdim_opt_predictor_with_qpplanner import TDIMOptPredictor
 from utils.trajectory import TrajectorySampler
 from utils.utilities import shift_orientation
-from utils.visualization import visualize_sample_result
 
 logger = logging.getLogger(__name__)
 
@@ -162,7 +161,9 @@ class NashGameIBR(Game):
             ego_player.vehicle.shape,
             self.config.planning.dt,
         ):
-            logger.info("ego %s trajectory collides with another player", ego_player.id)
+            logger.debug(
+                "ego %s trajectory collides with another player", ego_player.id
+            )
             return True
         return False
 
@@ -173,6 +174,8 @@ class NashGameIBR(Game):
             ref_path_out=ref_path,
         )
         if verbose:
+            from utils.visualization import visualize_sample_result  # plotting only
+
             visualize_sample_result(
                 self.scenario,
                 0,
@@ -367,19 +370,19 @@ class NashGameIBR(Game):
         player.temp_act = self.solve_player_trajectory(
             state_current_ego, ref_path, player, player_svo
         )
-        if use_fail_safe:
-            if player.temp_act is None:
-                logger.warning(
-                    "player %s: no trajectory found, using fail-safe brake trajectory",
-                    player.id,
-                )
-                time_step, safe_traj, fail_safe_cost = fail_safe(
-                    self.config,
-                    current_state=player.initial_state,
-                    fail_safe_player=player,
-                    fail_mode="brake",
-                )
-                player.temp_act = safe_traj
+        # without any trajectory the game cannot continue, so brake regardless of use_fail_safe
+        if player.temp_act is None:
+            logger.warning(
+                "player %s: no trajectory found, using fail-safe brake trajectory",
+                player.id,
+            )
+            time_step, safe_traj, fail_safe_cost = fail_safe(
+                self.config,
+                current_state=player.initial_state,
+                fail_safe_player=player,
+                fail_mode="brake",
+            )
+            player.temp_act = safe_traj
         # update the player trajectory
         if player == self.ego_player:
             place_in_world(self.world, player.id, player.temp_act, self.scenario.dt)
@@ -401,6 +404,11 @@ class NashGameIBR(Game):
                     fail_mode="brake",
                 )
                 player.temp_act = safe_traj
+            else:
+                logger.warning(
+                    "player %s: trajectory collides; keeping it because game.use_fail_safe is off",
+                    player.id,
+                )
 
         for st in player.temp_act:
             if not hasattr(st, "steering_angle"):

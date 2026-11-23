@@ -2,8 +2,6 @@ import logging
 import math
 
 import casadi as ca
-import matplotlib.gridspec as gridspec
-import matplotlib.pyplot as plt
 import numpy as np
 from commonroad.scenario.scenario import Scenario
 from commonroad.scenario.state import CustomState, State
@@ -456,10 +454,8 @@ class TDIMOptPredictor:
         qp_planner = QPPlanner(
             self.svo_ego,
             vehicle_configuration,
-            num_planning_steps=int(
-                qp_planner_settings["general_planning_settings"]["time_horizon"]
-                / self.scenario.dt
-            ),
+            # the constraints and desired states below span self.horizon steps, so the QP must too
+            num_planning_steps=self.horizon,
             qp_long_parameters=qp_planner_settings["qp_planner"][
                 "longitudinal_parameters"
             ],
@@ -690,6 +686,8 @@ class TDIMOptPredictor:
         return state_list
 
     def plot_each_iter_trajectory(self, main_state_list, ref_state_list, config):
+        import matplotlib.gridspec as gridspec  # plotting only
+        import matplotlib.pyplot as plt
 
         fig = plt.figure(figsize=(12, 8))
         gs = gridspec.GridSpec(2, 2, height_ratios=[2, 1])

@@ -10,7 +10,6 @@ from cvxpy import (
     Minimize,
     Parameter,
     Problem,
-    SolverError,
     Variable,
     norm,
     quad_form,
@@ -609,9 +608,10 @@ class QPLatPlanner(TrajectoryPlanner):
                 # t1 = time.time()
                 prob.solve(solver=solver, verbose=self.verbose, warm_start=True)
                 # self.solve_time.append(time.time()-t1)
-            except SolverError as e:
+            # cvxpy SolverError, or a solver's own error (e.g. a missing MOSEK licence)
+            except Exception as e:
                 solver_error = True
-                LOGGER.debug(e)
+                LOGGER.debug("solver %s failed: %s", solver, e)
                 continue
             if prob.status == "optimal":
                 break
@@ -1270,9 +1270,10 @@ class QPLatPlanner(TrajectoryPlanner):
                 else:
                     self.prob.solve(solver=solver, verbose=self.verbose)
                 # self.solve_time.append(time.time()-t1)
-            except SolverError as e:
+            # cvxpy SolverError, or a solver's own error (e.g. a missing MOSEK licence)
+            except Exception as e:
                 solver_error = True
-                LOGGER.debug(e)
+                LOGGER.debug("solver %s failed: %s", solver, e)
                 continue
             if not solver_error:
                 break

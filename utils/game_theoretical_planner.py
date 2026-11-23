@@ -20,7 +20,6 @@ from utils.utilities import (
     convert_sample_to_trajectory_with_sumo,
     shift_orientation,
 )
-from utils.visualization import visualize_sample_result
 
 logger = logging.getLogger(__name__)
 
@@ -141,7 +140,12 @@ class GameTheoreticalPlanner:
         estimates = {}
         if self.config.game.online_estimate_svo:
             logger.debug("estimating the other players' SVO with the particle filter")
-            for player in (self.ego_leader or []) + (self.ego_follower or []):
+            if self.solve_mode.is_stackelberg:
+                # the Stackelberg game only uses the SVO of its single follower
+                players = (self.ego_follower or [])[:1]
+            else:
+                players = (self.ego_leader or []) + (self.ego_follower or [])
+            for player in players:
                 estimates[player.id] = self.estimate_svo_by_PF(player)
         else:
             # without online estimation the follower SVO is the given one, else the configured default
@@ -196,6 +200,8 @@ class GameTheoreticalPlanner:
         )
 
     def _visualize_samples(self, sample_ego, method):
+        from utils.visualization import visualize_sample_result  # plotting only
+
         visualize_sample_result(
             self.scenario,
             0,

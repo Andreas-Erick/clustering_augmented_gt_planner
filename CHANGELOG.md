@@ -1,5 +1,38 @@
 # Changelog
 
+## QP solve modes and game fixes
+
+### Behaviour changes: re-run experiments with solve modes 2 and 6 before comparing
+- **The ego QP in `NASH_QP` (2) and `NASH_CLOSED_LOOP_QP` (6) now plans.** `TDIMOptPredictor.solve_ego_qpplanner`
+  built 20-step constraints (the predictor horizon) for a 50-step QP (`general_planning_settings.time_horizon: 5.0`).
+  Every call raised `IndexError`, and the ego fell back to a constant-velocity trajectory that collided. The QP
+  now plans over the predictor horizon (20 steps, 2 s); `time_horizon` in `config_qp_planner.yaml` is no longer
+  read. The `NASH_QP` regression reference was re-recorded (highway: no fallback, no collision).
+- **QP solver fallback.** A solver's own error (for example a missing MOSEK licence) now moves on to the next
+  solver like a cvxpy `SolverError`, instead of aborting the QP. Unchanged where all solvers are licensed.
+- **Mode 6 from round 2 on** still has no longitudinal QP solution on machines without a MOSEK licence (OSQP is
+  only inaccurate, the remaining solvers end in a solver error), so the ego uses the constant fail-safe there. Its regression reference is
+  new and records that.
+- **Stackelberg uses only the follower's SVO estimate.** `StackelbergGameOpt.update_players_svo` stored every
+  estimate as the follower SVO, so with several interacting players the last one won. The planner no longer runs
+  the particle filter for players the Stackelberg game does not use (leaders, further followers). Unchanged for one
+  leader-free follower (the highway tests).
+- **Nash with no trajectory for a player** brakes with the fail-safe also when `game.use_fail_safe: False`; it
+  used to crash on `None`.
+
+### Logging
+- A colliding Nash trajectory that is kept because `game.use_fail_safe` is off is logged as a WARNING (the
+  collision check itself logs at DEBUG).
+
+### Code structure and tests
+- Planner modules in `clustering/`, `driving_game/`, `driving_environment/` and `utils/` import matplotlib and
+  the CommonRoad renderer inside their plotting functions only; `tests/test_architecture.py` enforces it
+  (`utils/visualization.py` and `clustering/ClusterPlotCreator.py` are exempt). `qp_planner` and the CommonRoad
+  packages still import matplotlib.
+- The smoke and regression tests seed NumPy's and Python's global RNG (the particle filter draws from them).
+  The recorded references for the other modes are unchanged.
+- The regression test covers all six solve modes.
+
 ## Repository polish
 
 No planner behaviour changes (default configuration; the planner regression test passes without re-recording).

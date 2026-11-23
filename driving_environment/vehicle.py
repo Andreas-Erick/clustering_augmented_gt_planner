@@ -15,7 +15,6 @@ from commonroad.scenario.obstacle import DynamicObstacle, ObstacleType
 from commonroad.scenario.state import CustomState, InitialState
 from commonroad.scenario.trajectory import State
 from commonroad_route_planner.route_planner import RoutePlanner
-from matplotlib import pyplot as plt
 from shapely import affinity
 
 from driving_environment.road_network import Lane, RoadNetwork
@@ -837,6 +836,7 @@ class DynamicObstacleVehicle(Vehicle):
 
 
 def plot_reference_path(reference_path):
+    from matplotlib import pyplot as plt  # plotting only
 
     x = reference_path[:, 0]
     y = reference_path[:, 1]
@@ -852,6 +852,8 @@ def plot_reference_path(reference_path):
 
 
 def plot_trajectory(points: np.ndarray, title="Trajectory"):
+    from matplotlib import pyplot as plt  # plotting only
+
     if not isinstance(points, np.ndarray):
         points = np.array(points)
 

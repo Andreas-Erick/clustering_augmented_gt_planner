@@ -1,5 +1,6 @@
 import math
 import os
+import random
 import unittest
 
 import numpy as np
@@ -21,6 +22,9 @@ class GTPlannerTest(unittest.TestCase):
     """
 
     def setUp(self):
+        # the particle-filter SVO estimate draws from the global NumPy RNG
+        np.random.seed(0)
+        random.seed(0)
         # configuration
         config_name = "config_gt_planner"
         id_scenario = "C-ZAM_Highway-2_1_T-1"

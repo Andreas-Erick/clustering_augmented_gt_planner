@@ -9,7 +9,6 @@ from typing import List
 import numpy as np
 import scipy
 from filterpy.monte_carlo import systematic_resample
-from matplotlib import pyplot as plt
 from scipy.stats import multivariate_normal, norm
 
 from configurations.configuration import Configuration
@@ -251,6 +250,8 @@ class ParticleFilterOpt:
         return particles
 
     def plot_particles_weights(self):
+        from matplotlib import pyplot as plt  # plotting only
+
         for i in range(self.N):
             plt.scatter(self.particles[i][self.idx_svo], self.weights[i])
         plt.xlabel("svo")
@@ -296,6 +297,8 @@ class ParticleFilterOpt:
         return mu
 
     def plot_result_svo(self, true_svo, save_plot=None, start_time=0):
+        from matplotlib import pyplot as plt  # plotting only
+
         plt.figure()
         # plt.scatter([0]*self.N, self.p_hist[0][:, 4], color='k', marker=',', s=1)
         for k in range(len(self.res)):

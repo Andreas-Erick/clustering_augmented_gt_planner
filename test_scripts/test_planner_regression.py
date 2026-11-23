@@ -2,8 +2,8 @@
 Behavioural regression test: the ego trajectory each solve mode plans on the highway scenario must
 match the recorded reference in data/planner_ego_reference.json.
 
-Only the ego trajectory is compared: the other vehicles' predictions depend on the particle-filter
-SVO estimate, which is random. After an intended behaviour change, re-record the reference with
+Only the ego trajectory is compared. The smoke-test setUp seeds the global RNG that the
+particle-filter SVO estimate draws from. After an intended behaviour change, re-record the reference with
 
     UPDATE_PLANNER_REFERENCE=1 python -m pytest test_scripts/test_planner_regression.py
 
@@ -50,6 +50,9 @@ MODES = [
     SolveMode.NASH_REACTIVE,
     SolveMode.NASH_CLOSED_LOOP,
     SolveMode.STACKELBERG_CLOSED_LOOP,
+    # from round 2 on the ego QP has no solution without a MOSEK licence and the ego falls back
+    # to the constant fail-safe; the reference records that (see CHANGELOG.md)
+    SolveMode.NASH_CLOSED_LOOP_QP,
 ]
 
 

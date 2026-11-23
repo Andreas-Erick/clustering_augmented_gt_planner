@@ -100,6 +100,14 @@ class StackelbergGameOpt(Game):
             )
 
     def update_players_svo(self, player_id, new_svo):
+        # only the follower's SVO enters the game (its predicted response to the ego candidate)
+        if self.ego_follower is None or player_id != self.ego_follower.id:
+            logger.debug(
+                "player %s is not the follower; SVO estimate %s not used",
+                player_id,
+                new_svo,
+            )
+            return
         self.svo_follower = new_svo
         logger.info("player %s: SVO estimate updated to %s", player_id, new_svo)
 

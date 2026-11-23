@@ -3,13 +3,10 @@ import math
 from collections import defaultdict
 from typing import List, Union
 
-import matplotlib.pyplot as plt
 from commonroad.prediction.prediction import TrajectoryPrediction
 from commonroad.scenario.obstacle import DynamicObstacle, ObstacleType
 from commonroad.scenario.state import CustomState, KSState, PMState
 from commonroad.scenario.trajectory import Trajectory
-from commonroad.visualization.mp_renderer import MPRenderer
-from commonroad_crime.utility.visualization import draw_state_list
 from vehiclemodels.parameters_vehicle1 import parameters_vehicle1
 
 from driving_environment.road_network import RoadNetwork
@@ -22,6 +19,11 @@ def visualize_state_list(
     scenario,
     obs_shape,
 ):
+    # plotting only: keep matplotlib out of the planner's import path
+    import matplotlib.pyplot as plt
+    from commonroad.visualization.mp_renderer import MPRenderer
+    from commonroad_crime.utility.visualization import draw_state_list
+
     rnd = MPRenderer()
     trajectory = transfer_state_list_to_obstacle(scenario, state_list, obs_shape)
     rnd.draw_params.time_begin = 0

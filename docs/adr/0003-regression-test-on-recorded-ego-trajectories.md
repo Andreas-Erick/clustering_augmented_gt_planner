@@ -35,10 +35,14 @@ and the change is listed in `CHANGELOG.md`. CI runs the test on
 every push and pull request.
 
 ## Consequences
-- Only the ego trajectory is compared. The other vehicles'
-  predictions depend on the particle-filter SVO estimate, which is
-  random.
-- `NASH_CLOSED_LOOP_QP` (mode 6) is not covered.
+- Only the ego trajectory is compared. The tests seed the global
+  RNG that the particle-filter SVO estimate draws from.
+- All six solve modes are covered. The mode 6 reference includes
+  fail-safe steps on machines without a MOSEK licence, so it may
+  differ on a machine with one.
+- A reference can pin a broken result: the `NASH_QP` reference
+  recorded the fail-safe fallback of a crashing QP until it was
+  fixed. Check the log for fallback warnings before re-recording.
 - The tolerance absorbs solver round-off across machines; a change
   smaller than 1 mm is not detected.
 - Re-recording is a deliberate step, so it cannot be done by

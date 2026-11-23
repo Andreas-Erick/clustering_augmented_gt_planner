@@ -41,9 +41,14 @@ Each fallback is logged as a warning with the traceback.
 ## Consequences
 - Adding a solve mode touches the `SolveMode` enum, the dispatch in
   `plan()` and the game construction; it is not a one-file change.
-- The Stackelberg game supports one leader and one follower.
+- The Stackelberg game supports one leader and one follower, and
+  only the follower's SVO is estimated and used.
 - The SUMO loop never stops on a planner error, which keeps batch
   runs going but can hide failures. The warnings in the log (see
   README "Logging") are the record of how often a fallback ran.
 - With `game.use_fail_safe: False` (the default), a colliding Nash
-  plan is returned with only an INFO record.
+  plan is kept and logged as a warning; a player without any
+  trajectory always brakes.
+- The fallbacks hid a bug for a long time: the ego QP of modes 2
+  and 6 failed on every call (see `CHANGELOG.md`). When a mode
+  starts to fall back on every step, treat it as a bug.
