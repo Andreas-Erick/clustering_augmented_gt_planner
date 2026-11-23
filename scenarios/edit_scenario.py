@@ -1,5 +1,3 @@
-
-
 # third party
 import numpy as np
 
@@ -24,9 +22,9 @@ from commonroad_dc.geometry.util import (
 )
 from commonroad_dc.pycrccosy import CurvilinearCoordinateSystem
 
-# commonroad-route-planner
-
 from utils.utilities import update_lanelet_assignment
+
+# commonroad-route-planner
 
 
 def generate_planning_problem(

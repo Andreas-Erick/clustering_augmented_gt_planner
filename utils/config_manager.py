@@ -4,6 +4,7 @@ Setup of the highway experiment (C-ZAM_Highway-2_1_T-1) for test_scripts/gt_plan
 Importing this module reads and modifies the scenario files, so only entry-point scripts may import
 it; planner modules receive the scenario, planning problems and settings as arguments.
 """
+
 import math
 import os
 

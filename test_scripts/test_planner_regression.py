@@ -9,6 +9,7 @@ SVO estimate, which is random. After an intended behaviour change, re-record the
 
 and note the change in CHANGELOG.md.
 """
+
 import json
 import os
 from pathlib import Path
@@ -17,7 +18,9 @@ import numpy as np
 import pytest
 
 from configurations.configuration import SolveMode
-from test_scripts import test as smoke  # module import keeps pytest from collecting the smoke tests twice
+from test_scripts import (
+    test as smoke,  # module import keeps pytest from collecting the smoke tests twice
+)
 
 REFERENCE = Path(__file__).resolve().parent / "data" / "planner_ego_reference.json"
 UPDATE = os.environ.get("UPDATE_PLANNER_REFERENCE") == "1"
@@ -28,7 +31,10 @@ def ego_positions(ego):
     """open loop: one Trajectory -> [[x, y], ...]; closed loop: list of state-list segments -> list of those"""
     if hasattr(ego, "state_list"):
         return [np.asarray(s.position, dtype=float).tolist() for s in ego.state_list]
-    return [[np.asarray(s.position, dtype=float).tolist() for s in segment] for segment in ego]
+    return [
+        [np.asarray(s.position, dtype=float).tolist() for s in segment]
+        for segment in ego
+    ]
 
 
 def plan(mode: SolveMode):
@@ -38,8 +44,13 @@ def plan(mode: SolveMode):
     return ego_positions(ego)
 
 
-MODES = [SolveMode.STACKELBERG, SolveMode.NASH_QP, SolveMode.NASH_REACTIVE, SolveMode.NASH_CLOSED_LOOP,
-         SolveMode.STACKELBERG_CLOSED_LOOP]
+MODES = [
+    SolveMode.STACKELBERG,
+    SolveMode.NASH_QP,
+    SolveMode.NASH_REACTIVE,
+    SolveMode.NASH_CLOSED_LOOP,
+    SolveMode.STACKELBERG_CLOSED_LOOP,
+]
 
 
 @pytest.mark.parametrize("mode", MODES, ids=lambda m: m.name)

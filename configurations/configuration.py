@@ -20,12 +20,15 @@ class Configuration:
         self.vehicle: VehicleConfiguration = VehicleConfiguration(config.vehicle)
         self.obstacle: VehicleConfiguration = VehicleConfiguration(config.obstacle)
         self.sampling: SamplingConfiguration = SamplingConfiguration(config.sampling)
-        self.clustering: ClusteringConfiguration = ClusteringConfiguration(config.trajectory_clusterer)
-        self.plotting: ClusterPlotCreatorConfiguration = ClusterPlotCreatorConfiguration(config.cluster_plot_creator)
+        self.clustering: ClusteringConfiguration = ClusteringConfiguration(
+            config.trajectory_clusterer
+        )
+        self.plotting: ClusterPlotCreatorConfiguration = (
+            ClusterPlotCreatorConfiguration(config.cluster_plot_creator)
+        )
         self.debug: DebugConfiguration = DebugConfiguration(config.debug)
         self.idm: IDMConfiguration = IDMConfiguration(config.idm)
         self.game: GameConfiguration = GameConfiguration(config.game)
-
 
 
 class PlanningConfiguration:
@@ -48,9 +51,6 @@ class PlanningConfiguration:
         self.low_vel_mode_threshold = config.low_vel_mode_threshold
         self.factor = config.factor
         self.standstill_lookahead = config.standstill_lookahead
-
-
-
 
 
 class ClusteringConfiguration:
@@ -85,6 +85,7 @@ class ClusterPlotCreatorConfiguration:
         self.scenario_name = config.scenario_name
         self.show_plots = config.get("show_plots", True)
 
+
 class IDMConfiguration:
     """Class to store all idm configurations"""
 
@@ -106,7 +107,9 @@ class SolveMode(IntEnum):
 
     STACKELBERG = 1  # open-loop Stackelberg game
     NASH_QP = 2  # open-loop IBR Nash game, QP planner for the ego vehicle
-    NASH_REACTIVE = 3  # open-loop IBR Nash game, reactive-planner samples for the ego vehicle
+    NASH_REACTIVE = (
+        3  # open-loop IBR Nash game, reactive-planner samples for the ego vehicle
+    )
     NASH_CLOSED_LOOP = 4  # closed-loop (MPC-IBR) Nash game, reactive-planner samples for the ego vehicle
     STACKELBERG_CLOSED_LOOP = 5  # closed-loop Stackelberg game
     NASH_CLOSED_LOOP_QP = 6  # closed-loop Nash game, QP planner for the ego vehicle
@@ -117,7 +120,11 @@ class SolveMode(IntEnum):
 
     @property
     def is_closed_loop(self) -> bool:
-        return self in (SolveMode.NASH_CLOSED_LOOP, SolveMode.STACKELBERG_CLOSED_LOOP, SolveMode.NASH_CLOSED_LOOP_QP)
+        return self in (
+            SolveMode.NASH_CLOSED_LOOP,
+            SolveMode.STACKELBERG_CLOSED_LOOP,
+            SolveMode.NASH_CLOSED_LOOP_QP,
+        )
 
     @property
     def ego_uses_reactive_samples(self) -> bool:
@@ -238,7 +245,7 @@ class DebugConfiguration:
 
 
 def build_configuration(
-        name_scenario: str = None, dir_config: str = "configurations"
+    name_scenario: str = None, dir_config: str = "configurations"
 ) -> Configuration:
     """
     Builds configuration object by merging default, scenario-specific and commandline (CLI) configurations.

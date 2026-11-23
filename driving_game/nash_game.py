@@ -115,7 +115,9 @@ class NashGameIBR(Game):
                     continue
                 total_cost_other += other.cost_function.evaluate_egoismus_states(other)
 
-            total_cost_player = svo_weighted_cost(self.player_svo(player), cost_self, total_cost_other)
+            total_cost_player = svo_weighted_cost(
+                self.player_svo(player), cost_self, total_cost_other
+            )
             costs_map[player.id] = total_cost_player
 
             if player.id == self.ego_player.id:
@@ -134,10 +136,19 @@ class NashGameIBR(Game):
 
         return costs_map
 
-    def collides_with_others(self, ego_player: Player, other_players: List[Player]) -> bool:
+    def collides_with_others(
+        self, ego_player: Player, other_players: List[Player]
+    ) -> bool:
         """ego (ego_player.temp_act) vs everything, with the other players at their current temp_act"""
-        checker = collision_checker(self.cc_scenario, {p.id: p.temp_act for p in other_players})
-        if collides(checker, ego_player.temp_act, ego_player.vehicle.shape, self.config.planning.dt):
+        checker = collision_checker(
+            self.cc_scenario, {p.id: p.temp_act for p in other_players}
+        )
+        if collides(
+            checker,
+            ego_player.temp_act,
+            ego_player.vehicle.shape,
+            self.config.planning.dt,
+        ):
             print("collision")
             return True
         return False
@@ -162,12 +173,20 @@ class NashGameIBR(Game):
 
         for _, trajectory in evaluated_candidates(sample_ego.traj_set):
             self.ego_player.temp_traj = trajectory
-            self.ego_player.temp_act = candidate_states(trajectory, self.ego_player, self.config, state_current_ego)
-            place_in_world(self.world, self.ego_id, self.ego_player.temp_act, self.scenario.dt)
-            cost_egoismus = self.ego_player.cost_function.evaluate_egoismus_states(self.ego_player)
+            self.ego_player.temp_act = candidate_states(
+                trajectory, self.ego_player, self.config, state_current_ego
+            )
+            place_in_world(
+                self.world, self.ego_id, self.ego_player.temp_act, self.scenario.dt
+            )
+            cost_egoismus = self.ego_player.cost_function.evaluate_egoismus_states(
+                self.ego_player
+            )
             cost_courtesy = 0
             for other_player in self.ego_leader + self.ego_follower:
-                cost_courtesy += other_player.cost_function.evaluate_egoismus_states(other_player)
+                cost_courtesy += other_player.cost_function.evaluate_egoismus_states(
+                    other_player
+                )
             cost = svo_weighted_cost(self.svo_ego, cost_egoismus, cost_courtesy)
             print(
                 "[ReactivePlanner] ego_egoismus_cost: ",
@@ -318,7 +337,9 @@ class NashGameIBR(Game):
                 best_trajectories_others[f.id] = shift_orientation(
                     Trajectory(f.temp_act[0].time_step, f.temp_act)
                 )
-        self.result = GameResult(ego=best_trajectory_ego, others=best_trajectories_others)
+        self.result = GameResult(
+            ego=best_trajectory_ego, others=best_trajectories_others
+        )
         t2 = time.time()
         solve_time = t2 - t1
         print(f"[NashGameIBR] Nash solve time: {solve_time:.2f} seconds")

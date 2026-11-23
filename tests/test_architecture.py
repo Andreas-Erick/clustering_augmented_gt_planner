@@ -1,4 +1,5 @@
 """Import rules that keep the planner modules free of experiment setup."""
+
 import ast
 from pathlib import Path
 
@@ -21,8 +22,15 @@ def test_only_entry_points_import_config_manager():
     offenders = []
     for path in ROOT.rglob("*.py"):
         relative = path.relative_to(ROOT)
-        if relative.parts[0] in ALLOWED_CONFIG_MANAGER_IMPORTERS or relative == Path("utils/config_manager.py"):
+        if relative.parts[0] in ALLOWED_CONFIG_MANAGER_IMPORTERS or relative == Path(
+            "utils/config_manager.py"
+        ):
             continue
-        if any(name in ("utils.config_manager", "config_manager") for name in imported_modules(path)):
+        if any(
+            name in ("utils.config_manager", "config_manager")
+            for name in imported_modules(path)
+        ):
             offenders.append(str(relative))
-    assert not offenders, f"planner modules must receive scenario/settings as arguments: {offenders}"
+    assert (
+        not offenders
+    ), f"planner modules must receive scenario/settings as arguments: {offenders}"

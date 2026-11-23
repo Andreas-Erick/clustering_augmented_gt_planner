@@ -17,9 +17,13 @@ class ClusterPlotCreator:
         self.plot_config = plot_config
         self.output_directory = Path(output_directory)
 
-    def __call__(self, result, points, method: str, metric: str, nr_before: int, nr_after: int):
+    def __call__(
+        self, result, points, method: str, metric: str, nr_before: int, nr_after: int
+    ):
         if self.plot_config.colored_traj_based_on_cluster:
-            self.plot_trajectories_colored_by_cluster(result.labels, points, method, metric)
+            self.plot_trajectories_colored_by_cluster(
+                result.labels, points, method, metric
+            )
         if self.plot_config.bar_chart_cluster_sizes:
             self.plot_cluster_sizes(result.labels, method, metric, nr_before)
 
@@ -31,7 +35,11 @@ class ClusterPlotCreator:
     def plot_trajectories_colored_by_cluster(self, labels, points, method, metric):
         unique_labels = np.unique(labels)
         color_map = plt.get_cmap("magma")(np.linspace(0.2, 0.9, len(unique_labels)))
-        label_to_color = {lab: color_map[i % len(color_map)] for i, lab in enumerate(unique_labels) if lab != -1}
+        label_to_color = {
+            lab: color_map[i % len(color_map)]
+            for i, lab in enumerate(unique_labels)
+            if lab != -1
+        }
 
         plt.figure(figsize=self.plot_config.figure_size)
         for label in unique_labels:
@@ -41,7 +49,9 @@ class ClusterPlotCreator:
                 color, alpha, zorder = label_to_color[label], 0.5, 2
             for index in np.where(labels == label)[0]:
                 x_coord, y_coord = points[index][:, 0], points[index][:, 1]
-                plt.plot(y_coord, x_coord, lw=0.8, color=color, alpha=alpha, zorder=zorder)
+                plt.plot(
+                    y_coord, x_coord, lw=0.8, color=color, alpha=alpha, zorder=zorder
+                )
 
         plt.xlabel("x")
         plt.ylabel("y")

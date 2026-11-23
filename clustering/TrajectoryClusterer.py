@@ -10,6 +10,7 @@ Two entry points:
   is its configured one, clusters, and returns the representative ``TrajectorySample`` objects.
   Plotting is an optional observer (see ``ClusterPlotCreator``).
 """
+
 import time
 from dataclasses import dataclass, field
 from enum import IntEnum
@@ -17,8 +18,8 @@ from typing import Callable, List, Mapping, Optional, Sequence
 
 import numpy as np
 
-from .metrics import distance_matrix, resolve_metric
 from .methods import METHODS, closest_to_centroids, medoids, resolve_method
+from .metrics import distance_matrix, resolve_metric
 
 RED = "\033[31m"
 CYAN = "\033[36m"
@@ -43,9 +44,15 @@ class Stage(IntEnum):
     def from_config(cls, value) -> "Stage":
         # YAML `application_stage`: 0 = before collision checks, 1 = after.
         # (Older configs used 2 for "after" as well.)
-        stages = {0: cls.BEFORE_COLLISION_CHECK, 1: cls.AFTER_COLLISION_CHECK, 2: cls.AFTER_COLLISION_CHECK}
+        stages = {
+            0: cls.BEFORE_COLLISION_CHECK,
+            1: cls.AFTER_COLLISION_CHECK,
+            2: cls.AFTER_COLLISION_CHECK,
+        }
         if value not in stages:
-            raise ValueError(f"Invalid application_stage {value!r}; use 0 (before) or 1 (after collision checks)")
+            raise ValueError(
+                f"Invalid application_stage {value!r}; use 0 (before) or 1 (after collision checks)"
+            )
         return stages[value]
 
 
@@ -54,7 +61,9 @@ class ClusteringSpec:
     method: str  # key of methods.METHODS
     metric: str  # key of metrics.PAIRWISE; ignored by centroid methods (KMeans)
     params: Mapping = field(default_factory=dict)  # parameters of the chosen method
-    skip_percentage: int = 0  # leading share of each trajectory's states ignored for clustering (all methods)
+    skip_percentage: int = (
+        0  # leading share of each trajectory's states ignored for clustering (all methods)
+    )
     parallel: str = "none"  # distance-matrix backend: "none", "processes" or "threads"
     workers: Optional[int] = None
 
@@ -64,7 +73,9 @@ class ClusterResult:
     labels: np.ndarray  # cluster label per input trajectory (-1 = noise)
     representatives: List[int]  # indices into the input, one per cluster
     estimator: object = None  # the fitted sklearn estimator (None if skipped)
-    skipped: bool = False  # True if there were too few trajectories; then every index is a representative
+    skipped: bool = (
+        False  # True if there were too few trajectories; then every index is a representative
+    )
     nr_skipped_states: int = 0
     distance_seconds: float = 0.0
 
@@ -84,7 +95,9 @@ def cluster(points: Sequence[np.ndarray], spec: ClusteringSpec) -> ClusterResult
     n = len(points)
     method = METHODS[spec.method]
     if n < method.min_trajectories(spec.params):
-        return ClusterResult(labels=np.arange(n), representatives=list(range(n)), skipped=True)
+        return ClusterResult(
+            labels=np.arange(n), representatives=list(range(n)), skipped=True
+        )
 
     nr_skip = (int(spec.skip_percentage) * len(points[0])) // 100
     used = [p[nr_skip:] for p in points]
@@ -100,10 +113,17 @@ def cluster(points: Sequence[np.ndarray], spec: ClusteringSpec) -> ClusterResult
         elapsed = 0.0
         vectors = np.asarray(used, dtype=float).reshape(n, -1)
         labels = estimator.fit_predict(vectors)
-        representatives = closest_to_centroids(vectors, labels, estimator.cluster_centers_)
+        representatives = closest_to_centroids(
+            vectors, labels, estimator.cluster_centers_
+        )
 
-    return ClusterResult(labels=labels, representatives=representatives, estimator=estimator,
-                         nr_skipped_states=nr_skip, distance_seconds=elapsed)
+    return ClusterResult(
+        labels=labels,
+        representatives=representatives,
+        estimator=estimator,
+        nr_skipped_states=nr_skip,
+        distance_seconds=elapsed,
+    )
 
 
 # observer(result, points, method, metric, nr_before, nr_after) -- called after a successful clustering
@@ -115,8 +135,15 @@ class TrajectoryClusterer:
     Reduces a set of candidate trajectories to one representative per cluster.
     """
 
-    def __init__(self, spec: ClusteringSpec, stage: Stage = Stage.BEFORE_COLLISION_CHECK, enabled: bool = True,
-                 observer: Optional[Observer] = None, verbose_level: int = 0, color: str = "Green"):
+    def __init__(
+        self,
+        spec: ClusteringSpec,
+        stage: Stage = Stage.BEFORE_COLLISION_CHECK,
+        enabled: bool = True,
+        observer: Optional[Observer] = None,
+        verbose_level: int = 0,
+        color: str = "Green",
+    ):
         self.spec = spec
         self.stage = stage
         self.enabled = enabled
@@ -157,8 +184,13 @@ class TrajectoryClusterer:
             from .ClusterPlotCreator import ClusterPlotCreator
 
             observer = ClusterPlotCreator(plot_config)
-        return cls(spec, stage=Stage.from_config(cluster_config.application_stage), observer=observer,
-                   verbose_level=cluster_config.verbose_level, color=cluster_config.color)
+        return cls(
+            spec,
+            stage=Stage.from_config(cluster_config.application_stage),
+            observer=observer,
+            verbose_level=cluster_config.verbose_level,
+            color=cluster_config.color,
+        )
 
     def reduce(self, trajectories: list, stage: Stage) -> list:
         """
@@ -176,28 +208,51 @@ class TrajectoryClusterer:
         result = cluster(points, self.spec)
 
         if result.skipped:
-            self._print(f"No clustering needed for {len(trajectories)} trajectories "
-                        f"({self.spec.method} needs at least "
-                        f"{METHODS[self.spec.method].min_trajectories(self.spec.params)}).", level=1)
+            self._print(
+                f"No clustering needed for {len(trajectories)} trajectories "
+                f"({self.spec.method} needs at least "
+                f"{METHODS[self.spec.method].min_trajectories(self.spec.params)}).",
+                level=1,
+            )
             return trajectories
 
         if result.nr_skipped_states:
-            self._print(f"Number of states skipped: {result.nr_skipped_states} out of {len(points[0])} "
-                        f"({self.spec.skip_percentage}%)", level=2)
+            self._print(
+                f"Number of states skipped: {result.nr_skipped_states} out of {len(points[0])} "
+                f"({self.spec.skip_percentage}%)",
+                level=2,
+            )
         if METHODS[self.spec.method].precomputed:
-            self._print(f"Computing the {self.spec.metric} distance matrix took: {result.distance_seconds:.4f} "
-                        f"seconds (backend: {self.spec.parallel})", level=2)
-        self._print(f"Clustering using {self.spec.method}; number of unique labels: {len(np.unique(result.labels))}",
-                    level=1)
+            self._print(
+                f"Computing the {self.spec.metric} distance matrix took: {result.distance_seconds:.4f} "
+                f"seconds (backend: {self.spec.parallel})",
+                level=2,
+            )
+        self._print(
+            f"Clustering using {self.spec.method}; number of unique labels: {len(np.unique(result.labels))}",
+            level=1,
+        )
 
         final = [trajectories[i] for i in result.representatives]
-        self._print(f"Remaining number of trajectories after clustering: {len(final)}\n", level=0)
+        self._print(
+            f"Remaining number of trajectories after clustering: {len(final)}\n",
+            level=0,
+        )
         if not final:
-            self._print("No remaining trajectories after clustering, continuing with the initial trajectories....",
-                        level=-1)
+            self._print(
+                "No remaining trajectories after clustering, continuing with the initial trajectories....",
+                level=-1,
+            )
             return trajectories
         if self.observer is not None:
-            self.observer(result, points, self.spec.method, self.spec.metric, len(trajectories), len(final))
+            self.observer(
+                result,
+                points,
+                self.spec.method,
+                self.spec.metric,
+                len(trajectories),
+                len(final),
+            )
         return final
 
     def _print(self, info, level: int, color: Optional[str] = None):
@@ -210,9 +265,11 @@ class TrajectoryClusterer:
 
     def _description(self) -> str:
         stage = "Before" if self.stage == Stage.BEFORE_COLLISION_CHECK else "After"
-        return (f"Initialization Complete of Trajectory Clusterer\nMethod name: {self.spec.method}\n"
-                f"Application stage: {int(self.stage)} ({stage} collision checks).\n"
-                f"Measure for trajectory similarity: {self.spec.metric}\n"
-                f"Verbose level: {self.verbose_level}\n"
-                f"Create plots: {self.observer is not None}\n"
-                f"Distance-matrix backend: {self.spec.parallel} (workers: {self.spec.workers})\n")
+        return (
+            f"Initialization Complete of Trajectory Clusterer\nMethod name: {self.spec.method}\n"
+            f"Application stage: {int(self.stage)} ({stage} collision checks).\n"
+            f"Measure for trajectory similarity: {self.spec.metric}\n"
+            f"Verbose level: {self.verbose_level}\n"
+            f"Create plots: {self.observer is not None}\n"
+            f"Distance-matrix backend: {self.spec.parallel} (workers: {self.spec.workers})\n"
+        )

@@ -11,18 +11,17 @@ __email__ = "youran.wang@tum.de"
 __status__ = "Integration"
 
 import copy
+import csv
 import os
 import pickle
 import sys
 import time
 from collections import defaultdict
 from enum import Enum, unique
-from typing import Dict, Optional, Tuple
-import csv
 from pathlib import Path
+from typing import Dict, Optional, Tuple
 
 from commonroad_route_planner.route_planner import RoutePlanner
-
 
 sys.path.append("../../")
 import commonroad_route_planner.utility.polyline_operations.polyline_operations as pops
@@ -43,12 +42,12 @@ from test_scripts.gt_planner_for_sumo import (
     cost_hist_court,
     cost_hist_ego,
     cost_hist_total,
+    planner_times,
+    planning_Stackelberg_times,
+    reactive_Stackelberg_planning_times,
     simulate_with_gt_planner,
     solve_time,
-    planner_times,
     times_planner,
-    reactive_Stackelberg_planning_times,
-    planning_Stackelberg_times,
 )
 
 ego_pos_hist = []
@@ -68,14 +67,14 @@ class SimulationOption(Enum):
 
 
 def simulate_scenario(
-        mode: SimulationOption,
-        conf: DefaultConfig,
-        scenario_wrapper: ScenarioWrapper,
-        scenario_path: str,
-        num_of_steps: int = None,
-        planning_problem_set: PlanningProblemSet = None,
-        solution: Solution = None,
-        use_sumo_manager: bool = False,
+    mode: SimulationOption,
+    conf: DefaultConfig,
+    scenario_wrapper: ScenarioWrapper,
+    scenario_path: str,
+    num_of_steps: int = None,
+    planning_problem_set: PlanningProblemSet = None,
+    solution: Solution = None,
+    use_sumo_manager: bool = False,
 ) -> Tuple[Scenario, Dict[int, EgoVehicle]]:
     """
     Simulates an interactive scenario with specified mode
@@ -246,10 +245,10 @@ def simulate_scenario(
                     ego_pos_hist.append(next_state.position)
                     for dyn_obs in current_scenario.dynamic_obstacles:
                         if (
-                                dyn_obs.obstacle_id
-                                != list(
-                            planning_problem_set.planning_problem_dict.values()
-                        )[0].planning_problem_id
+                            dyn_obs.obstacle_id
+                            != list(
+                                planning_problem_set.planning_problem_dict.values()
+                            )[0].planning_problem_id
                         ):
                             obs_pos_hist[dyn_obs.obstacle_id].append(
                                 dyn_obs.initial_state.position.copy()
@@ -299,11 +298,25 @@ def simulate_scenario(
             avg_times_planner = np.mean(times_planner)
             avg_just_Stackelberg = np.mean(planning_Stackelberg_times)
 
-            times_Reactive = [x[0] for x in reactive_Stackelberg_planning_times if x[0] != -1]
-            times_Stackelberg = [x[1] for x in reactive_Stackelberg_planning_times if x[1] != -1]
-            avg_Reactive = sum(times_Reactive) / len(times_Reactive) if times_Reactive else 0
-            avg_Stackelberg = sum(times_Stackelberg) / len(times_Stackelberg) if times_Stackelberg else 0
-            total_sum_R_S = sum(val if val != -1 else 0 for pair in reactive_Stackelberg_planning_times for val in pair)
+            times_Reactive = [
+                x[0] for x in reactive_Stackelberg_planning_times if x[0] != -1
+            ]
+            times_Stackelberg = [
+                x[1] for x in reactive_Stackelberg_planning_times if x[1] != -1
+            ]
+            avg_Reactive = (
+                sum(times_Reactive) / len(times_Reactive) if times_Reactive else 0
+            )
+            avg_Stackelberg = (
+                sum(times_Stackelberg) / len(times_Stackelberg)
+                if times_Stackelberg
+                else 0
+            )
+            total_sum_R_S = sum(
+                val if val != -1 else 0
+                for pair in reactive_Stackelberg_planning_times
+                for val in pair
+            )
             avg_total_sum_R_S = total_sum_R_S / len(reactive_Stackelberg_planning_times)
 
             print("[SUMO] pos_profiles: ", ego_pos_hist)
@@ -313,19 +326,26 @@ def simulate_scenario(
             print("[SUMO] court_cost_hist", cost_hist_court)
             print("[SUMO] total_cost_hist", cost_hist_total)
             print("[SUMO] solve_time: ", solve_time)
-            print(f"[SUMO] average_solve_time: {avg_solve_time} for a length of {clean_solve_times}")
+            print(
+                f"[SUMO] average_solve_time: {avg_solve_time} for a length of {clean_solve_times}"
+            )
             print("[SUMO] time_his: ", time_his)
-            print(f"[SUMO] average time_his: {avg_time_history} given a length of {len(time_his)} time steps")
+            print(
+                f"[SUMO] average time_his: {avg_time_history} given a length of {len(time_his)} time steps"
+            )
             time_elapsed = time_end - time_start
 
-            print(f"[SUMO] average planner times: {avg_planner_times} given a length of {len(planner_times)}")
-            print(f"[SUMO] average times planner: {avg_times_planner} given a length of {len(times_planner)}")
+            print(
+                f"[SUMO] average planner times: {avg_planner_times} given a length of {len(planner_times)}"
+            )
+            print(
+                f"[SUMO] average times planner: {avg_times_planner} given a length of {len(times_planner)}"
+            )
             print(f"[SUMO] average Stackelberg time: {avg_Stackelberg}")
             print(f"[SUMO average Reactive time: {avg_Reactive}")
             print(f"[SUMO] total time (R+S): {total_sum_R_S}")
             print(f"[SUMO] average of total time (R+S): {avg_total_sum_R_S}")
-            print(
-                f"[SUMO] average just Stackelberg: {avg_just_Stackelberg}")
+            print(f"[SUMO] average just Stackelberg: {avg_just_Stackelberg}")
             print("[SUMO] Time elapsed: ", time_elapsed)
             # plot_position_history_with_sumo(current_scenario, ego_pos_hist, obs_pos_hist, 1, save_plot=True, show_time=True, ego_id=<ego planning problem id>)
             # plot_profile_history_with_sumo(speed_hist, acc_hist, 1, save_plot=True,
@@ -333,15 +353,30 @@ def simulate_scenario(
             # plot_cost_history_with_sumo(cost_ego, cost_hist_court, cost_hist_total, 1, save_plot=True,
             #                             scenario_name=current_scenario.scenario_id)
             # plot_svo_history_with_sumo(total_svo_history)
-            computation_time_results = (current_scenario.scenario_id, avg_solve_time, len(solve_time), avg_time_history,
-                                        len(time_his),
-                                        time_elapsed, avg_planner_times, len(planner_times), avg_times_planner,
-                                        len(times_planner))
+            computation_time_results = (
+                current_scenario.scenario_id,
+                avg_solve_time,
+                len(solve_time),
+                avg_time_history,
+                len(time_his),
+                time_elapsed,
+                avg_planner_times,
+                len(planner_times),
+                avg_times_planner,
+                len(times_planner),
+            )
             # append_computation_times_to_file(filename="results_specific_scenarios_no.csv",
             #                                  data_tuple=computation_time_results)
-            reactive_Stackelberg_results = (current_scenario.scenario_id, avg_Reactive,
-                                            len(times_Reactive), avg_Stackelberg, len(times_Stackelberg),
-                                            total_sum_R_S, avg_total_sum_R_S, avg_just_Stackelberg)
+            reactive_Stackelberg_results = (
+                current_scenario.scenario_id,
+                avg_Reactive,
+                len(times_Reactive),
+                avg_Stackelberg,
+                len(times_Stackelberg),
+                total_sum_R_S,
+                avg_total_sum_R_S,
+                avg_just_Stackelberg,
+            )
             # append_R_S_computation_times_to_file(filename="results_R_S_specific_scenarios_clustering.csv",
             #                                      data_tuple=reactive_Stackelberg_results)
 
@@ -397,32 +432,53 @@ def simulate_scenario(
 def append_R_S_computation_times_to_file(filename, data_tuple):
     file_path = Path.cwd() / filename
     file_exists = file_path.exists()
-    with file_path.open(mode='a', newline='') as f:
+    with file_path.open(mode="a", newline="") as f:
         writer = csv.writer(f)
         if not file_exists:
-            writer.writerow(["Scenario", "AVG_Reactive", "Reactive_len", "AVG_Stackelberg", "Stackelberg_len",
-                             "Total_time", "AVG_Total_time", "AVG_Just_Stackelberg"])
+            writer.writerow(
+                [
+                    "Scenario",
+                    "AVG_Reactive",
+                    "Reactive_len",
+                    "AVG_Stackelberg",
+                    "Stackelberg_len",
+                    "Total_time",
+                    "AVG_Total_time",
+                    "AVG_Just_Stackelberg",
+                ]
+            )
         writer.writerow(data_tuple)
 
 
 def append_computation_times_to_file(filename, data_tuple):
     file_path = Path.cwd() / filename
     file_exists = file_path.exists()
-    with file_path.open(mode='a', newline='') as f:
+    with file_path.open(mode="a", newline="") as f:
         writer = csv.writer(f)
         if not file_exists:
-            writer.writerow(["Scenario", "AVG_solve_time",
-                             "Solve_time_len", "AVG_time_his", "time_his_len", "Time_elapsed", "AVG_planner_times",
-                             "planner_times_len", "AVG_times_planner", "times_planner_len"])
+            writer.writerow(
+                [
+                    "Scenario",
+                    "AVG_solve_time",
+                    "Solve_time_len",
+                    "AVG_time_his",
+                    "time_his_len",
+                    "Time_elapsed",
+                    "AVG_planner_times",
+                    "planner_times_len",
+                    "AVG_times_planner",
+                    "times_planner_len",
+                ]
+            )
         writer.writerow(data_tuple)
 
 
 def simulate_without_ego(
-        interactive_scenario_path: str,
-        output_folder_path: str = None,
-        create_video: bool = False,
-        use_sumo_manager: bool = False,
-        num_of_steps=None,
+    interactive_scenario_path: str,
+    output_folder_path: str = None,
+    create_video: bool = False,
+    use_sumo_manager: bool = False,
+    num_of_steps=None,
 ) -> Tuple[Scenario, PlanningProblemSet]:
     """
     Simulates an interactive scenario without ego vehicle
@@ -473,12 +529,12 @@ def simulate_without_ego(
 
 
 def simulate_with_solution(
-        interactive_scenario_path: str,
-        output_folder_path: str = None,
-        solution: Solution = None,
-        create_video: bool = False,
-        use_sumo_manager: bool = False,
-        create_ego_obstacle: bool = False,
+    interactive_scenario_path: str,
+    output_folder_path: str = None,
+    solution: Solution = None,
+    create_video: bool = False,
+    use_sumo_manager: bool = False,
+    create_ego_obstacle: bool = False,
 ) -> Tuple[Scenario, PlanningProblemSet, Dict[int, EgoVehicle]]:
     """
     Simulates an interactive scenario with a given solution
@@ -528,8 +584,8 @@ def simulate_with_solution(
 
     if create_ego_obstacle:
         for (
-                pp_id,
-                planning_problem,
+            pp_id,
+            planning_problem,
         ) in planning_problem_set.planning_problem_dict.items():
             obstacle_ego = ego_vehicles[pp_id].get_dynamic_obstacle()
             scenario_with_solution.add_objects(obstacle_ego)
@@ -538,11 +594,11 @@ def simulate_with_solution(
 
 
 def simulate_with_planner(
-        interactive_scenario_path: str,
-        output_folder_path: str = None,
-        create_video: bool = False,
-        use_sumo_manager: bool = False,
-        create_ego_obstacle: bool = False,
+    interactive_scenario_path: str,
+    output_folder_path: str = None,
+    create_video: bool = False,
+    use_sumo_manager: bool = False,
+    create_ego_obstacle: bool = False,
 ) -> Tuple[Scenario, PlanningProblemSet, Dict[int, EgoVehicle]]:
     """
     Simulates an interactive scenario with a plugged in motion planner
@@ -588,8 +644,8 @@ def simulate_with_planner(
 
     if create_ego_obstacle:
         for (
-                pp_id,
-                planning_problem,
+            pp_id,
+            planning_problem,
         ) in planning_problem_set.planning_problem_dict.items():
             obstacle_ego = ego_vehicles[pp_id].get_dynamic_obstacle()
             scenario_with_planner.add_objects(obstacle_ego)
@@ -599,7 +655,7 @@ def simulate_with_planner(
 
 def load_sumo_configuration(interactive_scenario_path: str) -> DefaultConfig:
     with open(
-            os.path.join(interactive_scenario_path, "simulation_config.p"), "rb"
+        os.path.join(interactive_scenario_path, "simulation_config.p"), "rb"
     ) as input_file:
         conf = pickle.load(input_file)
 
@@ -607,11 +663,11 @@ def load_sumo_configuration(interactive_scenario_path: str) -> DefaultConfig:
 
 
 def check_trajectories(
-        solution: Solution, pps: PlanningProblemSet, config: DefaultConfig
+    solution: Solution, pps: PlanningProblemSet, config: DefaultConfig
 ):
     assert (
-            len(set(solution.planning_problem_ids) - set(pps.planning_problem_dict.keys()))
-            == 0
+        len(set(solution.planning_problem_ids) - set(pps.planning_problem_dict.keys()))
+        == 0
     ), (
         f"Provided solution trajectories with IDs {solution.planning_problem_ids} don't match "
         f"planning problem IDs{list(pps.planning_problem_dict.keys())}"
@@ -627,12 +683,12 @@ def check_trajectories(
 
 
 def create_video_for_simulation(
-        scenario_with_planner: Scenario,
-        output_folder_path: str,
-        planning_problem_set: PlanningProblemSet,
-        ego_vehicles: Optional[Dict[int, EgoVehicle]],
-        suffix: str,
-        follow_ego: bool = True,
+    scenario_with_planner: Scenario,
+    output_folder_path: str,
+    planning_problem_set: PlanningProblemSet,
+    ego_vehicles: Optional[Dict[int, EgoVehicle]],
+    suffix: str,
+    follow_ego: bool = True,
 ):
     """Creates the mp4 animation for the simulation result."""
     if not output_folder_path:

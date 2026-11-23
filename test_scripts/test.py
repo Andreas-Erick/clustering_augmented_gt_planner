@@ -133,16 +133,19 @@ class GTPlannerTest(unittest.TestCase):
         """
         Test if the planner generates a non-None path for closed-loop Nash Game.
         """
-        segments_ego, segments_others = self.plan(SolveMode.NASH_CLOSED_LOOP, time_steps_computation=50)
+        segments_ego, segments_others = self.plan(
+            SolveMode.NASH_CLOSED_LOOP, time_steps_computation=50
+        )
         self.assertTrue(segments_ego, "The planned ego trajectory should not be empty.")
 
     def test_closed_loop_Stackelberg_game_planner_with_reactive_planner(self):
         """
         Test if the planner generates a non-None path for closed-loop Stackelberg Game.
         """
-        segments_ego, segments_others = self.plan(SolveMode.STACKELBERG_CLOSED_LOOP, time_steps_computation=50)
+        segments_ego, segments_others = self.plan(
+            SolveMode.STACKELBERG_CLOSED_LOOP, time_steps_computation=50
+        )
         self.assertTrue(segments_ego, "The planned ego trajectory should not be empty.")
-
 
     def test_nash_without_online_svo_estimation_or_follower_svo(self):
         """
@@ -159,7 +162,9 @@ class GTPlannerTest(unittest.TestCase):
         """
         leaders, ego, _ = self.find_players.ranked_players
         self.find_players.ranked_players = [leaders, ego, []]
-        segments_ego, segments_others = self.plan(SolveMode.STACKELBERG_CLOSED_LOOP, time_steps_computation=50)
+        segments_ego, segments_others = self.plan(
+            SolveMode.STACKELBERG_CLOSED_LOOP, time_steps_computation=50
+        )
         self.assertTrue(segments_ego, "The planned ego trajectory should not be empty.")
         self.assertEqual(segments_others, {})
 
@@ -174,13 +179,26 @@ class GTPlannerTest(unittest.TestCase):
 
         self.config.game.use_fail_safe = True
         predict = StackelbergGameOpt.opt_prediction_follower
-        with mock.patch.object(StackelbergGameOpt, "collides_with_leader", return_value=True), \
-                mock.patch.object(StackelbergGameOpt, "opt_prediction_follower", autospec=True,
-                                  side_effect=predict) as prediction:
+        with mock.patch.object(
+            StackelbergGameOpt, "collides_with_leader", return_value=True
+        ), mock.patch.object(
+            StackelbergGameOpt,
+            "opt_prediction_follower",
+            autospec=True,
+            side_effect=predict,
+        ) as prediction:
             traj_ego, traj_follower = self.plan(SolveMode.STACKELBERG)
-        self.assertIsNotNone(traj_ego, "The fail-safe ego trajectory should not be None.")
-        self.assertIsNotNone(traj_follower, "The follower prediction should not be None.")
-        self.assertEqual(prediction.call_count, 1, "The follower should be predicted once for the fail-safe plan.")
+        self.assertIsNotNone(
+            traj_ego, "The fail-safe ego trajectory should not be None."
+        )
+        self.assertIsNotNone(
+            traj_follower, "The follower prediction should not be None."
+        )
+        self.assertEqual(
+            prediction.call_count,
+            1,
+            "The follower should be predicted once for the fail-safe plan.",
+        )
 
 
 if __name__ == "__main__":

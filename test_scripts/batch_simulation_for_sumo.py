@@ -1,9 +1,10 @@
 import os
-from pathlib import Path
 import random
+import traceback
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
-import traceback
 from commonroad.common.file_reader import CommonRoadFileReader
 from commonroad.common.file_writer import CommonRoadFileWriter
 from commonroad.common.solution import (
@@ -24,6 +25,7 @@ from sumocr_test.simulation.solution_check import (
     SolutionCheckerException,
     valid_solution,
 )
+
 scenario_dir = "../interactive_scenarios"
 solution_dir = "../interactive_scenarios_solutions"
 
@@ -93,14 +95,14 @@ def simulate_and_check_scenario(scenario_folder: str, solution_dir: str):
         return False, f"Exception: {str(e)}"
 
 
-
-def write_if_passed(scenario,passes):
+def write_if_passed(scenario, passes):
     if passes:
         with open("passed_with_clustering.txt", "a") as f:
             f.write(f"{scenario}\n")
     else:
         with open("failed_with_clustering.txt", "a") as f:
             f.write(f"{scenario}\n")
+
 
 def load_names_into_set():
     passed_scenarios_file = Path.cwd() / "specific_scenarios.txt"
@@ -110,6 +112,7 @@ def load_names_into_set():
         raise Exception(f"File {passed_scenarios_file} does not exist")
     return allowed_scenarios
 
+
 if __name__ == "__main__":
 
     all_scenario_folders = [
@@ -117,11 +120,11 @@ if __name__ == "__main__":
         for d in os.listdir(scenario_dir)
         if os.path.isdir(os.path.join(scenario_dir, d))
     ]
-    #chosen_scenario = "../interactive_scenarios/DEU_Essen-53_3_I-1"
+    # chosen_scenario = "../interactive_scenarios/DEU_Essen-53_3_I-1"
     print(f"find {len(all_scenario_folders)} scenarios in {scenario_dir}")
     results = []
     count = 0
-    #scenarios_that_pass = load_names_into_set()
+    # scenarios_that_pass = load_names_into_set()
     for scenario_folder in tqdm(all_scenario_folders, desc="Processing Scenarios"):
         # if scenario_folder not in scenarios_that_pass:
         #     continue
@@ -141,18 +144,16 @@ if __name__ == "__main__":
 
         if passed:
             print(f"Passed: {scenario_folder} => {info}")
-            #write_if_passed(scenario=scenario_folder, passes=passed)
+            # write_if_passed(scenario=scenario_folder, passes=passed)
 
         else:
             print(f"Not Passed: {scenario_folder} => {info}")
-            #write_if_passed(scenario=scenario_folder, passes=False)
+            # write_if_passed(scenario=scenario_folder, passes=False)
 
         results.append((scenario_folder, passed, info))
-        count+=1
+        count += 1
 
-    #Save results to CSV
+    # Save results to CSV
     results_df = pd.DataFrame(results, columns=["Scenario", "Passed", "Info"])
     results_df.to_csv("simulation_results.csv", index=False)
     print("Simulation results saved to simulation_results.csv")
-
-

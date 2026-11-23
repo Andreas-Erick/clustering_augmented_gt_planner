@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from commonroad.scenario.scenario import Scenario
 from commonroad.scenario.state import CustomState, State
+
 from configurations.configuration import Configuration
 from driving_game.player import Player
 from qp_planner.constraints import LatConstraints, LonConstraints, TVConstraints

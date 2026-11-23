@@ -29,7 +29,14 @@ class Game:
     collision checks), the ego player, its SVO, the result of the last solve and the cost logs.
     """
 
-    def __init__(self, config: Configuration, scenario: Scenario, ego_player: Player, svo_ego, ego_id=None):
+    def __init__(
+        self,
+        config: Configuration,
+        scenario: Scenario,
+        ego_player: Player,
+        svo_ego,
+        ego_id=None,
+    ):
         self.config = config
         self.scenario = scenario
         self.ego_player = ego_player
@@ -85,7 +92,9 @@ class StackelbergGameOpt(Game):
         self._leader_checker = None
         if self.ego_leader is not None:
             ignored = [self.ego_follower.id] if self.ego_follower is not None else []
-            self._leader_checker = collision_checker(without_obstacles(self.cc_scenario, ignored))
+            self._leader_checker = collision_checker(
+                without_obstacles(self.cc_scenario, ignored)
+            )
 
     def update_players_svo(self, player_id, new_svo):
         self.svo_follower = new_svo
@@ -96,7 +105,9 @@ class StackelbergGameOpt(Game):
         calculate the initial egoistic cost of players
         """
         for player in self.players[0] + [self.ego_player] + self.players[2]:
-            player.initial_cost = player.cost_function.evaluate_egoismus_states(player, self.cut_off_time)
+            player.initial_cost = player.cost_function.evaluate_egoismus_states(
+                player, self.cut_off_time
+            )
 
     def opt_prediction_follower(self, initial_state):
         self.predictor = TDIMOptPredictor(
@@ -140,15 +151,26 @@ class StackelbergGameOpt(Game):
         """ego candidate (ego_player.temp_act) vs everything except the follower"""
         if self._leader_checker is None:
             return False
-        return collides(self._leader_checker, self.ego_player.temp_act, self.ego_player.vehicle.shape,
-                        self.config.planning.dt)
+        return collides(
+            self._leader_checker,
+            self.ego_player.temp_act,
+            self.ego_player.vehicle.shape,
+            self.config.planning.dt,
+        )
 
     def collides_with_follower(self) -> bool:
         """ego candidate vs everything, with the follower at its predicted response (ego_follower.temp_act)"""
         if self.ego_follower is None:
             return False
-        checker = collision_checker(self.cc_scenario, {self.ego_follower.id: self.ego_follower.temp_act})
-        return collides(checker, self.ego_player.temp_act, self.ego_player.vehicle.shape, self.config.planning.dt)
+        checker = collision_checker(
+            self.cc_scenario, {self.ego_follower.id: self.ego_follower.temp_act}
+        )
+        return collides(
+            checker,
+            self.ego_player.temp_act,
+            self.ego_player.vehicle.shape,
+            self.config.planning.dt,
+        )
 
     def best_action_ego(self, state_current_ego) -> GameResult:
         min_cost = np.inf
@@ -157,14 +179,20 @@ class StackelbergGameOpt(Game):
         follower_predicted = False
         for _, trajectory in evaluated_candidates(self.ego_player.traj_set):
             self.ego_player.temp_traj = trajectory
-            self.ego_player.temp_act = candidate_states(trajectory, self.ego_player, self.config, state_current_ego)
-            place_in_world(self.world, self.ego_id, self.ego_player.temp_act, self.scenario.dt)
+            self.ego_player.temp_act = candidate_states(
+                trajectory, self.ego_player, self.config, state_current_ego
+            )
+            place_in_world(
+                self.world, self.ego_id, self.ego_player.temp_act, self.scenario.dt
+            )
             self.ego_player.vehicle = self.world.vehicle_by_id(self.ego_player.id)
             if self.collides_with_leader():
                 continue
             # predict follower
             init_follower_state = self.ego_follower.observations[self.global_time_step]
-            self.ego_follower.temp_act = self.opt_prediction_follower(init_follower_state)
+            self.ego_follower.temp_act = self.opt_prediction_follower(
+                init_follower_state
+            )
             follower_predicted = True
 
             cur_cost = self.evaluate_ego_cost_idm()
@@ -183,27 +211,43 @@ class StackelbergGameOpt(Game):
                 fail_safe_player=self.ego_player,
                 fail_mode="brake",
             )
-            best_states_leader = shift_orientation(Trajectory(safe_traj[0].time_step, safe_traj)).state_list
+            best_states_leader = shift_orientation(
+                Trajectory(safe_traj[0].time_step, safe_traj)
+            ).state_list
             min_cost = fail_safe_cost
             if not follower_predicted:
                 # every candidate collided with the leader, so the follower was never predicted in this solve
                 self.ego_follower.temp_act = self.opt_prediction_follower(
                     self.ego_follower.observations[self.global_time_step]
                 )
-            place_in_world(self.world, self.ego_follower.id, self.ego_follower.temp_act, self.scenario.dt)
+            place_in_world(
+                self.world,
+                self.ego_follower.id,
+                self.ego_follower.temp_act,
+                self.scenario.dt,
+            )
             best_states_follower = self.ego_follower.temp_act
 
-        best_trajectory_ego = shift_orientation(Trajectory(best_states_leader[0].time_step, best_states_leader))
+        best_trajectory_ego = shift_orientation(
+            Trajectory(best_states_leader[0].time_step, best_states_leader)
+        )
         best_trajectory_follower = shift_orientation(
             Trajectory(best_states_follower[0].time_step, best_states_follower)
         )
         if best_trajectory_ego.state_list:
             first_state = best_trajectory_ego.state_list[0]
-            print(f"First: time_step={first_state.time_step}, position={first_state.position}")
+            print(
+                f"First: time_step={first_state.time_step}, position={first_state.position}"
+            )
             last_state = best_trajectory_ego.state_list[-1]
-            print(f"Last: time_step={last_state.time_step}, position={last_state.position}")
-        return GameResult(ego=best_trajectory_ego, others={self.ego_follower.id: best_trajectory_follower},
-                          cost=min_cost)
+            print(
+                f"Last: time_step={last_state.time_step}, position={last_state.position}"
+            )
+        return GameResult(
+            ego=best_trajectory_ego,
+            others={self.ego_follower.id: best_trajectory_follower},
+            cost=min_cost,
+        )
 
     def evaluate_ego_cost_idm(self) -> float:
         """
@@ -211,8 +255,12 @@ class StackelbergGameOpt(Game):
         """
         if self.collides_with_follower():
             return np.inf
-        cost_egoismus = self.ego_player.cost_function.evaluate_egoismus_states(self.ego_player)
-        cost_courtesy = self.ego_follower.cost_function.evaluate_egoismus_states(self.ego_follower)
+        cost_egoismus = self.ego_player.cost_function.evaluate_egoismus_states(
+            self.ego_player
+        )
+        cost_courtesy = self.ego_follower.cost_function.evaluate_egoismus_states(
+            self.ego_follower
+        )
         cost = svo_weighted_cost(self.svo_ego, cost_egoismus, cost_courtesy)
         print(
             "[EvaluateCostMulti] ego Cost: cost_ego: ",

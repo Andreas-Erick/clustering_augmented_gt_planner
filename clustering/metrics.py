@@ -4,6 +4,7 @@ Trajectory distance metrics and distance-matrix construction.
 Every metric works on plain point arrays of shape (T, 2) (x, y per time step), so nothing here
 depends on CommonRoad types. ``distance_matrix`` is the only entry point the clusterer uses.
 """
+
 from concurrent.futures import ThreadPoolExecutor
 from multiprocessing import Pool
 from typing import Callable, Dict, Optional, Sequence
@@ -67,7 +68,9 @@ def resolve_metric(metric) -> str:
         return metric
     if metric in METRIC_CODES:
         return METRIC_CODES[metric]
-    raise ValueError(f"Invalid similarity method {metric!r}; use one of {sorted(PAIRWISE)} or {METRIC_CODES}")
+    raise ValueError(
+        f"Invalid similarity method {metric!r}; use one of {sorted(PAIRWISE)} or {METRIC_CODES}"
+    )
 
 
 def _pair(args):
@@ -75,8 +78,12 @@ def _pair(args):
     return fn(a, b)
 
 
-def distance_matrix(points: Sequence[np.ndarray], metric: str, parallel: str = "none",
-                    workers: Optional[int] = None) -> np.ndarray:
+def distance_matrix(
+    points: Sequence[np.ndarray],
+    metric: str,
+    parallel: str = "none",
+    workers: Optional[int] = None,
+) -> np.ndarray:
     """
     Symmetric N x N distance matrix between trajectories.
 
@@ -89,7 +96,9 @@ def distance_matrix(points: Sequence[np.ndarray], metric: str, parallel: str = "
         try:
             stacked = np.asarray(points, dtype=float)
         except ValueError as e:
-            raise ValueError(f"Metric {metric!r} needs trajectories of equal length.") from e
+            raise ValueError(
+                f"Metric {metric!r} needs trajectories of equal length."
+            ) from e
         return VECTORIZED[metric](stacked)
 
     fn = PAIRWISE[metric]

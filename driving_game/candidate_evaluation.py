@@ -3,6 +3,7 @@ Shared steps for evaluating an ego candidate trajectory in the Stackelberg and N
 turning a sampled trajectory into states, placing it in the world, collision checking it,
 and blending egoistic and courteous costs by social value orientation (SVO).
 """
+
 import copy
 import math
 from dataclasses import dataclass, field
@@ -15,7 +16,11 @@ from commonroad_dc.collision.collision_detection.pycrcc_collision_dispatch impor
     create_collision_object,
 )
 
-from utils.utilities import convert_sample_to_state_list, convert_sample_to_state_list_with_sumo, update_prediction
+from utils.utilities import (
+    convert_sample_to_state_list,
+    convert_sample_to_state_list_with_sumo,
+    update_prediction,
+)
 from utils.vehicle_update import transfer_state_list_to_prediction, update_ego_vehicle
 
 # above this many ego candidates, only every second one (odd indices) is evaluated
@@ -27,7 +32,9 @@ class GameResult:
     """Outcome of one game solve. `ego` is None if no candidate was feasible."""
 
     ego: Optional[Trajectory] = None
-    others: Dict[int, Trajectory] = field(default_factory=dict)  # obstacle id -> predicted trajectory
+    others: Dict[int, Trajectory] = field(
+        default_factory=dict
+    )  # obstacle id -> predicted trajectory
     cost: Optional[float] = None
 
 
@@ -36,7 +43,9 @@ def svo_weighted_cost(svo: float, own_cost: float, others_cost: float) -> float:
     return math.cos(svo) * own_cost + math.sin(svo) * others_cost
 
 
-def evaluated_candidates(traj_set: Sequence, limit: int = MAX_EVALUATED_CANDIDATES) -> List[Tuple[int, object]]:
+def evaluated_candidates(
+    traj_set: Sequence, limit: int = MAX_EVALUATED_CANDIDATES
+) -> List[Tuple[int, object]]:
     """(index, trajectory) pairs to evaluate; above `limit` candidates even indices are skipped."""
     if len(traj_set) > limit:
         return [(i, t) for i, t in enumerate(traj_set) if i % 2 == 1]
@@ -54,13 +63,18 @@ def candidate_states(trajectory, player, config, state_current_ego) -> list:
             dt=config.planning.dt,
         )
     return convert_sample_to_state_list(
-        trajectory, player.wheelbase, initial_timestep=player.sample_start_time, original_traj=[]
+        trajectory,
+        player.wheelbase,
+        initial_timestep=player.sample_start_time,
+        original_traj=[],
     )
 
 
 def place_in_world(world, vehicle_id, states, dt):
     """Make `states` the trajectory of `vehicle_id` in the world (used by the cost functions)."""
-    update_ego_vehicle(world.road_network, world.vehicle_by_id(vehicle_id), states, 0, dt)
+    update_ego_vehicle(
+        world.road_network, world.vehicle_by_id(vehicle_id), states, 0, dt
+    )
 
 
 def without_obstacles(scenario: Scenario, obstacle_ids) -> Scenario:
@@ -73,7 +87,9 @@ def without_obstacles(scenario: Scenario, obstacle_ids) -> Scenario:
     return reduced
 
 
-def collision_checker(scenario: Scenario, predictions: Optional[Dict[int, list]] = None):
+def collision_checker(
+    scenario: Scenario, predictions: Optional[Dict[int, list]] = None
+):
     """
     Collision checker for `scenario` after replacing the predictions of the given obstacles.
     Note: the obstacles in `scenario` are updated in place, and `update_prediction` prepends the
@@ -87,4 +103,8 @@ def collision_checker(scenario: Scenario, predictions: Optional[Dict[int, list]]
 
 def collides(checker, ego_states, ego_shape, dt) -> bool:
     """True if the ego state list collides with anything in `checker`."""
-    return checker.collide(create_collision_object(transfer_state_list_to_prediction(ego_states, ego_shape, dt)))
+    return checker.collide(
+        create_collision_object(
+            transfer_state_list_to_prediction(ego_states, ego_shape, dt)
+        )
+    )

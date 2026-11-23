@@ -12,6 +12,7 @@ parameters, whether it clusters a precomputed distance matrix or raw point vecto
 minimum number of trajectories it needs. Every method yields representatives as trajectory
 indices, ordered by the first appearance of each cluster label.
 """
+
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Mapping
 
@@ -37,39 +38,59 @@ def _none(value):
 class Method:
     build: Callable[[Mapping], object]
     precomputed: bool  # True: fit on the distance matrix; False: fit on flattened point vectors (centroids)
-    min_trajectories: Callable[[Mapping], int]  # clustering is skipped for fewer trajectories than this
+    min_trajectories: Callable[
+        [Mapping], int
+    ]  # clustering is skipped for fewer trajectories than this
 
 
 METHODS: Dict[str, Method] = {
     "HDBSCAN": Method(
-        build=lambda p: HDBSCAN(metric="precomputed", min_cluster_size=p["min_cluster_size"],
-                                min_samples=_none(p["min_samples"])),
+        build=lambda p: HDBSCAN(
+            metric="precomputed",
+            min_cluster_size=p["min_cluster_size"],
+            min_samples=_none(p["min_samples"]),
+        ),
         precomputed=True,
         min_trajectories=lambda p: 2,
     ),
     "DBSCAN": Method(
-        build=lambda p: DBSCAN(metric="precomputed", eps=p["eps"], min_samples=p["min_samples"]),
+        build=lambda p: DBSCAN(
+            metric="precomputed", eps=p["eps"], min_samples=p["min_samples"]
+        ),
         precomputed=True,
         min_trajectories=lambda p: 2,
     ),
     "Agglomerative": Method(
-        build=lambda p: AgglomerativeClustering(n_clusters=None, distance_threshold=p["distance_threshold"],
-                                                linkage=p["linkage"], metric="precomputed"),
+        build=lambda p: AgglomerativeClustering(
+            n_clusters=None,
+            distance_threshold=p["distance_threshold"],
+            linkage=p["linkage"],
+            metric="precomputed",
+        ),
         precomputed=True,
         min_trajectories=lambda p: 2,
     ),
     "Agglomerative_K": Method(
-        build=lambda p: AgglomerativeClustering(n_clusters=p["n_clusters"], linkage=p["linkage"],
-                                                metric="precomputed"),
+        build=lambda p: AgglomerativeClustering(
+            n_clusters=p["n_clusters"], linkage=p["linkage"], metric="precomputed"
+        ),
         precomputed=True,
         min_trajectories=lambda p: p["n_clusters"] + 1,
     ),
     "KMeans": Method(
-        build=lambda p: KMeans(n_clusters=p["n_clusters"], init=p["init"], n_init=p["n_init"],
-                               # float(): YAML 1.1 reads "1e-4" (no dot) as a string
-                               max_iter=p["max_iter"], tol=float(p["tol"]), verbose=p["verbose"],
-                               random_state=None if _none(p["random_state"]) is None else int(p["random_state"]),
-                               algorithm=p["algorithm"]),
+        build=lambda p: KMeans(
+            n_clusters=p["n_clusters"],
+            init=p["init"],
+            n_init=p["n_init"],
+            # float(): YAML 1.1 reads "1e-4" (no dot) as a string
+            max_iter=p["max_iter"],
+            tol=float(p["tol"]),
+            verbose=p["verbose"],
+            random_state=(
+                None if _none(p["random_state"]) is None else int(p["random_state"])
+            ),
+            algorithm=p["algorithm"],
+        ),
         precomputed=False,
         min_trajectories=lambda p: p["n_clusters"] + 1,
     ),
@@ -82,7 +103,9 @@ def resolve_method(method) -> str:
         return method
     if method in METHOD_CODES:
         return METHOD_CODES[method]
-    raise ValueError(f"Invalid clustering method {method!r}; use one of {sorted(METHODS)} or {METHOD_CODES}")
+    raise ValueError(
+        f"Invalid clustering method {method!r}; use one of {sorted(METHODS)} or {METHOD_CODES}"
+    )
 
 
 def _members_by_cluster(labels: np.ndarray) -> Dict[int, List[int]]:
@@ -103,7 +126,9 @@ def medoids(distances: np.ndarray, labels: np.ndarray) -> List[int]:
     return reps
 
 
-def closest_to_centroids(vectors: np.ndarray, labels: np.ndarray, centroids: np.ndarray) -> List[int]:
+def closest_to_centroids(
+    vectors: np.ndarray, labels: np.ndarray, centroids: np.ndarray
+) -> List[int]:
     """Per cluster, the member closest (squared Euclidean) to the cluster centroid."""
     reps = []
     for label, indices in _members_by_cluster(labels).items():

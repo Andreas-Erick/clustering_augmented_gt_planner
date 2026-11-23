@@ -66,18 +66,18 @@ plt.rcParams.update(
 
 #
 def visualize_sample_result(
-        scenario: Scenario,
-        timestep: int,
-        config,
-        sample_result_list: List[SampleResult],
-        fig_size,
-        rnd: MPRenderer = None,
-        choosed_sample=None,
-        plot_limits=None,
-        obs_id=None,
-        save_path="output",
-        adjust=False,
-        method=None,
+    scenario: Scenario,
+    timestep: int,
+    config,
+    sample_result_list: List[SampleResult],
+    fig_size,
+    rnd: MPRenderer = None,
+    choosed_sample=None,
+    plot_limits=None,
+    obs_id=None,
+    save_path="output",
+    adjust=False,
+    method=None,
 ):
     """
     Function to visualize planning result from the reactive planner for a given time step
@@ -150,7 +150,6 @@ def visualize_sample_result(
                     color="dodgerblue",
                     zorder=120,
                     linewidth=0.8,
-
                     label="Sampled Trajectories",
                 )
             #
@@ -220,16 +219,16 @@ def visualize_sample_result(
 
 
 def visualize_sample_result_demo(
-        scenario: Scenario,
-        timestep: int,
-        config,
-        sample_result_list: List[SampleResult],
-        rnd: MPRenderer = None,
-        choosed_sample=None,
-        plot_limits=None,
-        obs_id=None,
-        save_path=None,
-        adjust=False,
+    scenario: Scenario,
+    timestep: int,
+    config,
+    sample_result_list: List[SampleResult],
+    rnd: MPRenderer = None,
+    choosed_sample=None,
+    plot_limits=None,
+    obs_id=None,
+    save_path=None,
+    adjust=False,
 ):
     """
     Function to visualize planning result from the reactive planner for a given time step
@@ -362,12 +361,12 @@ def visualize_sample_result_demo(
 
 
 def draw_safety_distance(
-        ego_vehicle: DynamicObstacle,
-        tar_vehicle,
-        time_step,
-        world: World,
-        rnd,
-        curv_sys: CurvilinearCoordinateSystem,
+    ego_vehicle: DynamicObstacle,
+    tar_vehicle,
+    time_step,
+    world: World,
+    rnd,
+    curv_sys: CurvilinearCoordinateSystem,
 ):
     ego_veh_state = ego_vehicle.state_at_time(time_step)
     tar_veh_state = tar_vehicle.state_at_time(time_step)
@@ -413,25 +412,25 @@ def draw_safety_distance(
 
 
 def visualize_planning_result_lane_change(
-        scenario: Scenario,
-        ego_initial: DynamicObstacle,
-        ego_repaired: DynamicObstacle,
-        obstacle_initial: DynamicObstacle,
-        obstacle_repaired: DynamicObstacle,
-        leading_vehicle: DynamicObstacle,
-        time_step: int = None,
-        save_path: str = None,
-        plot_limits=None,
-        end_time=None,
-        tc=None,
-        tv=None,
-        target_veh=None,
-        world: World = None,
-        curv_sys: CurvilinearCoordinateSystem = None,
-        compare=True,
-        fail_safe_traj=None,
-        fail_safe_time=None,
-        planning_problem: PlanningProblem = None,
+    scenario: Scenario,
+    ego_initial: DynamicObstacle,
+    ego_repaired: DynamicObstacle,
+    obstacle_initial: DynamicObstacle,
+    obstacle_repaired: DynamicObstacle,
+    leading_vehicle: DynamicObstacle,
+    time_step: int = None,
+    save_path: str = None,
+    plot_limits=None,
+    end_time=None,
+    tc=None,
+    tv=None,
+    target_veh=None,
+    world: World = None,
+    curv_sys: CurvilinearCoordinateSystem = None,
+    compare=True,
+    fail_safe_traj=None,
+    fail_safe_time=None,
+    planning_problem: PlanningProblem = None,
 ):
     """
     Function to visualize the repairing result given time step
@@ -552,21 +551,21 @@ def visualize_planning_result_lane_change(
 
 
 def visualize_planning_result_intersection(
-        scenario: Scenario,
-        ego_initial: DynamicObstacle,
-        ego_repaired: DynamicObstacle,
-        obstacle_initial: DynamicObstacle,
-        obstacle_repaired: DynamicObstacle,
-        time_step: int = None,
-        save_path: str = None,
-        plot_limits=None,
-        end_time=None,
-        tc=None,
-        tv=None,
-        fail_safe_traj=None,
-        fail_safe_time=None,
-        compare=True,
-        planning_problem: PlanningProblem = None,
+    scenario: Scenario,
+    ego_initial: DynamicObstacle,
+    ego_repaired: DynamicObstacle,
+    obstacle_initial: DynamicObstacle,
+    obstacle_repaired: DynamicObstacle,
+    time_step: int = None,
+    save_path: str = None,
+    plot_limits=None,
+    end_time=None,
+    tc=None,
+    tv=None,
+    fail_safe_traj=None,
+    fail_safe_time=None,
+    compare=True,
+    planning_problem: PlanningProblem = None,
 ):
     """
     Function to visualize the repairing result given time step, for intersection scenario
@@ -676,14 +675,14 @@ def draw_fail_safe(traj, rnd, t_cut):
 
 
 def compute_unsafe_polygon(
-        rear_veh_state,
-        a_min_rear,
-        front_veh_state,
-        a_min_front,
-        target_veh,
-        tar_veh_lane,
-        t_react,
-        tar="front",
+    rear_veh_state,
+    a_min_rear,
+    front_veh_state,
+    a_min_front,
+    target_veh,
+    tar_veh_lane,
+    t_react,
+    tar="front",
 ):
     flag_draw = True
     safe_distance = calculate_safe_distance(
@@ -813,15 +812,15 @@ def compute_unsafe_polygon(
 
 
 def draw_vehicle(
-        vehicle: DynamicObstacle,
-        time_step,
-        end_time,
-        color,
-        rnd: MPRenderer,
-        draw_pred=True,
-        tc=None,
-        gap=1,
-        opacity=0.2,
+    vehicle: DynamicObstacle,
+    time_step,
+    end_time,
+    color,
+    rnd: MPRenderer,
+    draw_pred=True,
+    tc=None,
+    gap=1,
+    opacity=0.2,
 ):
     rnd.draw_params.dynamic_obstacle.vehicle_shape.occupancy.shape.opacity = 1
     rnd.draw_params.time_begin = time_step
@@ -857,20 +856,20 @@ def draw_vehicle(
 
 
 def visualize_compare_with_unaware(
-        scenario: Scenario,
-        ego_initial: DynamicObstacle,
-        ego_repaired: DynamicObstacle,
-        obstacle_initial: DynamicObstacle,
-        obstacle_repaired: DynamicObstacle,
-        leading_vehicle: DynamicObstacle,
-        time_step: int = None,
-        save_path: str = None,
-        plot_limits=None,
-        end_time=None,
-        tc=None,
-        tv=None,
-        world: World = None,
-        curv_sys: CurvilinearCoordinateSystem = None,
+    scenario: Scenario,
+    ego_initial: DynamicObstacle,
+    ego_repaired: DynamicObstacle,
+    obstacle_initial: DynamicObstacle,
+    obstacle_repaired: DynamicObstacle,
+    leading_vehicle: DynamicObstacle,
+    time_step: int = None,
+    save_path: str = None,
+    plot_limits=None,
+    end_time=None,
+    tc=None,
+    tv=None,
+    world: World = None,
+    curv_sys: CurvilinearCoordinateSystem = None,
 ):
     """
     Function to visualize the repairing result given time step
@@ -1020,7 +1019,7 @@ def visualize_compare_with_unaware(
 
 
 def visualize_prediction_result(
-        scenario: Scenario, time_step: int = None, plot_limits=None, end_time=None
+    scenario: Scenario, time_step: int = None, plot_limits=None, end_time=None
 ):
     """
     Function to visualize the repairing result given time step
@@ -1060,17 +1059,17 @@ def visualize_prediction_result(
 
 
 def plot_repair_lc(
-        scenario: Scenario,
-        time_step: int = None,
-        save_path: str = None,
-        plot_limits=None,
-        end_time=None,
-        repairing_results=None,
-        prediction_results=None,
-        ego_id=None,
-        name=None,
-        t_start=0,
-        figsize=(6, 3),
+    scenario: Scenario,
+    time_step: int = None,
+    save_path: str = None,
+    plot_limits=None,
+    end_time=None,
+    repairing_results=None,
+    prediction_results=None,
+    ego_id=None,
+    name=None,
+    t_start=0,
+    figsize=(6, 3),
 ):
     fig, ax = plt.subplots(1, 1, figsize=figsize)
     rnd = MPRenderer(ax=ax, plot_limits=plot_limits)
@@ -1176,11 +1175,11 @@ def draw_prediction_result(res: dict, ax: matplotlib.axes._axes.Axes, t_start):
 
 
 def plot_mpc_ibr_profiles(
-        ego_speed_profiles,
-        obs_speed_profiles,
-        ego_acc_profiles,
-        obs_acc_profiles,
-        save_plot=None,
+    ego_speed_profiles,
+    obs_speed_profiles,
+    ego_acc_profiles,
+    obs_acc_profiles,
+    save_plot=None,
 ):
     ego_speed = np.concatenate(ego_speed_profiles)
     obs_speed = np.concatenate(obs_speed_profiles)
@@ -1261,7 +1260,13 @@ def plot_mpc_ibr_profiles(
 
 #
 def plot_scenario_with_traj(
-        scenario, plot_limits, fig_size, title=None, save_plot=None, mode=None, passed_ego_id=None
+    scenario,
+    plot_limits,
+    fig_size,
+    title=None,
+    save_plot=None,
+    mode=None,
+    passed_ego_id=None,
 ):
     fig_size = (12, 8)
     # plot_limits = [1290525, 1290630, 6609680, 6609760] # for jena-16-3
@@ -1604,7 +1609,12 @@ def min_max_normalize(data):
 
 
 def plot_cost_history_with_sumo(
-        cost_egoism, cost_courtesy, cost_total, solve_type, save_plot=None, scenario_name=None
+    cost_egoism,
+    cost_courtesy,
+    cost_total,
+    solve_type,
+    save_plot=None,
+    scenario_name=None,
 ):
     plt.figure(figsize=(9, 5))
     if len(cost_total) == 0:
@@ -1629,8 +1639,8 @@ def plot_cost_history_with_sumo(
         steps, cost_history_total_norm, linestyle="-", label="total", color="#00a15c"
     )
 
-    plt.xlabel("Time Step",fontsize=20)
-    plt.ylabel("Cost",fontsize=20)
+    plt.xlabel("Time Step", fontsize=20)
+    plt.ylabel("Cost", fontsize=20)
 
     # if solve_type == 1:
     #     plt.title(
@@ -1660,7 +1670,7 @@ def plot_cost_history_with_sumo(
 
 
 def plot_cost_history_with_sumo_log(
-        cost_egoism, cost_courtesy, cost_total, solve_type, save_plot=None
+    cost_egoism, cost_courtesy, cost_total, solve_type, save_plot=None
 ):
     fig, ax = plt.subplots(figsize=(9, 5))
     ax.plot(
@@ -1719,7 +1729,9 @@ def plot_cost_history_with_sumo_log(
     plt.show()
 
 
-def plot_profile_history_with_sumo(speed, acceleration, solve_type, save_plot=None, scenario_name=None):
+def plot_profile_history_with_sumo(
+    speed, acceleration, solve_type, save_plot=None, scenario_name=None
+):
     if len(speed) == 0:
         return
     steps = np.arange(0, len(speed))
@@ -1728,8 +1740,8 @@ def plot_profile_history_with_sumo(speed, acceleration, solve_type, save_plot=No
     plt.figure(figsize=(9, 5))
     plt.plot(steps, speed, linestyle="-", color="DodgerBlue", label="speed")
 
-    plt.ylabel(r"Speed ($m/s$)",fontsize=20)
-    plt.xlabel("Time Step",fontsize=20)
+    plt.ylabel(r"Speed ($m/s$)", fontsize=20)
+    plt.xlabel("Time Step", fontsize=20)
 
     # if solve_type == 1:
     #     plt.title(
@@ -1741,7 +1753,7 @@ def plot_profile_history_with_sumo(speed, acceleration, solve_type, save_plot=No
     #     plt.title(
     #         r"$\textbf{Reactive Planner Speed Profile per Time-Step}$", fontsize=18
     #     )
-    #plt.legend(loc="best", fontsize=18, framealpha=0.8)
+    # plt.legend(loc="best", fontsize=18, framealpha=0.8)
     plt.tight_layout()
     save_dir = Path("./output/figures")
     if save_plot:
@@ -1758,8 +1770,8 @@ def plot_profile_history_with_sumo(speed, acceleration, solve_type, save_plot=No
     plt.figure(figsize=(9, 5))
     plt.plot(steps, acceleration, linestyle="-", color="#E94F37", label="acceleration")
 
-    plt.ylabel(r"Acceleration ($m/s^2$)",fontsize=20)
-    plt.xlabel("Time Step",fontsize=20)
+    plt.ylabel(r"Acceleration ($m/s^2$)", fontsize=20)
+    plt.xlabel("Time Step", fontsize=20)
     # if solve_type == 1:
     #     plt.title(
     #         r"$\textbf{Stackelberg Game Acceleration Profile per Time-Step}$",
@@ -1774,19 +1786,17 @@ def plot_profile_history_with_sumo(speed, acceleration, solve_type, save_plot=No
     #         r"$\textbf{Reactive Planner Acceleration Profile per Time-Step}$",
     #         fontsize=18,
     #     )
-    #plt.legend(loc="best", fontsize=18, framealpha=0.8)
+    # plt.legend(loc="best", fontsize=18, framealpha=0.8)
     plt.tight_layout()
     save_dir = Path("./output/figures")
     if save_plot:
         if solve_type == 1:
-            filename = (
-                    save_dir / f"{scenario_name}_Acceleration_Profile_no.pdf"
-            )
+            filename = save_dir / f"{scenario_name}_Acceleration_Profile_no.pdf"
         elif solve_type == 3:
             filename = save_dir / "Nash Game Acceleration Profile per Time-Step.pdf"
         elif solve_type == 7:
             filename = (
-                    save_dir / "Reactive Planner Acceleration Profile per Time-Step.pdf"
+                save_dir / "Reactive Planner Acceleration Profile per Time-Step.pdf"
             )
         plt.savefig(filename, dpi=300, bbox_inches="tight", format="pdf")
         print(f"saved: {filename}")
@@ -1795,7 +1805,7 @@ def plot_profile_history_with_sumo(speed, acceleration, solve_type, save_plot=No
 
 
 def plot_position_history_with_sumo(
-        scenario, ego_pos, obs_pos, solve_type, save_plot=None, show_time=None, *, ego_id
+    scenario, ego_pos, obs_pos, solve_type, save_plot=None, show_time=None, *, ego_id
 ):
     step = np.arange(len(ego_pos))
     ego_pos = np.asarray(ego_pos)
@@ -1971,7 +1981,7 @@ def flatten_and_compute_jerk(acc_profiles):
 
 
 def plot_jerk_history_with_sumo(
-        acc_stackelberg, acc_nash, acc_reactive, acc_reactive_failed, save_plot=None
+    acc_stackelberg, acc_nash, acc_reactive, acc_reactive_failed, save_plot=None
 ):
     jerk_stackelberg = flatten_and_compute_jerk(acc_stackelberg)
     jerk_nash = flatten_and_compute_jerk(acc_nash)
@@ -2008,7 +2018,7 @@ def plot_jerk_history_with_sumo(
 
 
 def plot_acc_history_with_sumo(
-        acc_stackelberg, acc_nash, acc_reactive, acc_reactive_failed, save_plot=None
+    acc_stackelberg, acc_nash, acc_reactive, acc_reactive_failed, save_plot=None
 ):
     steps = np.arange(1, len(acc_stackelberg) + 1)
     # plot jerk
@@ -2041,7 +2051,7 @@ def plot_acc_history_with_sumo(
 
 
 def plot_vel_history_with_sumo(
-        vel_stackelberg, vel_nash, vel_reactive, vel_reactive_failed, save_plot=None
+    vel_stackelberg, vel_nash, vel_reactive, vel_reactive_failed, save_plot=None
 ):
     steps = np.arange(1, len(vel_stackelberg) + 1)
     # plot jerk
@@ -2104,7 +2114,7 @@ def plot_svo_history_with_sumo(svo_history, save_plot=None):
 
 
 def plot_solve_time_from_scenarios(
-        st_data_1, st_data_2, st_data_3, nash_data_1, nash_data_2, nash_data_3
+    st_data_1, st_data_2, st_data_3, nash_data_1, nash_data_2, nash_data_3
 ):
     def flatten_data(data):
         arr = np.array(data)

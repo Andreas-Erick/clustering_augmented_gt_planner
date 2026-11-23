@@ -42,8 +42,10 @@ planning_Stackelberg_times = []
 
 CONFIG_NAME = "config_gt_planner"
 QP_PLANNER_CONFIG_NAME = "config_qp_planner"
-DIR_CONFIG = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")),
-                          "configurations")
+DIR_CONFIG = os.path.join(
+    os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")),
+    "configurations",
+)
 
 
 @functools.lru_cache(maxsize=1)
@@ -51,16 +53,18 @@ def _load_settings():
     """(planner config, road network config, qp planner settings), read once per process"""
     config = build_configuration(CONFIG_NAME, dir_config=DIR_CONFIG)
     road_network_config = load_yaml(os.path.join(DIR_CONFIG, CONFIG_NAME + ".yaml"))
-    qp_planner_settings = load_yaml(os.path.join(DIR_CONFIG, QP_PLANNER_CONFIG_NAME + ".yaml"))
+    qp_planner_settings = load_yaml(
+        os.path.join(DIR_CONFIG, QP_PLANNER_CONFIG_NAME + ".yaml")
+    )
     return config, road_network_config, qp_planner_settings
 
 
 def simulate_with_gt_planner(
-        current_scenario: Scenario,
-        state_current_ego: [InitialState, CustomState],
-        planning_problem: PlanningProblem,
-        reference_path,
-        route,
+    current_scenario: Scenario,
+    state_current_ego: [InitialState, CustomState],
+    planning_problem: PlanningProblem,
+    reference_path,
+    route,
 ):
     start = time.time()
     ego_id = planning_problem.planning_problem_id
@@ -89,11 +93,15 @@ def simulate_with_gt_planner(
     if hasattr(state_current_ego, "yaw_rate"):
         planning_problem.initial_state.yaw_rate = state_current_ego.yaw_rate
 
-    if not any(dy_obs.obstacle_id == ego_id for dy_obs in current_scenario.dynamic_obstacles):
+    if not any(
+        dy_obs.obstacle_id == ego_id for dy_obs in current_scenario.dynamic_obstacles
+    ):
         # turn ego vehicle into dynamic obstacle
         pp_to_dynamic_obstacle(current_scenario, planning_problem, ego_id, config)
 
-    qp_planner_settings["scenario_settings"]["scenario_name"] = current_scenario.scenario_id
+    qp_planner_settings["scenario_settings"][
+        "scenario_name"
+    ] = current_scenario.scenario_id
     config.plotting.scenario_name = current_scenario.scenario_id
 
     print("[SUMO] GT planner running ...")
@@ -105,9 +113,20 @@ def simulate_with_gt_planner(
         planner_x_0.yaw_rate = 0
 
     try:
-        next_state = _plan_step(current_scenario, state_current_ego, planning_problem, planning_problem_set,
-                                reference_path, route, config, road_network_config, qp_planner_settings,
-                                svo_ego, svo_follower, planner_x_0)
+        next_state = _plan_step(
+            current_scenario,
+            state_current_ego,
+            planning_problem,
+            planning_problem_set,
+            reference_path,
+            route,
+            config,
+            road_network_config,
+            qp_planner_settings,
+            svo_ego,
+            svo_follower,
+            planner_x_0,
+        )
     except Exception as e:
         if RAISE_PLANNER_EXCEPTIONS:
             raise
@@ -138,8 +157,20 @@ def simulate_with_gt_planner(
     return next_state
 
 
-def _plan_step(current_scenario, state_current_ego, planning_problem, planning_problem_set, reference_path, route,
-               config, road_network_config, qp_planner_settings, svo_ego, svo_follower, planner_x_0):
+def _plan_step(
+    current_scenario,
+    state_current_ego,
+    planning_problem,
+    planning_problem_set,
+    reference_path,
+    route,
+    config,
+    road_network_config,
+    qp_planner_settings,
+    svo_ego,
+    svo_follower,
+    planner_x_0,
+):
     """one planning step with the game-theoretic planner; returns the next ego state"""
     ego_id = planning_problem.planning_problem_id
     # construct driving_game, find interaction players
@@ -153,7 +184,9 @@ def _plan_step(current_scenario, state_current_ego, planning_problem, planning_p
     )
     # avoid crash and boxing scenarios when leader is too slow
     if config.game.use_crawl_mode:
-        crawl_state = _crawl_mode_step(findplayers, ego_id, state_current_ego, planning_problem)
+        crawl_state = _crawl_mode_step(
+            findplayers, ego_id, state_current_ego, planning_problem
+        )
         if crawl_state is not None:
             return crawl_state
 
@@ -168,7 +201,9 @@ def _plan_step(current_scenario, state_current_ego, planning_problem, planning_p
         global_time_step=0,
     )
     # assign route to ego vehicle
-    assign_route_to_ego_vehicle(findplayers=findplayers, scenario=current_scenario, route=route, ego_id=ego_id)
+    assign_route_to_ego_vehicle(
+        findplayers=findplayers, scenario=current_scenario, route=route, ego_id=ego_id
+    )
 
     start = time.time()
     result_ego, result_obs = gt_planner.plan(reference_path, planner_x_0)
@@ -198,7 +233,9 @@ def _plan_step(current_scenario, state_current_ego, planning_problem, planning_p
         cost_hist_total.append(game.cost_log_total[-1])
     else:
         # the fail-safe fallback logs no cost
-        cost_hist_ego.append(gt_planner.cost_log_egoism[-1] if gt_planner.cost_log_egoism else 0)
+        cost_hist_ego.append(
+            gt_planner.cost_log_egoism[-1] if gt_planner.cost_log_egoism else 0
+        )
         cost_hist_court.append(0)
         cost_hist_total.append(0)
     solve_time.append(game.solve_time if game.solve_time else gt_planner.solve_time)
@@ -215,7 +252,9 @@ def _crawl_mode_step(findplayers, ego_id, state_current_ego, planning_problem):
         if left_steps > 0:
             next_state = crawl_step(state_current_ego)
             CRAWL_COUNT[ego_id] = left_steps - 1
-            print(f"[SUMO] Ego {ego_id} crawl ({left_steps})  v={next_state.velocity:.2f}")
+            print(
+                f"[SUMO] Ego {ego_id} crawl ({left_steps})  v={next_state.velocity:.2f}"
+            )
             return next_state
         CRAWL_ACTIVE[ego_id] = False
         CRAWL_COUNT[ego_id] = 0
@@ -229,7 +268,9 @@ def _crawl_mode_step(findplayers, ego_id, state_current_ego, planning_problem):
         CRAWL_ACTIVE[ego_id] = True
         CRAWL_COUNT[ego_id] = CRAWL_STEPS - 1
         next_state = crawl_step(state_current_ego)
-        print(f"[SUMO] Ego {ego_id} enter crawl (still {CRAWL_STEPS - 1}) v={next_state.velocity:.2f}")
+        print(
+            f"[SUMO] Ego {ego_id} enter crawl (still {CRAWL_STEPS - 1}) v={next_state.velocity:.2f}"
+        )
         return next_state
     return None
 

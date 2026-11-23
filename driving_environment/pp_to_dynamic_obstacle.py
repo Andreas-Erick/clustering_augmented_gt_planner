@@ -1,7 +1,5 @@
-
 from commonroad.geometry.shape import Rectangle
 from commonroad.scenario.obstacle import DynamicObstacle, ObstacleType
-
 
 
 def pp_to_dynamic_obstacle(

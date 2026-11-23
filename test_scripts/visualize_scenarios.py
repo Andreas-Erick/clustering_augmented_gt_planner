@@ -4,10 +4,10 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 from commonroad.common.file_reader import CommonRoadFileReader
-
 from commonroad.visualization.mp_renderer import (
     MPRenderer,
 )
+
 from sumocr_test.simulation.simulations import (
     load_sumo_configuration,
 )
@@ -36,11 +36,10 @@ def visualize_scenarios(scenario_folder):
     cr_reader = CommonRoadFileReader(scenario_file)
     scenario, planning_problem_set = cr_reader.open()
 
-
     rnd = MPRenderer(figsize=(25, 10))
     scenario.draw(rnd)
     planning_problem_set.draw(rnd)
-    
+
     rnd.render(show=False)
     cwd = Path.cwd()
     save_dir = cwd / "scenario_visualizations"
@@ -58,6 +57,3 @@ def visualize_scenarios(scenario_folder):
     # fig_size = (15, 15)
     # plot_scenario_with_traj(scenario=scenario, plot_limits=None, fig_size=fig_size, title=scenario.scenario_id,
     #                         save_plot=True, mode="Stackelberg",passed_ego_id=ego_id)
-
-
-

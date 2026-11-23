@@ -32,15 +32,15 @@ class GameTheoreticalPlanner:
     """
 
     def __init__(
-            self,
-            svo_ego,
-            svo_follower,
-            ranked_players: List[Union[List[Player], Player]],
-            world,
-            config: Configuration,
-            planning_problem_set,
-            qp_planner_settings,
-            global_time_step=0,
+        self,
+        svo_ego,
+        svo_follower,
+        ranked_players: List[Union[List[Player], Player]],
+        world,
+        config: Configuration,
+        planning_problem_set,
+        qp_planner_settings,
+        global_time_step=0,
     ):
         """
         :param ranked_players: [leaders, ego player, followers] as found by FindPlayers
@@ -142,7 +142,11 @@ class GameTheoreticalPlanner:
                 estimates[player.id] = self.estimate_svo_by_PF(player)
         else:
             # without online estimation the follower SVO is the given one, else the configured default
-            svo = self.svo_follower if self.svo_follower is not None else self.config.game.default_svo
+            svo = (
+                self.svo_follower
+                if self.svo_follower is not None
+                else self.config.game.default_svo
+            )
             print(f"predicted SVO for follower: {svo}")
             # todo: add svo estimation for leader
             for follower in self.ego_follower or []:
@@ -173,17 +177,19 @@ class GameTheoreticalPlanner:
         return predicted_svo
 
     def generate_traj_bundle(
-            self,
-            sample_level,
-            time_step=0,
-            ref_path=None,
+        self,
+        sample_level,
+        time_step=0,
+        ref_path=None,
     ) -> SampleResult:
         # the reactive planner reads its horizon from the config
         self.config.planning.planning_horizon = (
-                self.ego_player.vehicle.state_list_cr[-1].time_step - time_step
+            self.ego_player.vehicle.state_list_cr[-1].time_step - time_step
         ) * self.config.planning.dt
         return self.traj_sampler.generate_trajectories(
-            sample_level=sample_level, time_step=time_step, ref_path_out=ref_path,
+            sample_level=sample_level,
+            time_step=time_step,
+            ref_path_out=ref_path,
         )
 
     def _visualize_samples(self, sample_ego, method):
@@ -199,12 +205,15 @@ class GameTheoreticalPlanner:
         )
 
     def stackelberg_solve(
-            self, ref_path, start_time: int, state_current_ego, verbose=False
+        self, ref_path, start_time: int, state_current_ego, verbose=False
     ):
         # if no follower, do not use game theoretical planner
         if not self.ego_follower or len(self.ego_follower) == 0:
             best_trajectory_ego = self.single_vehicle_reactive_planner(
-                ref_path, start_time, state_current_ego, verbose=verbose,
+                ref_path,
+                start_time,
+                state_current_ego,
+                verbose=verbose,
             )
             return best_trajectory_ego, None
 
@@ -212,7 +221,9 @@ class GameTheoreticalPlanner:
         self.update_players_svo()
         # play driving_game, search if available trajectory exist
         sample_ego = self.generate_traj_bundle(
-            sample_level=self.ego_level, time_step=start_time, ref_path=ref_path,
+            sample_level=self.ego_level,
+            time_step=start_time,
+            ref_path=ref_path,
         )
         if verbose:
             self._visualize_samples(sample_ego, "Stackelberg")
@@ -231,7 +242,7 @@ class GameTheoreticalPlanner:
 
     def nash_solve(self, ref_path, start_time: int, state_current_ego, verbose=False):
         if (not self.ego_follower or len(self.ego_follower) == 0) and (
-                not self.ego_leader or len(self.ego_leader) == 0
+            not self.ego_leader or len(self.ego_leader) == 0
         ):
             best_trajectory_ego = self.single_vehicle_reactive_planner(
                 ref_path, start_time, state_current_ego, verbose=verbose
@@ -259,26 +270,34 @@ class GameTheoreticalPlanner:
         sample_ego.sort()
         trajectory = sample_ego.traj_set[0]
         self.game.cost_log_egoism.append(trajectory.cost)
-        self.ego_player.temp_act = candidate_states(trajectory, self.ego_player, self.config, state_current_ego)
-        place_in_world(self.world, self.ego_player.id, self.ego_player.temp_act, self.scenario.dt)
+        self.ego_player.temp_act = candidate_states(
+            trajectory, self.ego_player, self.config, state_current_ego
+        )
+        place_in_world(
+            self.world, self.ego_player.id, self.ego_player.temp_act, self.scenario.dt
+        )
         best_trajectory_ego = shift_orientation(
             Trajectory(self.ego_player.temp_act[0].time_step, self.ego_player.temp_act)
         )
         if not self.ego_follower:
             return best_trajectory_ego, {}
         follower = self.ego_follower[0]
-        follower.temp_act = self.game.opt_prediction_follower(follower.observations[self.global_time_step])
-        best_trajectory_follower = shift_orientation(Trajectory(follower.temp_act[0].time_step, follower.temp_act))
+        follower.temp_act = self.game.opt_prediction_follower(
+            follower.observations[self.global_time_step]
+        )
+        best_trajectory_follower = shift_orientation(
+            Trajectory(follower.temp_act[0].time_step, follower.temp_act)
+        )
         return best_trajectory_ego, {follower.id: best_trajectory_follower}
 
     def run_closed_loop_receding_horizon(
-            self,
-            ref_path,
-            state_current_ego,
-            total_rounds=5,
-            steps_per_round=10,
-            stackelberg_mode=False,
-            reactive_planner_mode=False,
+        self,
+        ref_path,
+        state_current_ego,
+        total_rounds=5,
+        steps_per_round=10,
+        stackelberg_mode=False,
+        reactive_planner_mode=False,
     ):
         """
         MPC loop: each round solves the game, executes the first `steps_per_round` steps and
@@ -325,19 +344,25 @@ class GameTheoreticalPlanner:
                 self.game.ego_player.sample_update(sample_ego)
                 if reactive_planner_mode or not self.ego_follower:
                     # without a follower there is no game to play
-                    best_trajectory_ego, best_trajectories_others = self._reactive_ego_round(
-                        sample_ego, state_current_ego
+                    best_trajectory_ego, best_trajectories_others = (
+                        self._reactive_ego_round(sample_ego, state_current_ego)
                     )
                 else:
                     self.game.play_game(self.global_time_step, state_current_ego)
-                    best_trajectory_ego, best_trajectories_others = self.game.result.ego, self.game.result.others
+                    best_trajectory_ego, best_trajectories_others = (
+                        self.game.result.ego,
+                        self.game.result.others,
+                    )
             else:
                 self.game.play_game(
                     state_current_ego=state_current_ego,
                     ref_path=ref_path,
                     global_time_step=self.global_time_step,
                 )
-                best_trajectory_ego, best_trajectories_others = self.game.result.ego, self.game.result.others
+                best_trajectory_ego, best_trajectories_others = (
+                    self.game.result.ego,
+                    self.game.result.others,
+                )
 
             if best_trajectory_ego is None:
                 print("No feasible ego solution in this round")
@@ -351,12 +376,16 @@ class GameTheoreticalPlanner:
             self.ego_player.initial_traj = None
             for obs_id, traj_obs in best_trajectories_others.items():
                 obs_states = traj_obs.state_list
-                all_traj_others.setdefault(obs_id, []).append(obs_states[:min(steps_per_round, len(obs_states))])
+                all_traj_others.setdefault(obs_id, []).append(
+                    obs_states[: min(steps_per_round, len(obs_states))]
+                )
 
             # store trajectory, v, a
             all_traj_ego.append(part_traj_ego_state)
             ego_speed_profiles.append([state.velocity for state in part_traj_ego_state])
-            ego_acc_profiles.append([state.acceleration for state in part_traj_ego_state])
+            ego_acc_profiles.append(
+                [state.acceleration for state in part_traj_ego_state]
+            )
             ego_pos_profiles.append([state.position for state in part_traj_ego_state])
             game = self.game
             if game.cost_log_egoism and game.cost_log_courtesy and game.cost_log_total:
@@ -364,7 +393,9 @@ class GameTheoreticalPlanner:
                 cost_hist_court.append(game.cost_log_courtesy[-1])
                 cost_hist_total.append(game.cost_log_total[-1])
             else:
-                cost_hist_ego.append(game.cost_log_egoism[-1] if game.cost_log_egoism else 0)
+                cost_hist_ego.append(
+                    game.cost_log_egoism[-1] if game.cost_log_egoism else 0
+                )
                 cost_hist_court.append(0)
                 cost_hist_total.append(0)
 
@@ -381,7 +412,9 @@ class GameTheoreticalPlanner:
             round_times.append(round_time)
 
             print(f"Round {r + 1} time: {round_time:.4f} sec")
-            print(f"  => Round {r + 1}: executed {actual_steps_1} steps out of the horizon.")
+            print(
+                f"  => Round {r + 1}: executed {actual_steps_1} steps out of the horizon."
+            )
             print(
                 f"     new ego_state (id={self.ego_player.id}) = (pos={self.ego_player.initial_state.position}, v={self.ego_player.initial_state.velocity:.2f})"
             )
@@ -412,33 +445,60 @@ class GameTheoreticalPlanner:
         return None
 
     def single_vehicle_reactive_planner(
-            self, ref_path, start_time: int, state_current_ego, verbose=False,
+        self,
+        ref_path,
+        start_time: int,
+        state_current_ego,
+        verbose=False,
     ):
         """
         best reactive-planner sample for the ego vehicle; with `game.use_fail_safe` a failure falls
         back to a constant (then braking) fail-safe trajectory instead of raising.
         """
-        print("[GTPlanner] No follower found, fallback to single-vehicle reactive planner.")
+        print(
+            "[GTPlanner] No follower found, fallback to single-vehicle reactive planner."
+        )
         start = time.time()
         try:
-            best_trajectory_ego = self._best_sampled_trajectory(ref_path, start_time, state_current_ego, verbose)
+            best_trajectory_ego = self._best_sampled_trajectory(
+                ref_path, start_time, state_current_ego, verbose
+            )
         except Exception as e1:
             if not self.config.game.use_fail_safe:
                 raise
-            print("[GTPlanner] planner failed, fallback to fail-safe constant trajectory.", e1)
+            print(
+                "[GTPlanner] planner failed, fallback to fail-safe constant trajectory.",
+                e1,
+            )
             best_trajectory_ego = self._fail_safe_ego_trajectory()
         self.reactive_stackelberg_times.append((time.time() - start, -1))
 
         if best_trajectory_ego.state_list:
             first_state = best_trajectory_ego.state_list[0]
-            print(f"First: time_step={first_state.time_step}, position={first_state.position}")
+            print(
+                f"First: time_step={first_state.time_step}, position={first_state.position}"
+            )
             last_state = best_trajectory_ego.state_list[-1]
-            print(f"Last: time_step={last_state.time_step}, position={last_state.position}")
+            print(
+                f"Last: time_step={last_state.time_step}, position={last_state.position}"
+            )
         return best_trajectory_ego
 
-    def _best_sampled_trajectory(self, ref_path, start_time, state_current_ego, verbose):
-        sample_ego = self.generate_traj_bundle(sample_level=self.ego_level, time_step=start_time, ref_path=ref_path)
-        if verbose and not (Path.cwd() / "output" / "figures" / "Single_vehicle_reactive_planner_sample.pdf").exists():
+    def _best_sampled_trajectory(
+        self, ref_path, start_time, state_current_ego, verbose
+    ):
+        sample_ego = self.generate_traj_bundle(
+            sample_level=self.ego_level, time_step=start_time, ref_path=ref_path
+        )
+        if (
+            verbose
+            and not (
+                Path.cwd()
+                / "output"
+                / "figures"
+                / "Single_vehicle_reactive_planner_sample.pdf"
+            ).exists()
+        ):
             self._visualize_samples(sample_ego, "Single_vehicle_reactive_planner")
 
         sample_ego.sort()
@@ -473,7 +533,10 @@ class GameTheoreticalPlanner:
                 fail_mode="constant",
             )
         except Exception as e2:
-            print("[GTPlanner] constant trajectory failed too, fallback to brake trajectory.", e2)
+            print(
+                "[GTPlanner] constant trajectory failed too, fallback to brake trajectory.",
+                e2,
+            )
             time_step, safe_traj, fail_safe_cost = fail_safe(
                 self.config,
                 current_state=self.ego_player.initial_state,
