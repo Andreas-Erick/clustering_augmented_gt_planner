@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+# Binary scenario data
+*.p binary
+*.png binary
+*.gif binary
+
+# Generated / data files: keep them out of diffs and GitHub language stats
+poetry.lock linguist-generated=true
+*.xml linguist-generated=true
+*.net.xml linguist-generated=true
+*.rou.xml linguist-generated=true
+*.ipynb linguist-documentation=true
+sumocr_test/planner/commonroad_rp/** linguist-vendored=true

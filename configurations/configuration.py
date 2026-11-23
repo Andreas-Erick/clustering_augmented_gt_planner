@@ -173,8 +173,9 @@ class VehicleConfiguration:
     def __init__(self, config: Union[ListConfig, DictConfig]):
         self.cr_vehicle_id = config.cr_vehicle_id
 
+        # NOTE: cr_vehicle_id is stored but not used; the parameters are always those of
+        # CommonRoad vehicle type 2 (BMW 320i)
         id_type_vehicle: int = 2
-        # get vehicle parameters from CommonRoad vehicle models given cr_vehicle_id
         vehicle_parameters: VehicleParameters = (
             VehicleParameterMapping.from_vehicle_type(VehicleType(id_type_vehicle))
         )

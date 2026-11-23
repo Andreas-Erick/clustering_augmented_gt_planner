@@ -44,7 +44,6 @@ class SampleResult(object):
         self.ref_path = ref_path
         self.desired_v = desired_v
         self.t_start = t_start
-        self.traj_set = traj_set
 
     def sort(self):
         """
@@ -142,7 +141,7 @@ class TrajectorySampler:
         if action in [Maneuver.BRAKE]:
             a = -self.config.vehicle.a_max
             j = self.config.vehicle.j_min
-        elif action in [Maneuver.BRAKE]:
+        elif action in [Maneuver.KICKDOWN]:
             a = self.config.vehicle.a_max
             j = self.config.vehicle.j_max
         # limit acceleration. avoid too large/small terminal velocity that results in no sample
@@ -174,9 +173,9 @@ class TrajectorySampler:
 
         With `config.game.increasing_sampling_level`, sampling levels 2..sample_level are tried in turn
         and the first level with collision-free trajectories wins; otherwise only
-        `config.game.fixed_sampling_level` is sampled. The kinematics-check timeout comes from
-        `config.sampling`; clustering is applied by `self.clusterer` at its configured stage.
-        :param sample_level: 1-4, highest level for reactive planner (increasing mode)
+        `config.game.fixed_sampling_level` is sampled. Clustering is applied by `self.clusterer`
+        at its configured stage.
+        :param sample_level: highest sampling level tried in increasing mode (levels start at 2)
         :param time_step: starting time step of the samples
         :param ref_path_out: possible to define reference path by input
         :return: sample result, or None if no level produced a collision-free trajectory
@@ -308,11 +307,9 @@ class TrajectorySampler:
         self, trajectories: List[TrajectorySample]
     ) -> List[TrajectorySample]:
         if not self.config.debug.multiproc:
-            feasible, _ = self.planner._check_kinematics(
-                trajectories,
-                break_after_timeout=self.config.sampling.break_after_timeout,
-                timeout=self.config.sampling.timeout,
-            )
+            # the installed commonroad_rp has no kinematics-check timeout
+            # (only the vendored copy in sumocr_test/planner had one)
+            feasible, _ = self.planner._check_kinematics(trajectories)
             return feasible
 
         # divide the trajectories into one chunk per worker

@@ -421,7 +421,7 @@ class GameTheoreticalPlanner:
                 self.ego_player.initial_state.position,
                 self.ego_player.initial_state.velocity,
             )
-            for player in self.ego_follower + self.ego_leader:
+            for player in (self.ego_follower or []) + (self.ego_leader or []):
                 logger.debug(
                     "round %d: player %s at %s, v=%.2f",
                     r + 1,

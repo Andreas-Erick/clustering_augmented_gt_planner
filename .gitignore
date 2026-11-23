@@ -3,6 +3,14 @@ __pycache__/
 *$py.class
 .coverage
 
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Windows "downloaded from the internet" markers (created when copying into WSL)
+*:Zone.Identifier
+
 # C extensions
 *.so
 *.a
@@ -54,6 +62,9 @@ doctrees
 *.yml
 *.txt
 *.zip
+# ...but keep the CI workflow and the scenario allow-list
+!.github/workflows/*.yml
+!test_scripts/specific_scenarios.txt
 
 # Ignore the generated files
 *.gif

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+
+      - name: System dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1-mesa-glx libsuitesparse-dev \
+            build-essential python3-dev
+
+      - name: Python dependencies
+        run: |
+          pip install poetry==1.8.5
+          poetry config virtualenvs.create false
+          poetry install --no-root
+          pip install scikit-learn==1.7.2 frechetdist==0.6 \
+            Polygon3==3.0.9.1 pre-commit==4.0.1
+
+      - name: Format and lint
+        run: pre-commit run --all-files --show-diff-on-failure
+
+      - name: Tests (unit, smoke, planner regression)
+        env:
+          MPLBACKEND: Agg
+        run: python -m pytest

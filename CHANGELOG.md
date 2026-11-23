@@ -1,5 +1,20 @@
 # Changelog
 
+## Repository polish
+
+No planner behaviour changes (default configuration; the planner regression test passes without re-recording).
+- `.github/workflows/ci.yml` was ignored by the `*.yml` rule in `.gitignore` and never pushed; it is tracked now.
+  CI caches pip, cancels superseded runs and runs with read-only permissions.
+- 2396 Windows `*:Zone.Identifier` files are untracked and ignored; new `.gitattributes`, `Makefile`
+  (`make check` runs what CI runs) and `docs/adr/` (three architecture decision records).
+- With `debug.multiproc: False`, the kinematics check passed `break_after_timeout` / `timeout` to the installed
+  `commonroad_rp`, which does not accept them (`TypeError`); it now calls it without them, and the two
+  `sampling` keys are documented as unused.
+- `TrajectorySampler.compute_desired_ref_v` (no callers): the acceleration branch tested `Maneuver.BRAKE` twice
+  and could never run; it now tests `Maneuver.KICKDOWN`.
+- `GameTheoreticalPlanner` no longer fails on the debug log of a closed-loop round when there is no leader or
+  no follower list.
+
 ## Logging
 
 No planner behaviour changes: trajectories, costs and clustering results are unchanged (the planner regression test passes

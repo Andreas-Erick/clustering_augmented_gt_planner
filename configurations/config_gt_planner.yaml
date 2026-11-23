@@ -95,6 +95,7 @@ sampling:
   s_max: 1
   # number of sampling levels
   num_sampling_levels: 4
+  # break_after_timeout / timeout: not used (the installed commonroad_rp has no kinematics-check timeout)
   break_after_timeout: False
   timeout: 0.01
 

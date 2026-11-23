@@ -2,13 +2,32 @@
 This trajectory clustering framework allows the use of the following clustering algorithms: DBSCAN, HDBSCAN, K-Means, and Agglomerative Clustering.
 The available distance metrics are: Euclidean distance, RMSD, Fréchet distance and Hausdorff distance.
 ## Folder Structure
-```
-├─ plots                        # directory for storing plots
-├─ ClusterPlotCreator.py        # optional plot observer (bar charts, trajectories coloured by cluster)
-├─ methods.py                   # clustering methods and representative selection (medoids / closest to centroid)
-├─ metrics.py                   # distance metrics on (T, 2) point arrays and the distance-matrix builder
-└─ TrajectoryClusterer.py       # cluster(points, spec) and TrajectoryClusterer (built from the YAML config)
-```
+- `plots/`: directory for storing plots
+- `ClusterPlotCreator.py`: optional plot observer (bar charts,
+  trajectories coloured by cluster)
+- `methods.py`: clustering methods and representative selection
+  (medoids / closest to centroid)
+- `metrics.py`: distance metrics on `(T, 2)` point arrays and the
+  distance-matrix builder
+- `TrajectoryClusterer.py`: `cluster(points, spec)` and
+  `TrajectoryClusterer` (built from the YAML config)
+
+## Adding a distance metric
+Add a function `f(a, b) -> float` on two `(T, 2)` arrays to `PAIRWISE`
+in `metrics.py`. Optionally give it an integer code in `METRIC_CODES`
+(for `similarity_method` in the YAML) and a whole-matrix version in
+`VECTORIZED`.
+
+## Adding a clustering method
+1. Add a `Method` entry (`build`, `precomputed`,
+   `min_trajectories`) to `METHODS` in `methods.py`. Precomputed
+   (distance-matrix) methods select medoids as representatives; the
+   others select the member closest to the centroid. Optionally
+   give it an integer code in `METHOD_CODES`.
+2. Add an attribute with the same name to `ClusteringConfiguration`
+   in `configurations/configuration.py`.
+3. Add its parameter section under `trajectory_clusterer` in
+   `configurations/config_gt_planner.yaml`.
 
 ## Usage
 The trajectory sampler builds one `TrajectoryClusterer` from the `trajectory_clusterer` and `cluster_plot_creator`
@@ -19,8 +38,12 @@ To experiment without the planner, call the pure function on point arrays:
 
 ```python
 from clustering.TrajectoryClusterer import ClusteringSpec, cluster
-result = cluster(points, ClusteringSpec("Agglomerative_K", "rmsd", {"n_clusters": 15, "linkage": "average"}))
-result.representatives  # indices of one trajectory per cluster
+spec = ClusteringSpec(
+    "Agglomerative_K", "rmsd",
+    {"n_clusters": 15, "linkage": "average"},
+)
+result = cluster(points, spec)
+result.representatives  # one trajectory index per cluster
 ```
 
 ## References
