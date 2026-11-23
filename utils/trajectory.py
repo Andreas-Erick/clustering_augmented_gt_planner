@@ -19,7 +19,7 @@ from commonroad_rp.trajectories import TrajectorySample
 from commonroad_rp.utility.config import ReactivePlannerConfiguration
 from commonroad_rp.utility.utils_coordinate_system import CoordinateSystem
 
-from clustering.TrajectoryClusterer import TrajectoryClusterer
+from clustering.TrajectoryClusterer import Stage, TrajectoryClusterer
 from configurations.configuration import Configuration
 from utils.utilities import find_target_lane
 
@@ -84,8 +84,14 @@ class TrajectorySampler:
             # config: Configuration,
             ego_id: int,
             follower_id: int = None,
+            clusterer: Optional[TrajectoryClusterer] = None,
     ):
+        """
+        :param clusterer: reduces the candidate trajectories; built from config.clustering /
+            config.plotting if not given
+        """
         self.scenario = scenario
+        self.clusterer = clusterer or TrajectoryClusterer.from_config(config.clustering, config.plotting)
         self.config = config
         self.config.scenario = scenario
         self.config.planning_problem = planning_problem
@@ -170,41 +176,18 @@ class TrajectorySampler:
                     matrix[row + 1, col] = matrix[row, col]
         return matrix
 
-    def merge_sample_results(self, results: List[SampleResult]):
+    def generate_trajectories(self, sample_level, time_step=0, ref_path_out=None) -> Optional[SampleResult]:
         """
-        merge sample results from different maneuvers to one object
-        """
-        ego = results[0].ego
-        planning_problem = results[0].planning_problem
-        t_start = results[0].t_start
-        traj_set = []
-        maneuvers = []
-        for res in results:
-            assert (
-                    res.ego == ego
-                    and res.planning_problem == planning_problem
-                    and res.t_start == t_start
-            ), "Only merge results with the same ego and planning problem"
-            traj_set += res.traj_set
-            maneuvers.append(res.maneuver)
-        # ref_path is the same as the first sample result
-        return SampleResult(
-            planning_problem, ego, traj_set, maneuvers, t_start, results[0].ref_path
-        )
+        generate a trajectory set according to reference line by reactive planner.
 
-    def generate_trajectories(self, sample_level, time_step=0, ref_path_out=None,
-                              incresing_sampling_level=True, fixed_sampling_level=4,
-                              break_after_timeout=None, timeout=None, cluster_config=None, plot_config=None):
-        """
-        generate a trajectory set according to reference line by reactive planner
-        :param sample_level: 1-4, for reactive planner
+        With `config.game.increasing_sampling_level`, sampling levels 2..sample_level are tried in turn
+        and the first level with collision-free trajectories wins; otherwise only
+        `config.game.fixed_sampling_level` is sampled. The kinematics-check timeout comes from
+        `config.sampling`; clustering is applied by `self.clusterer` at its configured stage.
+        :param sample_level: 1-4, highest level for reactive planner (increasing mode)
         :param time_step: starting time step of the samples
         :param ref_path_out: possible to define reference path by input
-        :param break_after_timeout: if the kinematics check should end after a certain time
-        :param timeout:  after how much time the kinematics check should timeout
-        :param cluster_config: configuration for clustering
-        :param plot_config: configuration for plotting
-        :return: sample result
+        :return: sample result, or None if no level produced a collision-free trajectory
         """
         print(f"[ReactivePlanner] sampling trajectories for vehicle {self.ego_id}")
         # set collision checker
@@ -270,234 +253,13 @@ class TrajectorySampler:
             logger.info(
                 f"desired longitudinal position: {self.planner._desired_lon_position} m"
             )
-        if incresing_sampling_level:
-            for level in range(2, sample_level + 1):    #TODO Do not forget
-                # concatenate bundles from different maneuver together
-                trajectory_bundle = self.planner._create_trajectory_bundle(
-                    x_0_lon, x_0_lat, samp_level=level
-                )
-
-                # Filter trajectories backwards if the car is in the goal region
-                if self.config.sampling.longitudinal_mode == "stopping":
-                    trajectory_bundle.filter_goals_behind()
-
-                # reset statistics
-                infeasible_count_collision = 0
-
-                # ==== Kinematic checking
-                #  kinematics of each trajectory
-                # divide trajectory_bundle.trajectories into chunks
-                if self.config.debug.multiproc:
-                    chunk_size = math.ceil(
-                        len(trajectory_bundle.trajectories) / self.config.debug.num_workers
-                    )
-                    chunks = [
-                        trajectory_bundle.trajectories[
-                            ii
-                            * chunk_size: min(
-                                len(trajectory_bundle.trajectories), (ii + 1) * chunk_size
-                            )
-                        ]
-                        for ii in range(0, self.config.debug.num_workers)
-                    ]
-                    # initialize list of Processes and Queues
-                    list_processes = []
-                    feasible_trajectories = []
-                    queue_1 = multiprocessing.Queue()
-                    infeasible_trajectories = []
-                    queue_2 = multiprocessing.Queue()
-                    for chunk in chunks:
-                        p = Process(
-                            target=self.planner._check_kinematics,
-                            args=(chunk, queue_1, queue_2),
-                        )
-                        list_processes.append(p)
-                        p.start()
-                    # get return values from queue
-                    for p in list_processes:
-                        feasible_trajectories.extend(queue_1.get())
-                        if self.planner._draw_traj_set:
-                            infeasible_trajectories.extend(queue_2.get())
-                    # wait for all processes to finish
-                    for p in list_processes:
-                        p.join()
-                else:
-                    # without multiprocessing
-                    feasible_trajectories, infeasible_trajectories = (
-                        self.planner._check_kinematics(trajectory_bundle.trajectories,
-                                                       break_after_timeout=break_after_timeout, timeout=timeout)
-                    )
-
-                # update number of infeasible trajectories
-                infeasible_count_kinematics = len(trajectory_bundle.trajectories) - len(
-                    feasible_trajectories
-                )
-                print(
-                    "[ReactivePlanner] delete {} kinematic infeasible trajectories".format(
-                        infeasible_count_kinematics
-                    )
-                )
-
-                # set kinematic feasible trajectories in bundle
-                trajectory_bundle.trajectories = feasible_trajectories
-
-                # ==== Collision checking
-                nc_trajectories = []
-                if cluster_config.cluster and cluster_config.application_stage == 0:
-                    trajectory_clusterer = TrajectoryClusterer(cluster_config=cluster_config,
-                                                               plot_config=plot_config)
-                    clustered_trajectories = trajectory_clusterer.cluster_trajectories(trajectories=trajectory_bundle.trajectories)
-                    trajectory_bundle.trajectories = clustered_trajectories
-                for traj in trajectory_bundle.trajectories:
-                    temp_bundle = copy.deepcopy(trajectory_bundle)
-                    temp_bundle.trajectories = [traj]
-                    free_traj = self.planner._check_collisions(temp_bundle)
-                    if free_traj is not None:
-                        nc_trajectories.append(traj)
-                infeasible_count_collision = self.planner._infeasible_count_collision
-                print(
-                    "[ReactivePlanner] delete {} collision trajectories".format(
-                        infeasible_count_collision
-                    )
-                )
-                trajectory_bundle.trajectories = nc_trajectories
-                print(
-                    "[ReactivePlanner] remain {} trajectories".format(
-                        len(trajectory_bundle.trajectories)
-                    )
-                )
-                if len(nc_trajectories) > 0:
-                    if cluster_config.cluster and cluster_config.application_stage == 2:
-                        trajectory_clusterer = TrajectoryClusterer(cluster_config=cluster_config,
-                                                                   plot_config=plot_config)
-                        clustered_trajectories = trajectory_clusterer.cluster_trajectories(trajectories=nc_trajectories)
-
-                        return SampleResult(
-                            self.planning_problem,
-                            self.scenario.obstacle_by_id(self.ego_id),
-                            clustered_trajectories,
-                            time_step,
-                            ref_path=ref_path_out,
-                            desired_v=desired_velocity
-                        )
-                    return SampleResult(
-                        self.planning_problem,
-                        self.scenario.obstacle_by_id(self.ego_id),
-                        nc_trajectories,
-                        time_step,
-                        ref_path=ref_path_out,
-                        desired_v=desired_velocity,
-                    )
-                else:
-                    print(
-                        f"[ReactivePlanner] No valid trajectories at level {level}, trying next..."
-                    )
+        if self.config.game.increasing_sampling_level:
+            levels = range(2, sample_level + 1)
         else:
-            trajectory_bundle = self.planner._create_trajectory_bundle(
-                x_0_lon, x_0_lat, samp_level=fixed_sampling_level
-            )
-
-            # Filter trajectories backwards if the car is in the goal region
-            if self.config.sampling.longitudinal_mode == "stopping":
-                trajectory_bundle.filter_goals_behind()
-
-            # reset statistics
-            infeasible_count_collision = 0
-
-            # ==== Kinematic checking
-            #  kinematics of each trajectory
-            # divide trajectory_bundle.trajectories into chunks
-            if self.config.debug.multiproc:
-                chunk_size = math.ceil(
-                    len(trajectory_bundle.trajectories) / self.config.debug.num_workers
-                )
-                chunks = [
-                    trajectory_bundle.trajectories[
-                        ii
-                        * chunk_size: min(
-                            len(trajectory_bundle.trajectories), (ii + 1) * chunk_size
-                        )
-                    ]
-                    for ii in range(0, self.config.debug.num_workers)
-                ]
-                # initialize list of Processes and Queues
-                list_processes = []
-                feasible_trajectories = []
-                queue_1 = multiprocessing.Queue()
-                infeasible_trajectories = []
-                queue_2 = multiprocessing.Queue()
-                for chunk in chunks:
-                    p = Process(
-                        target=self.planner._check_kinematics,
-                        args=(chunk, queue_1, queue_2),
-                    )
-                    list_processes.append(p)
-                    p.start()
-                # get return values from queue
-                for p in list_processes:
-                    feasible_trajectories.extend(queue_1.get())
-                    if self.planner._draw_traj_set:
-                        infeasible_trajectories.extend(queue_2.get())
-                # wait for all processes to finish
-                for p in list_processes:
-                    p.join()
-            else:
-                # without multiprocessing
-                feasible_trajectories, infeasible_trajectories = (
-                    self.planner._check_kinematics(trajectory_bundle.trajectories,
-                                                   break_after_timeout=break_after_timeout, timeout=timeout)
-                )
-
-            # update number of infeasible trajectories
-            infeasible_count_kinematics = len(trajectory_bundle.trajectories) - len(
-                feasible_trajectories
-            )
-            print(
-                "[ReactivePlanner] delete {} kinematic infeasible trajectories".format(
-                    infeasible_count_kinematics
-                )
-            )
-
-            # set kinematic feasible trajectories in bundle
-            trajectory_bundle.trajectories = feasible_trajectories
-
-            # ==== Collision checking
-            nc_trajectories = []
-            if cluster_config.cluster and cluster_config.application_stage == 0:
-                trajectory_clusterer = TrajectoryClusterer(cluster_config=cluster_config,
-                                                           plot_config=plot_config)
-                clustered_trajectories = trajectory_clusterer.cluster_trajectories(trajectories=trajectory_bundle.trajectories)
-                trajectory_bundle.trajectories = clustered_trajectories
-            for traj in trajectory_bundle.trajectories:
-                temp_bundle = copy.deepcopy(trajectory_bundle)
-                temp_bundle.trajectories = [traj]
-                free_traj = self.planner._check_collisions(temp_bundle)
-                if free_traj is not None:
-                    nc_trajectories.append(traj)
-            infeasible_count_collision = self.planner._infeasible_count_collision
-            print(
-                "[ReactivePlanner] delete {} collision trajectories".format(
-                    infeasible_count_collision
-                )
-            )
-            trajectory_bundle.trajectories = nc_trajectories
-            print(
-                "[ReactivePlanner] remain {} trajectories".format(
-                    len(trajectory_bundle.trajectories)
-                )
-            )
-            if len(nc_trajectories) > 0:
-                if cluster_config.cluster and cluster_config.application_stage == 1:
-                    trajectory_clusterer = TrajectoryClusterer(cluster_config=cluster_config, plot_config=plot_config)
-                    clustered_trajectories = trajectory_clusterer.cluster_trajectories(trajectories=nc_trajectories)
-                    return SampleResult(
-                        self.planning_problem,
-                        self.scenario.obstacle_by_id(self.ego_id),
-                        clustered_trajectories,
-                        time_step,
-                        ref_path=ref_path_out,
-                        desired_v=desired_velocity
-                    )
+            levels = [self.config.game.fixed_sampling_level]
+        for level in levels:
+            nc_trajectories = self._sample_level(x_0_lon, x_0_lat, level)
+            if nc_trajectories:
                 return SampleResult(
                     self.planning_problem,
                     self.scenario.obstacle_by_id(self.ego_id),
@@ -506,3 +268,63 @@ class TrajectorySampler:
                     ref_path=ref_path_out,
                     desired_v=desired_velocity,
                 )
+            print(f"[ReactivePlanner] No valid trajectories at level {level}, trying next...")
+        return None
+
+    def _sample_level(self, x_0_lon, x_0_lat, level) -> List[TrajectorySample]:
+        """
+        One sampling level: trajectory bundle -> kinematic filter -> clustering (before collision
+        checks) -> collision filter -> clustering (after collision checks).
+        """
+        trajectory_bundle = self.planner._create_trajectory_bundle(x_0_lon, x_0_lat, samp_level=level)
+
+        # Filter trajectories backwards if the car is in the goal region
+        if self.config.sampling.longitudinal_mode == "stopping":
+            trajectory_bundle.filter_goals_behind()
+
+        feasible_trajectories = self._kinematically_feasible(trajectory_bundle.trajectories)
+        print("[ReactivePlanner] delete {} kinematic infeasible trajectories".format(
+            len(trajectory_bundle.trajectories) - len(feasible_trajectories)))
+
+        candidates = self.clusterer.reduce(feasible_trajectories, Stage.BEFORE_COLLISION_CHECK)
+
+        nc_trajectories = []
+        for traj in candidates:
+            # the collision check sorts the bundle and labels trajectories, so check a private copy
+            temp_bundle = copy.copy(trajectory_bundle)
+            temp_bundle.trajectories = [copy.deepcopy(traj)]
+            if self.planner._check_collisions(temp_bundle) is not None:
+                nc_trajectories.append(traj)
+        print("[ReactivePlanner] delete {} collision trajectories".format(len(candidates) - len(nc_trajectories)))
+        print("[ReactivePlanner] remain {} trajectories".format(len(nc_trajectories)))
+
+        return self.clusterer.reduce(nc_trajectories, Stage.AFTER_COLLISION_CHECK)
+
+    def _kinematically_feasible(self, trajectories: List[TrajectorySample]) -> List[TrajectorySample]:
+        if not self.config.debug.multiproc:
+            feasible, _ = self.planner._check_kinematics(
+                trajectories,
+                break_after_timeout=self.config.sampling.break_after_timeout,
+                timeout=self.config.sampling.timeout,
+            )
+            return feasible
+
+        # divide the trajectories into one chunk per worker
+        num_workers = self.config.debug.num_workers
+        chunk_size = math.ceil(len(trajectories) / num_workers)
+        chunks = [trajectories[ii * chunk_size: min(len(trajectories), (ii + 1) * chunk_size)]
+                  for ii in range(num_workers)]
+        queue_feasible, queue_infeasible = multiprocessing.Queue(), multiprocessing.Queue()
+        processes = []
+        for chunk in chunks:
+            p = Process(target=self.planner._check_kinematics, args=(chunk, queue_feasible, queue_infeasible))
+            processes.append(p)
+            p.start()
+        feasible = []
+        for _ in processes:
+            feasible.extend(queue_feasible.get())
+            if self.planner._draw_traj_set:
+                queue_infeasible.get()
+        for p in processes:
+            p.join()
+        return feasible

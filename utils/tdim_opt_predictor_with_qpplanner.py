@@ -20,7 +20,6 @@ from qp_planner.qp_long_planner import QPLongDesired, QPLongState
 from qp_planner.qp_planner import QPPlanner
 from qp_planner.trajectory import Trajectory
 from qp_planner.utils import plot_position_constraints, plot_result
-from utils.config_manager import ego_id, planning_problem_set, qp_planner_settings
 from utils.utilities import update_lanelet_assignment
 from utils.vehicle_update import update_ego_vehicle
 from utils.visualization import plot_clcs_domain
@@ -51,7 +50,16 @@ class TDIMOptPredictor:
         world=None,
         horizon=None,
         sample=True,
+        ego_id=None,
     ):
+        """
+        :param planning_problem_set: planning problems of the current run (the ego's problem is used by the QP planner)
+        :param qp_planner_settings: QP planner settings of the current run
+        :param ego_id: id of the ego vehicle; the ego is planned with the QP planner, others with the NLP predictor
+        """
+        if ego_id is None:
+            raise ValueError("TDIMOptPredictor needs the ego vehicle id (ego_id)")
+        self.ego_id = ego_id
         self.svo_ego = svo_ego
         self.svo_follower = svo_follower
         self.qp_planner_settings = qp_planner_settings
@@ -383,7 +391,7 @@ class TDIMOptPredictor:
                 self.plot_each_iter_trajectory(
                     ego_state_list, self.ref_vehicle_state_list(), self.config
                 )
-            return self.solve_ego_qpplanner()
+            return ego_state_list
         else:
             # NLP solver created with ipopt plugin
             self.solver = ca.nlpsol("solver", "ipopt", self.nlp_prob, self.opts_setting)
@@ -431,7 +439,9 @@ class TDIMOptPredictor:
         """
         for ego use qp planner
         """
-        planning_problem = list(planning_problem_set.planning_problem_dict.values())[0]
+        qp_planner_settings = self.qp_planner_settings
+        problems = self.planning_problem_set.planning_problem_dict
+        planning_problem = problems.get(self.ego_id) or list(problems.values())[0]
         qp_planner_settings["scenario_settings"][
             "scenario_name"
         ] = self.scenario.scenario_id

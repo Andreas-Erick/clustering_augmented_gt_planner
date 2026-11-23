@@ -15,15 +15,15 @@ planning:
 
 trajectory_clusterer:
   cluster: True
-  application_stage: 0
-  similarity_method: 3       # 1 for Euclidean distance, 2 for legacy_RMSD, 3 for RMSD, 4 for Frechet, 5 for Hausdorff
-  clustering_method: 4       # 1 for HDBSCAN, 2 for KMeans, 3 for Agglomerative, 4 for Agglomerative_K, 5 for DBSCAN
+  application_stage: 0       # 0 = before collision checks, 1 = after collision checks
+  similarity_method: 3       # 1 for Euclidean distance, 2 for legacy_RMSD, 3 for RMSD, 4 for Frechet, 5 for Hausdorff (or the name, e.g. rmsd)
+  clustering_method: 4       # 1 for HDBSCAN, 2 for KMeans, 3 for Agglomerative, 4 for Agglomerative_K, 5 for DBSCAN (or the name)
   multiproc: False            # if multiprocessing should be used
   multithreading: False      # if multithreading should be used
   nr_processes: 12           # how many processes should be used (for multiprocessing)
   nr_threads: 12             # how many threads should be used (for multithreading)
   verbose_level: 2           # 0 for None, 1 for Info, 2 for Debug
-  skip_percentage: 0         # the percentage of trajectory states to skip
+  skip_percentage: 0         # the percentage of leading trajectory states ignored for clustering (all methods, including KMeans)
   color: Green               # text color
 
 
@@ -52,6 +52,7 @@ trajectory_clusterer:
 
 cluster_plot_creator:
   create_plots: False
+  show_plots: True                  # open a window for each plot (blocks until closed)
   colored_traj_based_on_cluster: False
   figure_size: [10,10]
   use_grid: True
@@ -212,7 +213,8 @@ game:
   interaction_aware: True
   w_R: [ 0.1, 0.1, 1 ] # weighting factor for v, s, A in leader-follower definition
   mu_lim: 0
-  solve_type: 1 # choose Stackelberg or nash, 1 for Stackelberg, 2 for offline IBR Nash with qp planner, 3 for offline IBR Nash with reactive planner, 4 for online IBR Nash
+  solve_type: 1 # 1 Stackelberg, 2 open-loop IBR Nash (qp planner), 3 open-loop IBR Nash (reactive planner), 4 closed-loop IBR Nash (reactive planner), 5 closed-loop Stackelberg, 6 closed-loop IBR Nash (qp planner); see configuration.SolveMode
+  online_estimate_svo: True # estimate the other players' SVO online with a particle filter
   tolerance: 1
   max_iterations: 10
   lateral_safe_distance: 0.1

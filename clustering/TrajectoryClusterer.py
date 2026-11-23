@@ -1,456 +1,218 @@
-from typing import List
-import time
-import numpy as np
-from commonroad_rp.trajectories import TrajectorySample
-from .helper_functions import build_cartesian_samples
-from .helper_functions import map_to_similarity_measure
-from .helper_functions import build_distance_matrix, build_distance_matrix_multiproc, \
-    build_distance_matrix_multithreading, build_RMSE_distance_matrix_fast
-from .helper_functions import map_to_cluster_method
-from .helper_functions import skip_trajectory_states
-from .ClusterPlotCreator import ClusterPlotCreator
+"""
+Trajectory clustering framework for the planner.
 
-from sklearn.cluster import KMeans, AgglomerativeClustering, DBSCAN, HDBSCAN
-from .similarity_functions import trajectory_to_vector
+Two entry points:
+
+* ``cluster(points, spec)`` -- pure: N trajectories as (T, 2) point arrays in, cluster labels and
+  representative indices out. No CommonRoad types, no I/O; this is what the unit tests exercise.
+* ``TrajectoryClusterer`` -- built once from the YAML config. The trajectory sampler calls
+  ``reduce(trajectories, stage)`` at each pipeline stage; the clusterer decides whether that stage
+  is its configured one, clusters, and returns the representative ``TrajectorySample`` objects.
+  Plotting is an optional observer (see ``ClusterPlotCreator``).
+"""
+import time
+from dataclasses import dataclass, field
+from enum import IntEnum
+from typing import Callable, List, Mapping, Optional, Sequence
+
+import numpy as np
+
+from .metrics import distance_matrix, resolve_metric
+from .methods import METHODS, closest_to_centroids, medoids, resolve_method
 
 RED = "\033[31m"
-GREEN = "\033[32m"
-BLUE = "\033[34m"
-MAGENTA = "\033[35m"
 CYAN = "\033[36m"
-WHITE = "\033[37m"
 RESET = "\033[0m"
+COLOR_CODES = {
+    "Red": RED,
+    "Green": "\033[32m",
+    "Blue": "\033[34m",
+    "Magenta": "\033[35m",
+    "Cyan": CYAN,
+    "White": "\033[37m",
+}
 
-"""
-The parameters for the clustering algorithms are provided by scikit-learn:
-Scikit-learn: Machine Learning in Python, Pedregosa et al., JMLR 12, pp. 2825-2830, 2011.
-API design for machine learning software: experiences from the scikit-learn project, Buitinck et al., 2013.
 
-Link: https://scikit-learn.org/stable/api/sklearn.cluster.html
-"""
+class Stage(IntEnum):
+    """Where in the sampling pipeline the clustering is applied."""
+
+    BEFORE_COLLISION_CHECK = 0
+    AFTER_COLLISION_CHECK = 1
+
+    @classmethod
+    def from_config(cls, value) -> "Stage":
+        # YAML `application_stage`: 0 = before collision checks, 1 = after.
+        # (Older configs used 2 for "after" as well.)
+        stages = {0: cls.BEFORE_COLLISION_CHECK, 1: cls.AFTER_COLLISION_CHECK, 2: cls.AFTER_COLLISION_CHECK}
+        if value not in stages:
+            raise ValueError(f"Invalid application_stage {value!r}; use 0 (before) or 1 (after collision checks)")
+        return stages[value]
 
 
-def map_color_to_code(color):
-    if color == "Red":
-        return RED
-    elif color == "Green":
-        return GREEN
-    elif color == "Blue":
-        return BLUE
-    elif color == "Magenta":
-        return MAGENTA
-    elif color == "Cyan":
-        return CYAN
-    elif color == "White":
-        return WHITE
+@dataclass
+class ClusteringSpec:
+    method: str  # key of methods.METHODS
+    metric: str  # key of metrics.PAIRWISE; ignored by centroid methods (KMeans)
+    params: Mapping = field(default_factory=dict)  # parameters of the chosen method
+    skip_percentage: int = 0  # leading share of each trajectory's states ignored for clustering (all methods)
+    parallel: str = "none"  # distance-matrix backend: "none", "processes" or "threads"
+    workers: Optional[int] = None
+
+
+@dataclass
+class ClusterResult:
+    labels: np.ndarray  # cluster label per input trajectory (-1 = noise)
+    representatives: List[int]  # indices into the input, one per cluster
+    estimator: object = None  # the fitted sklearn estimator (None if skipped)
+    skipped: bool = False  # True if there were too few trajectories; then every index is a representative
+    nr_skipped_states: int = 0
+    distance_seconds: float = 0.0
+
+
+def trajectories_to_points(trajectories) -> List[np.ndarray]:
+    """TrajectorySample objects -> list of (T, 2) cartesian point arrays."""
+    return [np.stack([t.cartesian.x, t.cartesian.y], axis=1) for t in trajectories]
+
+
+def cluster(points: Sequence[np.ndarray], spec: ClusteringSpec) -> ClusterResult:
+    """
+    Cluster N trajectories and pick one representative per cluster.
+
+    :param points: N arrays of shape (T, 2), or an (N, T, 2) array
+    :param spec: method, metric and parameters
+    """
+    n = len(points)
+    method = METHODS[spec.method]
+    if n < method.min_trajectories(spec.params):
+        return ClusterResult(labels=np.arange(n), representatives=list(range(n)), skipped=True)
+
+    nr_skip = (int(spec.skip_percentage) * len(points[0])) // 100
+    used = [p[nr_skip:] for p in points]
+    estimator = method.build(spec.params)
+
+    if method.precomputed:
+        start = time.perf_counter()
+        distances = distance_matrix(used, spec.metric, spec.parallel, spec.workers)
+        elapsed = time.perf_counter() - start
+        labels = estimator.fit_predict(distances)
+        representatives = medoids(distances, labels)
     else:
-        raise Exception("Invalid color for debugging info")
+        elapsed = 0.0
+        vectors = np.asarray(used, dtype=float).reshape(n, -1)
+        labels = estimator.fit_predict(vectors)
+        representatives = closest_to_centroids(vectors, labels, estimator.cluster_centers_)
+
+    return ClusterResult(labels=labels, representatives=representatives, estimator=estimator,
+                         nr_skipped_states=nr_skip, distance_seconds=elapsed)
 
 
-def clustering_with_HDBSCAN(distance_matrix: np.ndarray, min_cluster_size=2, min_samples=None):
-    """
-    Method for clustering using HDBSCAN
-    :param distance_matrix: the computed distance matrix based on the similarity measure
-    :param min_cluster_size
-    :param min_samples
-    """
-
-    m_samples = None if min_samples == "None" else min_samples
-    clusterer = HDBSCAN(
-        metric="precomputed",
-        min_cluster_size=min_cluster_size,
-        min_samples=m_samples,
-    )
-    labels = clusterer.fit_predict(distance_matrix)
-
-    return labels, clusterer
-
-
-def clustering_with_DBSCAN(distance_matrix: np.ndarray, eps=0.5, min_samples=5):
-    """
-    Method for clustering using DBSCAN
-    :param distance_matrix: the computed distance matrix based on the similarity measure
-    :param eps: the epsilon parameter
-    :param min_samples
-    """
-    clusterer = DBSCAN(
-        eps=eps,
-        metric="precomputed",
-        min_samples=min_samples
-    )
-    labels = clusterer.fit_predict(distance_matrix)
-    return labels, clusterer
-
-
-def clustering_with_KMeans(trajectories: List[TrajectorySample], n_clusters=15, init="k-means++", n_init="auto",
-                           max_iter=300, tol=1e-4, verbose=False, random_state=None, algorithm="lloyd"):
-    """
-    Method for clustering using KMeans
-    :param trajectories: the trajectories to be clustered
-    :param n_clusters
-    :param init
-    :param n_init
-    :param max_iter
-    :param tol
-    :param verbose
-    :param random_state
-    :param algorithm
-
-    """
-
-    vecs = []
-    for traj in trajectories:
-        t = np.stack([traj.cartesian.x, traj.cartesian.y], axis=1)
-        vecs.append(trajectory_to_vector(t))
-    x = np.vstack(vecs)
-    r_state = None if random_state == "None" else int(random_state)
-    k_means = KMeans(
-        n_clusters=n_clusters,
-        init=init,
-        n_init=n_init,
-        max_iter=max_iter,
-        tol=tol,
-        verbose=verbose,
-        random_state=r_state,
-        algorithm=algorithm
-    )
-    labels = k_means.fit_predict(x)
-    centroids = k_means.cluster_centers_
-
-    return labels, k_means, centroids, x
-
-
-def clustering_with_AgglomerativeClustering(distance_matrix: np.ndarray, threshold, linkage="average"):
-    """
-    Method for clustering using Agglomerative Clustering
-    :param distance_matrix: the computed distance matrix based on the similarity measure
-    :param threshold: the threshold parameter
-    :param linkage
-    """
-    clusterer = AgglomerativeClustering(
-        n_clusters=None,
-        distance_threshold=threshold,
-        linkage=linkage,
-        metric="precomputed"
-    )
-    labels = clusterer.fit_predict(distance_matrix)
-    return labels, clusterer
-
-
-def clustering_with_Agglomerative_K_Clustering(distance_matrix: np.ndarray, n_clusters=8, linkage="average"):
-    """
-    Method for clustering using Agglomerative Clustering (K clusters)
-    :param k: the number of clusters
-    :param distance_matrix: the computed distance matrix based on the similarity measure
-    :param n_clusters
-    :param linkage
-    """
-    clusterer = AgglomerativeClustering(
-        n_clusters=n_clusters,
-        linkage=linkage,
-        metric="precomputed"
-    )
-
-    labels = clusterer.fit_predict(distance_matrix)
-
-    return labels, clusterer
-
-
-def extract_medoids_as_representatives(distance_matrix: np.ndarray, labels):
-    """
-    Method for extracting the medoid as a cluster representative
-    """
-    trajectory_to_cluster_dict = {}
-    medoids_dict = {}
-    for _, cluster_index in enumerate(labels):
-        if cluster_index == -1:  # Noise
-            continue
-        trajectory_to_cluster_dict[cluster_index] = []
-
-    for trajectory_index, cluster_index in enumerate(labels):
-        if cluster_index == -1:  # Noise
-            continue
-
-        trajectory_to_cluster_dict[cluster_index].append(trajectory_index)
-
-    for cluster_id, trajectory_indices in trajectory_to_cluster_dict.items():
-        sub_matrix = distance_matrix[np.ix_(trajectory_indices,
-                                            trajectory_indices)]  # for considering only the trajectories in the specific cluster
-
-        row_sums = sub_matrix.sum(axis=1)
-        min_submatrix_index = np.argmin(row_sums)
-        min_index = trajectory_indices[min_submatrix_index]
-
-        medoids_dict[cluster_id] = min_index
-
-    return medoids_dict
-
-
-def extract_closest_trajectories_to_centroids(cluster_labels: np.ndarray, centroids, matrix):
-    """
-    Method for extracting the closest trajectory to the centroid as a cluster representative
-    """
-    representatives = []
-    trajectory_to_cluster_dict = {}
-    for _, cluster_index in enumerate(cluster_labels):
-        trajectory_to_cluster_dict[cluster_index] = []
-    for trajectory_index, cluster_index in enumerate(cluster_labels):
-        trajectory_to_cluster_dict[cluster_index].append(trajectory_index)
-
-    for cluster_id, trajectory_indices in trajectory_to_cluster_dict.items():
-        centroid = centroids[cluster_id]
-        trajectories_of_cluster = matrix[trajectory_indices]
-        distance = np.sum((centroid - trajectories_of_cluster) ** 2, axis=1)
-        index_of_closest = np.argmin(distance)
-        representatives.append(trajectory_indices[index_of_closest])
-    return representatives
+# observer(result, points, method, metric, nr_before, nr_after) -- called after a successful clustering
+Observer = Callable[[ClusterResult, List[np.ndarray], str, str, int, int], None]
 
 
 class TrajectoryClusterer:
     """
-    Trajectory clustering framework for the planner
+    Reduces a set of candidate trajectories to one representative per cluster.
     """
 
-    def __init__(self, cluster_config, plot_config=None):
+    def __init__(self, spec: ClusteringSpec, stage: Stage = Stage.BEFORE_COLLISION_CHECK, enabled: bool = True,
+                 observer: Optional[Observer] = None, verbose_level: int = 0, color: str = "Green"):
+        self.spec = spec
+        self.stage = stage
+        self.enabled = enabled
+        self.observer = observer
+        self.verbose_level = verbose_level
+        if color not in COLOR_CODES:
+            raise ValueError(f"Invalid color for debugging info: {color!r}")
+        self.color = COLOR_CODES[color]
+        if enabled:
+            self._print(self._description(), level=2, color=CYAN)
 
-        self.clustering_method = cluster_config.clustering_method
-        self.similarity_method = cluster_config.similarity_method
-        self.application_stage = cluster_config.application_stage
-        self.multiproc = cluster_config.multiproc
-        self.multithreading = cluster_config.multithreading
-        self.nr_processes = cluster_config.nr_processes
-        self.nr_threads = cluster_config.nr_threads
-        self.verbose_level = cluster_config.verbose_level
-        self.skip_percentage = cluster_config.skip_percentage
-        self.color = map_color_to_code(cluster_config.color)
-
-        self.config_DBSCAN = cluster_config.DBSCAN
-        self.config_HDBSCAN = cluster_config.HDBSCAN
-        self.config_KMeans = cluster_config.KMeans
-        self.config_Agglomerative = cluster_config.Agglomerative
-        self.config_Agglomerative_K = cluster_config.Agglomerative_K
-
-        self.plot_config = plot_config
-
-        _, measure_name = map_to_similarity_measure(self.similarity_method)
-        self.name_measure = measure_name
-        cluster_method_name = map_to_cluster_method(self.clustering_method)
-        initial_text = self.constructor_text(measure_name=measure_name, cluster_method_name=cluster_method_name)
-        self.print_info(initial_text, for_level=2, color=CYAN)
-        self.current_initial_trajectories = []
-
-    def cluster_trajectories(self, trajectories: List[TrajectorySample]):
+    @classmethod
+    def from_config(cls, cluster_config, plot_config=None) -> "TrajectoryClusterer":
         """
-        This method is called outside the framework for initiating the clustering process
-        :param trajectories: a list of TrajectorySample objects
+        :param cluster_config: configuration.ClusteringConfiguration (YAML section `trajectory_clusterer`)
+        :param plot_config: configuration.ClusterPlotCreatorConfiguration (YAML section `cluster_plot_creator`)
         """
-        self.print_info(f"Number of trajectories to cluster: {len(trajectories)}", for_level=2)
-        self.current_initial_trajectories = trajectories
-        final_trajectories: List[TrajectorySample] = []
-        cartesian_samples = build_cartesian_samples(trajectories)
-        similarity_measure, measure_name = map_to_similarity_measure(self.similarity_method)
-        cluster_method = map_to_cluster_method(self.clustering_method)
-        if not self.enough_trajectories(trajectories=trajectories, cluster_method=cluster_method):
+        if not cluster_config.cluster:
+            # disabled: the remaining clustering settings are neither read nor validated
+            return cls(ClusteringSpec(method="", metric=""), enabled=False)
+        method = resolve_method(cluster_config.clustering_method)
+        if cluster_config.multiproc:
+            parallel, workers = "processes", cluster_config.nr_processes
+        elif cluster_config.multithreading:
+            parallel, workers = "threads", cluster_config.nr_threads
+        else:
+            parallel, workers = "none", None
+        spec = ClusteringSpec(
+            method=method,
+            metric=resolve_metric(cluster_config.similarity_method),
+            params=getattr(cluster_config, method),
+            skip_percentage=cluster_config.skip_percentage,
+            parallel=parallel,
+            workers=workers,
+        )
+        observer = None
+        if plot_config is not None and plot_config.create_plots:
+            from .ClusterPlotCreator import ClusterPlotCreator
+
+            observer = ClusterPlotCreator(plot_config)
+        return cls(spec, stage=Stage.from_config(cluster_config.application_stage), observer=observer,
+                   verbose_level=cluster_config.verbose_level, color=cluster_config.color)
+
+    def reduce(self, trajectories: list, stage: Stage) -> list:
+        """
+        Called by the sampler at every pipeline stage. Clusters only when enabled and `stage` is the
+        configured one; otherwise returns `trajectories` unchanged.
+        """
+        if not self.enabled or stage != self.stage or not trajectories:
+            return trajectories
+        return self.cluster_trajectories(trajectories)
+
+    def cluster_trajectories(self, trajectories: list) -> list:
+        """Clusters unconditionally and returns the representative trajectories."""
+        self._print(f"Number of trajectories to cluster: {len(trajectories)}", level=2)
+        points = trajectories_to_points(trajectories)
+        result = cluster(points, self.spec)
+
+        if result.skipped:
+            self._print(f"No clustering needed for {len(trajectories)} trajectories "
+                        f"({self.spec.method} needs at least "
+                        f"{METHODS[self.spec.method].min_trajectories(self.spec.params)}).", level=1)
             return trajectories
 
-        representatives, labels, clusterer, method_name = self.clustering_trajectories(trajectories=trajectories,
-                                                                                       similarity_measure=similarity_measure,
-                                                                                       cluster_method=cluster_method)
+        if result.nr_skipped_states:
+            self._print(f"Number of states skipped: {result.nr_skipped_states} out of {len(points[0])} "
+                        f"({self.spec.skip_percentage}%)", level=2)
+        if METHODS[self.spec.method].precomputed:
+            self._print(f"Computing the {self.spec.metric} distance matrix took: {result.distance_seconds:.4f} "
+                        f"seconds (backend: {self.spec.parallel})", level=2)
+        self._print(f"Clustering using {self.spec.method}; number of unique labels: {len(np.unique(result.labels))}",
+                    level=1)
 
-        if (method_name == "HDBSCAN" or method_name == "Agglomerative" or method_name == "Agglomerative_K"
-                or method_name == "DBSCAN"):
-            for cluster_id, medoid_index in representatives.items():
-                final_trajectories.append(trajectories[medoid_index])
-        elif method_name == "KMeans":
-            for rep_index in representatives:
-                final_trajectories.append(trajectories[rep_index])
-
-        self.print_info(f"Remaining number of trajectories after clustering: {len(final_trajectories)}\n", for_level=0)
-        if len(final_trajectories) == 0:
-            self.print_info("No remaining trajectories after clustering, continuing with the initial trajectories....",
-                            for_level=3)
+        final = [trajectories[i] for i in result.representatives]
+        self._print(f"Remaining number of trajectories after clustering: {len(final)}\n", level=0)
+        if not final:
+            self._print("No remaining trajectories after clustering, continuing with the initial trajectories....",
+                        level=-1)
             return trajectories
-        else:
-            if self.plot_config.create_plots:
-                cluster_plot_creator = ClusterPlotCreator(cluster_method=cluster_method,
-                                                          measure_name=measure_name, plot_config=self.plot_config,
-                                                          cartesian_samples=cartesian_samples, labels=labels,
-                                                          clusterer=clusterer, initial_nr_trajectories=len(
-                        self.current_initial_trajectories),
-                                                          final_nr_trajectories=len(final_trajectories))
-                cluster_plot_creator.plot()
-            return final_trajectories
+        if self.observer is not None:
+            self.observer(result, points, self.spec.method, self.spec.metric, len(trajectories), len(final))
+        return final
 
-    def clustering_trajectories(self, trajectories, similarity_measure, cluster_method):
-        """
-        Internal method for the clustering process
-        :param trajectories: a list of TrajectorySample objects
-        :param similarity_measure: the similarity measure
-        :param cluster_method: the clustering method
-        """
-
-        if cluster_method == "HDBSCAN":
-            self.print_info("Clustering using HDBSCAN", for_level=1)
-            distance_matrix = self.get_distance_matrix(trajectories=trajectories, similarity_measure=similarity_measure)
-            labels, clusterer = clustering_with_HDBSCAN(distance_matrix,
-                                                        min_cluster_size=self.config_HDBSCAN.min_cluster_size,
-                                                        min_samples=self.config_HDBSCAN.min_samples)
-
-            self.print_info(f"Number of unique labels: {len(np.unique(labels))}", for_level=2)
-
-            medoids = extract_medoids_as_representatives(distance_matrix=distance_matrix, labels=labels)
-            return medoids, labels, clusterer, "HDBSCAN"
-        elif cluster_method == "KMeans":
-            self.print_info("Clustering using KMeans", for_level=1)
-            labels, k_means, centroids, x = clustering_with_KMeans(trajectories,
-                                                                   n_clusters=self.config_KMeans.n_clusters,
-                                                                   init=self.config_KMeans.init,
-                                                                   n_init=self.config_KMeans.n_init,
-                                                                   max_iter=self.config_KMeans.max_iter,
-                                                                   tol=self.config_KMeans.tol,
-                                                                   verbose=self.config_KMeans.verbose,
-                                                                   random_state=self.config_KMeans.random_state,
-                                                                   algorithm=self.config_KMeans.algorithm)
-            self.print_info(f"Number of labels: {len(np.unique(labels))}", for_level=2)
-            representatives = extract_closest_trajectories_to_centroids(cluster_labels=labels, centroids=centroids,
-                                                                        matrix=x)
-            return representatives, labels, k_means, "KMeans"
-        elif cluster_method == "Agglomerative":
-            self.print_info("Clustering using Agglomerative Clustering", for_level=1)
-            distance_matrix = self.get_distance_matrix(trajectories=trajectories, similarity_measure=similarity_measure)
-            labels, clusterer = clustering_with_AgglomerativeClustering(distance_matrix=distance_matrix,
-                                                                        threshold=self.config_Agglomerative.distance_threshold,
-                                                                        linkage=self.config_Agglomerative.linkage)
-
-            self.print_info(f"Number of unique labels: {len(np.unique(labels))}", for_level=2)
-            medoids = extract_medoids_as_representatives(distance_matrix=distance_matrix, labels=labels)
-            return medoids, labels, clusterer, "Agglomerative"
-        elif cluster_method == "Agglomerative_K":
-            self.print_info("Clustering using Agglomerative_K Clustering", for_level=1)
-            distance_matrix = self.get_distance_matrix(trajectories=trajectories, similarity_measure=similarity_measure)
-            labels, clusterer = clustering_with_Agglomerative_K_Clustering(
-                n_clusters=self.config_Agglomerative_K.n_clusters,
-                linkage=self.config_Agglomerative_K.linkage,
-                distance_matrix=distance_matrix)
-
-            self.print_info(f"Number of unique labels: {len(np.unique(labels))}", for_level=2)
-            medoids = extract_medoids_as_representatives(distance_matrix=distance_matrix, labels=labels)
-            return medoids, labels, clusterer, "Agglomerative_K"
-        elif cluster_method == "DBSCAN":
-            self.print_info(f"Clustering using DBSCAN with eps={self.config_DBSCAN.eps}", for_level=1)
-            distance_matrix = self.get_distance_matrix(trajectories=trajectories, similarity_measure=similarity_measure)
-            labels, clusterer = clustering_with_DBSCAN(distance_matrix=distance_matrix, eps=self.config_DBSCAN.eps,
-                                                       min_samples=self.config_DBSCAN.min_samples)
-
-            self.print_info(f"Number of unique labels: {len(np.unique(labels))}", for_level=2)
-            medoids = extract_medoids_as_representatives(distance_matrix=distance_matrix, labels=labels)
-            return medoids, labels, clusterer, "DBSCAN"
-
-        else:
-            raise Exception(f"Invalid cluster method {cluster_method}")
-
-    def print_info(self, info, for_level, color=None):
-        """
-        Used for printing information
-        :param info: The information to be printed
-        :param for_level: The level for which information is printed
-        :param color: The color of the printed information
-        """
-        color_to_use = self.color if color is None else color
-        level_name = None
-        if for_level == 1:
-            level_name = "INFO"
-        elif for_level == 2:
-            level_name = "DEBUG, INFO"
-        elif for_level == 3:
+    def _print(self, info, level: int, color: Optional[str] = None):
+        """level -1 = warning (always printed); otherwise printed if verbose_level >= level."""
+        if level == -1:
             print(f"{RED}Clustering warning [WARNING]: {info}{RESET}")
-            return
+        elif self.verbose_level >= level:
+            name = {0: "None", 1: "INFO", 2: "DEBUG, INFO"}.get(level)
+            print(f"{color or self.color}Clustering info [{name}]: {info}{RESET}")
 
-        if self.verbose_level >= for_level:
-            print(f"{color_to_use}Clustering info [{level_name}]: {info}{RESET}")
-
-    def get_distance_matrix(self, trajectories, similarity_measure):
-        """
-        Distance matrix computation
-        """
-
-        new_trajectories, nr_skipped, initial_nr, percentage = skip_trajectory_states(trajectories=trajectories,
-                                                                                      percentage=self.skip_percentage)
-        self.print_info(f"Number of states skipped: {nr_skipped} out of {initial_nr} ({percentage}%)\n", for_level=2)
-        if self.name_measure == "rmsd":
-            start_time = time.perf_counter()
-            distance_matrix = build_RMSE_distance_matrix_fast(new_trajectories)
-            end_time = time.perf_counter()
-            total_time = end_time - start_time
-            self.print_info(f"Computing the fast RMSD distance matrix took: {total_time:.4f} seconds", for_level=2)
-            return distance_matrix
-
-        if self.multiproc:
-            start_time = time.perf_counter()
-            distance_matrix = build_distance_matrix_multiproc(new_trajectories, similarity_measure, self.nr_processes)
-            end_time = time.perf_counter()
-            total_time = end_time - start_time
-            self.print_info(f"Computing the distance matrix took: {total_time:.2f} seconds (Multiprocessing)",
-                            for_level=2)
-
-        elif self.multithreading:
-            start_time = time.perf_counter()
-            distance_matrix = build_distance_matrix_multithreading(new_trajectories, similarity_measure,
-                                                                   self.nr_threads)
-            end_time = time.perf_counter()
-            total_time = end_time - start_time
-            self.print_info(f"Computing the distance matrix took: {total_time:.2f} seconds (Multithreading)",
-                            for_level=2)
-
-        else:
-            start_time = time.perf_counter()
-            distance_matrix = build_distance_matrix(new_trajectories, similarity_measure)
-            end_time = time.perf_counter()
-            total_time = end_time - start_time
-            self.print_info(f"Computing the distance matrix took: {total_time:.2f} seconds", for_level=2)
-        return distance_matrix
-
-    def constructor_text(self, measure_name, cluster_method_name):
-        """
-        Method for text creation (DEBUG level)
-        """
-        if self.multiproc:
-            text_multiproc = f"Multiprocessing activated with {self.nr_processes} worker processes (Multithreading deactivated)."
-        elif self.multithreading:
-            text_multiproc = f"Multithreading activated with {self.nr_threads} worker threads (Multiprocessing deactivated)."
-        else:
-            text_multiproc = "Multiprocessing deactivated.\nMultithreading deactivated."
-
-        if self.application_stage == 0:
-            text_stage = f"Application stage: {self.application_stage} (Before collision checks).\n"
-        else:
-            text_stage = f"Application stage: {self.application_stage} (After collision checks).\n"
-
-        text = (f"Initialization Complete of Trajectory Clusterer\nMethod name: {cluster_method_name}\n"
-                f"{text_stage}"
-                f"Measure for trajectory similarity: {measure_name}\n"
+    def _description(self) -> str:
+        stage = "Before" if self.stage == Stage.BEFORE_COLLISION_CHECK else "After"
+        return (f"Initialization Complete of Trajectory Clusterer\nMethod name: {self.spec.method}\n"
+                f"Application stage: {int(self.stage)} ({stage} collision checks).\n"
+                f"Measure for trajectory similarity: {self.spec.metric}\n"
                 f"Verbose level: {self.verbose_level}\n"
-                f"Create plots: {self.plot_config.create_plots}\n{text_multiproc}\n")
-        return text
-
-    def enough_trajectories(self, trajectories, cluster_method):
-        """
-        Method for checking if there are enough trajectories to cluster
-        """
-        if cluster_method == "KMeans":
-            if len(trajectories) <= self.config_KMeans.n_clusters:
-                self.print_info(
-                    f"No clustering needed for {len(trajectories)} trajectories,"
-                    f" given {self.config_KMeans.n_clusters} required clusters.", for_level=1)
-                return False
-            else:
-                return True
-        elif cluster_method == "Agglomerative_K":
-            if len(trajectories) <= self.config_Agglomerative_K.n_clusters:
-                self.print_info(
-                    f"No clustering needed for {len(trajectories)} trajectories,"
-                    f" given {self.config_KMeans.n_clusters} required clusters.", for_level=1)
-                return False
-            else:
-                return True
-        return True
+                f"Create plots: {self.observer is not None}\n"
+                f"Distance-matrix backend: {self.spec.parallel} (workers: {self.spec.workers})\n")

@@ -1,4 +1,3 @@
-import copy
 import math
 import os
 import unittest
@@ -8,10 +7,10 @@ from commonroad.common.file_reader import CommonRoadFileReader
 from commonroad_route_planner.route_planner import RoutePlanner
 from matplotlib import pyplot as plt
 
-from configurations.configuration import build_configuration
+from configurations.configuration import SolveMode, build_configuration
 from driving_environment.helper import load_yaml
 from utils.find_players import FindPlayers
-from utils.gt_planner import GTPlanner
+from utils.game_theoretical_planner import GameTheoreticalPlanner
 
 plt.rcParams["text.usetex"] = True
 
@@ -92,130 +91,97 @@ class GTPlannerTest(unittest.TestCase):
             rs_evaluator=None,
         )
 
-        self.ia_scenario = copy.deepcopy(scenario)
+    def plan(self, solve_type, time_steps_computation=None):
+        """build the planner for `solve_type` and plan from the scenario's initial state"""
+        self.config.game.solve_type = solve_type
+        if time_steps_computation is not None:
+            self.config.planning.time_steps_computation = time_steps_computation
+        planner = GameTheoreticalPlanner(
+            svo_ego=self.svo_ego,
+            svo_follower=self.svo_follower,
+            ranked_players=self.find_players.ranked_players,
+            world=self.find_players.world,
+            config=self.config,
+            planning_problem_set=self.planning_problem_set,
+            qp_planner_settings=self.qp_planner_settings,
+            global_time_step=0,
+        )
+        return planner.plan(self.reference_path, state_current_ego=None)
 
     def test_open_loop_Stackelberg_game_planner(self):
         """
-        Test if GTPlanner generates a non-None path for Stackelberg Game.
+        Test if the planner generates a non-None path for Stackelberg Game.
         """
-        self.config.game.solve_type = 1
-        # build gt_planner
-        self.gt_planner = GTPlanner(
-            self.find_players.world,
-            ego_id=self.ego_id,
-            svo_ego=self.svo_ego,
-            svo_follower=self.svo_follower,
-            scenario=self.scenario,
-            ego_vehicle=self.ia_scenario.obstacle_by_id(self.ego_id),
-            config=self.config,
-            ranked_players=self.find_players.ranked_players,
-            planning_problem_set=self.planning_problem_set,
-            qp_planner_setting=self.qp_planner_settings,
-            global_time_step=0,
-        )
-        traj_ego, traj_follower = self.gt_planner.planner(
-            self.reference_path, state_current_ego=None
-        )
+        traj_ego, traj_follower = self.plan(SolveMode.STACKELBERG)
         self.assertIsNotNone(traj_ego, "The planned ego trajectory should not be None.")
 
     def test_open_loop_Nash_game_planner_with_qp_planner(self):
         """
-        Test if GTPlanner generates a non-None path for open-loop Nash Game.
+        Test if the planner generates a non-None path for open-loop Nash Game.
         """
-        self.config.game.solve_type = 2
-        # build gt_planner
-        self.gt_planner = GTPlanner(
-            self.find_players.world,
-            ego_id=self.ego_id,
-            svo_ego=self.svo_ego,
-            svo_follower=self.svo_follower,
-            scenario=self.scenario,
-            ego_vehicle=self.ia_scenario.obstacle_by_id(self.ego_id),
-            config=self.config,
-            ranked_players=self.find_players.ranked_players,
-            planning_problem_set=self.planning_problem_set,
-            qp_planner_setting=self.qp_planner_settings,
-            global_time_step=0,
-        )
-
-        traj_ego, traj_follower = self.gt_planner.planner(
-            self.reference_path, state_current_ego=None
-        )
+        traj_ego, traj_others = self.plan(SolveMode.NASH_QP)
         self.assertIsNotNone(traj_ego, "The planned ego trajectory should not be None.")
 
     def test_open_loop_Nash_game_planner_with_reactive_planner(self):
         """
-        Test if GTPlanner generates a non-None path for closed-loop Nash Game.
+        Test if the planner generates a non-None path for open-loop Nash Game with reactive planner.
         """
-        self.config.game.solve_type = 3
-        # build gt_planner
-        self.gt_planner = GTPlanner(
-            self.find_players.world,
-            ego_id=self.ego_id,
-            svo_ego=self.svo_ego,
-            svo_follower=self.svo_follower,
-            scenario=self.scenario,
-            ego_vehicle=self.ia_scenario.obstacle_by_id(self.ego_id),
-            config=self.config,
-            ranked_players=self.find_players.ranked_players,
-            planning_problem_set=self.planning_problem_set,
-            qp_planner_setting=self.qp_planner_settings,
-            global_time_step=0,
-        )
-        traj_ego, traj_follower = self.gt_planner.planner(
-            self.reference_path, state_current_ego=None
-        )
+        traj_ego, traj_others = self.plan(SolveMode.NASH_REACTIVE)
         self.assertIsNotNone(traj_ego, "The planned ego trajectory should not be None.")
 
     def test_closed_loop_Nash_game_planner_with_reactive_planner(self):
         """
-        Test if GTPlanner generates a non-None path for closed-loop Nash Game.
+        Test if the planner generates a non-None path for closed-loop Nash Game.
         """
-        self.config.game.solve_type = 4
-        # build gt_planner
-        self.config.planning.time_steps_computation = 50
-        self.gt_planner = GTPlanner(
-            self.find_players.world,
-            ego_id=self.ego_id,
-            svo_ego=self.svo_ego,
-            svo_follower=self.svo_follower,
-            scenario=self.scenario,
-            ego_vehicle=self.ia_scenario.obstacle_by_id(self.ego_id),
-            config=self.config,
-            ranked_players=self.find_players.ranked_players,
-            planning_problem_set=self.planning_problem_set,
-            qp_planner_setting=self.qp_planner_settings,
-            global_time_step=0,
-        )
-        traj_ego, traj_follower = self.gt_planner.planner(
-            self.reference_path, state_current_ego=None
-        )
-        self.assertIsNotNone(traj_ego, "The planned ego trajectory should not be None.")
+        segments_ego, segments_others = self.plan(SolveMode.NASH_CLOSED_LOOP, time_steps_computation=50)
+        self.assertTrue(segments_ego, "The planned ego trajectory should not be empty.")
 
     def test_closed_loop_Stackelberg_game_planner_with_reactive_planner(self):
         """
-        Test if GTPlanner generates a non-None path for closed-loop Stackelberg Game.
+        Test if the planner generates a non-None path for closed-loop Stackelberg Game.
         """
-        self.config.game.solve_type = 5
-        # build gt_planner
-        self.config.planning.time_steps_computation = 50
-        self.gt_planner = GTPlanner(
-            self.find_players.world,
-            ego_id=self.ego_id,
-            svo_ego=self.svo_ego,
-            svo_follower=self.svo_follower,
-            scenario=self.scenario,
-            ego_vehicle=self.ia_scenario.obstacle_by_id(self.ego_id),
-            config=self.config,
-            ranked_players=self.find_players.ranked_players,
-            planning_problem_set=self.planning_problem_set,
-            qp_planner_setting=self.qp_planner_settings,
-            global_time_step=0,
-        )
-        traj_ego, traj_follower = self.gt_planner.planner(
-            self.reference_path, state_current_ego=None
-        )
+        segments_ego, segments_others = self.plan(SolveMode.STACKELBERG_CLOSED_LOOP, time_steps_computation=50)
+        self.assertTrue(segments_ego, "The planned ego trajectory should not be empty.")
+
+
+    def test_nash_without_online_svo_estimation_or_follower_svo(self):
+        """
+        Without online estimation and without a given follower SVO the configured default is used.
+        """
+        self.config.game.online_estimate_svo = False
+        self.svo_follower = None
+        traj_ego, traj_others = self.plan(SolveMode.NASH_QP)
         self.assertIsNotNone(traj_ego, "The planned ego trajectory should not be None.")
 
-    if __name__ == "__main__":
-        unittest.main()
+    def test_closed_loop_Stackelberg_without_follower(self):
+        """
+        Closed-loop Stackelberg in a scene without a follower plans each round with the reactive planner.
+        """
+        leaders, ego, _ = self.find_players.ranked_players
+        self.find_players.ranked_players = [leaders, ego, []]
+        segments_ego, segments_others = self.plan(SolveMode.STACKELBERG_CLOSED_LOOP, time_steps_computation=50)
+        self.assertTrue(segments_ego, "The planned ego trajectory should not be empty.")
+        self.assertEqual(segments_others, {})
+
+    def test_Stackelberg_fail_safe_when_every_candidate_hits_the_leader(self):
+        """
+        If every ego candidate collides with the leader, the fail-safe braking trajectory is returned
+        together with a fresh follower prediction (not the follower's recorded trajectory).
+        """
+        from unittest import mock
+
+        from driving_game.stackelberg_game import StackelbergGameOpt
+
+        self.config.game.use_fail_safe = True
+        predict = StackelbergGameOpt.opt_prediction_follower
+        with mock.patch.object(StackelbergGameOpt, "collides_with_leader", return_value=True), \
+                mock.patch.object(StackelbergGameOpt, "opt_prediction_follower", autospec=True,
+                                  side_effect=predict) as prediction:
+            traj_ego, traj_follower = self.plan(SolveMode.STACKELBERG)
+        self.assertIsNotNone(traj_ego, "The fail-safe ego trajectory should not be None.")
+        self.assertIsNotNone(traj_follower, "The follower prediction should not be None.")
+        self.assertEqual(prediction.call_count, 1, "The follower should be predicted once for the fail-safe plan.")
+
+
+if __name__ == "__main__":
+    unittest.main()

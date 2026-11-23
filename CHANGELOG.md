@@ -1,0 +1,38 @@
+# Changelog
+
+## Architecture refactor (branch `architecture-deepening`)
+
+### Behaviour changes: re-run experiments before comparing with earlier results
+- **Ego SVO is used for the ego's own cost blend.** The Stackelberg ego cost (`evaluate_ego_cost_idm`), the Nash
+  reactive-sample filter and the Nash ego cost (`evaluate_cost_multi`) used a fixed π/4 (or 0.785) and now use
+  `svo_ego`. Results are unchanged for `svo_ego = π/4` (the SUMO runs and the tests). Highway experiments with
+  another `config_manager.mode` (individualistic, competitive, altruistic) produce different trajectories and costs.
+- **KMeans honours `skip_percentage`.** All clustering methods now ignore the same leading share of states; KMeans
+  used to cluster the full trajectories. Unchanged for `skip_percentage: 0` (the default).
+- **Stackelberg leader collision check** tests the ego candidate against everything except the follower. It used
+  to include the follower at the previous candidate's predicted response.
+- **TDIM predictor** uses the ego id, planning problem and QP settings of the current run instead of the
+  highway scenario's (`config_manager`), and solves the ego QP once instead of twice.
+- **Closed-loop modes (4–6)** return each executed segment once (it was appended twice), and every other vehicle
+  starts the next round from its own last state (all used the last vehicle's state).
+- **Closed-loop Stackelberg without a follower** plans each round with the reactive planner instead of crashing.
+- **Without online SVO estimation** (`game.online_estimate_svo: False`) the follower SVO falls back to
+  `game.default_svo` when none is given.
+
+### Configuration
+- `trajectory_clusterer.application_stage` accepts 0 (before collision checks) or 1 (after); 2 is still read as 1,
+  any other value is an error. Previously 1 and 2 each worked in only one sampling mode.
+- With `trajectory_clusterer.cluster: False` the remaining clustering settings are not read.
+- New keys: `cluster_plot_creator.show_plots` (default True), `game.online_estimate_svo` (default True).
+- `similarity_method` and `clustering_method` also accept names (`rmsd`, `Agglomerative_K`, ...).
+
+### API
+- `utils.gt_planner.GTPlanner` is removed: use
+  `GameTheoreticalPlanner(svo_ego, svo_follower, ranked_players, world, config, planning_problem_set, qp_planner_settings).plan(reference_path, state_current_ego)`.
+- `game.solve_type` is a `configurations.configuration.SolveMode`.
+- Games expose `game.result` (`GameResult`: `ego`, `others`, `cost`) instead of `res_dict`.
+- `TrajectorySampler.generate_trajectories(sample_level, time_step, ref_path_out)` reads the remaining options
+  from the config; clustering helpers moved to `clustering/metrics.py` and `clustering/methods.py`.
+- The SUMO timing lists (`reactive_Stackelberg_planning_times`, `planning_Stackelberg_times`) live in
+  `test_scripts/gt_planner_for_sumo.py`.
+- `plot_position_history_with_sumo` requires `ego_id=`.

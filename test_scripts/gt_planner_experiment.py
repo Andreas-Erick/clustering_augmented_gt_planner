@@ -26,7 +26,7 @@ from utils.config_manager import (
     svo_state,
 )
 from utils.find_players import FindPlayers
-from utils.gt_planner import GTPlanner
+from utils.game_theoretical_planner import GameTheoreticalPlanner
 from utils.route_assign_for_ego import assign_route_to_ego_vehicle
 from utils.utilities import update_prediction
 from utils.visualization import (
@@ -107,24 +107,21 @@ def gt_planner_run_experiment():
     ia_scenario = copy.deepcopy(scenario)
 
     # build game theory planner
-    gt_planner = GTPlanner(
-        findplayers.world,
-        ego_id,
+    gt_planner = GameTheoreticalPlanner(
         svo_ego,
         svo_follower,
-        scenario,
-        ia_scenario.obstacle_by_id(ego_id),
-        config,
         findplayers.ranked_players,
+        findplayers.world,
+        config,
         planning_problem_set,
         qp_planner_settings,
         global_time_step=0,
     )
-    traj_ego, traj_obs = gt_planner.planner(reference_path, state_current_ego=None)
+    traj_ego, traj_obs = gt_planner.plan(reference_path, state_current_ego=None)
 
     obs_cr_trajectory_dic = {}
     # if receding horizon (close-loop)
-    solve_type = gt_planner.get_solve_type()
+    solve_type = gt_planner.solve_mode
     if solve_type == 4 or solve_type == 5 or solve_type == 6:
         flat_ego_states = [
             state for part_ego_traj in traj_ego for state in part_ego_traj

@@ -12,6 +12,7 @@ CommonRoad Game-Theoretic Planner
 │  ├─ config_gt_planner.yaml            # configurations for gt planner
 ├─ driving_environment                  # driving environment for the planner
 ├─ driving_game                        
+│  ├── candidate_evaluation.py          # shared candidate states, collision checks and SVO cost for both games
 │  ├── stackelberg_game.py              # leader–follower Stackelberg equilibrium planner
 │  ├── nash_game.py                     # iterative best-response Nash equilibrium planner
 │  ├── player.py                        # player class for the game
@@ -20,14 +21,13 @@ CommonRoad Game-Theoretic Planner
 ├─ sumocr_test                          # simulation with SUMO
 ├─ test_scripts                         # test scripts used during development
 ├─ utils
-│  ├─ config_manager.py                 # scenario and planner initializer
+│  ├─ config_manager.py                 # highway experiment setup (for test_scripts/gt_planner_experiment.py only)
 │  ├─ cost_function.py                  # cost function of the players
 │  ├─ data_structure.py                 # data structures used in the repository
 │  ├─ fail_safe_trajectory.py           # fail-safe trajectory generator for ego vehicle
 │  ├─ find_players.py                   # identify the interaction relationship between the ego vehicle and obstacle vehicle
-│  ├─ game_theoretical_planner.py       # integrates MPC-GT planner.
+│  ├─ game_theoretical_planner.py       # MPC-GT planner (GameTheoreticalPlanner.plan), solve modes in configuration.SolveMode
 │  ├─ generate_prediction.py            # generate prediction for other vehicles
-│  ├─ gt_planner                        # class for game-theoretic planner
 │  ├─ particle_filter_opt.py            # svo online estimation for other vehicles
 │  ├─ route_assign_for_ego.py           # assign route for ego vehicle
 │  ├─ tdim_opt_predictor_with_qpplanner.py # game-theoretic predictor for other vehicles with QP-based ego trajectory planning
@@ -71,6 +71,13 @@ Install the package via poetry: ```poetry install --no-root```
 ```conda install scikit-learn=1.7.2 numpy=1.26.4 numba=0.61.0 scipy=1.15.2```
 
 ```pip install frechetdist==0.6```
+
+## Tests
+From the repository root:
+
+```python -m pytest tests test_scripts/test.py```
+
+`tests/` holds fast unit tests (clustering on plain point arrays, candidate evaluation); `test_scripts/test.py` runs every solve mode end to end on the highway scenario.
 
 
 ## References

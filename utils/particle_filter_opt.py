@@ -14,12 +14,6 @@ from scipy.stats import multivariate_normal, norm
 from configurations.configuration import Configuration
 from driving_environment.vehicle import Vehicle
 from driving_game.player import Player
-from utils.config_manager import (
-    planning_problem_set,
-    qp_planner_settings,
-    svo_ego,
-    svo_follower,
-)
 from utils.data_structure import CartesianState, Observation
 from utils.tdim_opt_predictor_with_qpplanner import TDIMOptPredictor
 
@@ -42,8 +36,14 @@ class ParticleFilterOpt:
         players: List[Player] = None,
         scenario=None,
         initial_state=None,
+        svo_ego=math.pi / 4,
+        planning_problem_set=None,
+        qp_planner_settings=None,
     ):
         """
+        :param svo_ego: SVO of the ego vehicle, used when predicting the follower's response
+        :param planning_problem_set: planning problems of the current run
+        :param qp_planner_settings: QP planner settings of the current run
         :param ref_state: initial guess of IDM state
         :param n: dimension of a particle
         :param N: number of particles
@@ -52,6 +52,9 @@ class ParticleFilterOpt:
         """
         self.ego_player = ego_player
         self.ego_follower = ego_follower
+        self.svo_ego = svo_ego
+        self.planning_problem_set = planning_problem_set
+        self.qp_planner_settings = qp_planner_settings
         self.planning_problem_dict = planning_problem_dict
         self.players = players
         self.scenario = scenario
@@ -178,15 +181,16 @@ class ParticleFilterOpt:
         """
         try:
             predictor_obs = TDIMOptPredictor(
-                svo_ego,
+                self.svo_ego,
                 svo,
                 main_vehicle=self.ego_follower,
                 ref_vehicle=self.ego_player,
-                planning_problem_set=planning_problem_set,
-                qp_planner_settings=qp_planner_settings,
+                planning_problem_set=self.planning_problem_set,
+                qp_planner_settings=self.qp_planner_settings,
                 scenario=self.scenario,
                 config=self.config,
                 initial_state=initial_state,
+                ego_id=self.ego_player.id,
             )
             predictor_obs.construct_problem()
             follower_traj = predictor_obs.solve()

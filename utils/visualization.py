@@ -26,7 +26,6 @@ from matplotlib.lines import Line2D
 from shapely.geometry import Polygon
 
 from driving_environment.world import World
-from utils.config_manager import config, ego_id
 from utils.data_structure import CartesianState
 from utils.trajectory import SampleResult
 from utils.utilities import calculate_safe_distance
@@ -1800,7 +1799,7 @@ def plot_profile_history_with_sumo(speed, acceleration, solve_type, save_plot=No
 
 
 def plot_position_history_with_sumo(
-        scenario, ego_pos, obs_pos, solve_type, save_plot=None, show_time=None
+        scenario, ego_pos, obs_pos, solve_type, save_plot=None, show_time=None, *, ego_id
 ):
     step = np.arange(len(ego_pos))
     ego_pos = np.asarray(ego_pos)

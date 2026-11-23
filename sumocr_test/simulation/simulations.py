@@ -59,9 +59,10 @@ from test_scripts.gt_planner_for_sumo import (
     simulate_with_gt_planner,
     solve_time,
     planner_times,
-    times_planner
+    times_planner,
+    reactive_Stackelberg_planning_times,
+    planning_Stackelberg_times,
 )
-from utils.game_theoretical_planner import reactive_Stackelberg_planning_times, planning_Stackelberg_times
 
 ego_pos_hist = []
 obs_pos_hist = defaultdict(list)
@@ -339,7 +340,7 @@ def simulate_scenario(
             print(
                 f"[SUMO] average just Stackelberg: {avg_just_Stackelberg}")
             print("[SUMO] Time elapsed: ", time_elapsed)
-            # plot_position_history_with_sumo(current_scenario, ego_pos_hist, obs_pos_hist, 1, save_plot=True, show_time=True, )
+            # plot_position_history_with_sumo(current_scenario, ego_pos_hist, obs_pos_hist, 1, save_plot=True, show_time=True, ego_id=<ego planning problem id>)
             # plot_profile_history_with_sumo(speed_hist, acc_hist, 1, save_plot=True,
             #                                scenario_name=current_scenario.scenario_id)
             # plot_cost_history_with_sumo(cost_ego, cost_hist_court, cost_hist_total, 1, save_plot=True,

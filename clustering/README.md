@@ -4,10 +4,23 @@ The available distance metrics are: Euclidean distance, RMSD, Fréchet distance 
 ## Folder Structure
 ```
 ├─ plots                        # directory for storing plots
-├─ ClusterPlotCreator.py        # class for creating cluster-specific plots
-├─ helper_functions.py          # helper fucntions used (examples include functions for computing the distance matrix)
-├─ similarity_functions.py      # available distance metrics
-└─ TrajectoryClusterer.py       # class for trajectory clustering
+├─ ClusterPlotCreator.py        # optional plot observer (bar charts, trajectories coloured by cluster)
+├─ methods.py                   # clustering methods and representative selection (medoids / closest to centroid)
+├─ metrics.py                   # distance metrics on (T, 2) point arrays and the distance-matrix builder
+└─ TrajectoryClusterer.py       # cluster(points, spec) and TrajectoryClusterer (built from the YAML config)
+```
+
+## Usage
+The trajectory sampler builds one `TrajectoryClusterer` from the `trajectory_clusterer` and `cluster_plot_creator`
+sections of `configurations/config_gt_planner.yaml` and calls `reduce(trajectories, stage)` before and after the
+collision checks; clustering runs only at the configured `application_stage` (0 = before, 1 = after collision checks).
+
+To experiment without the planner, call the pure function on point arrays:
+
+```python
+from clustering.TrajectoryClusterer import ClusteringSpec, cluster
+result = cluster(points, ClusteringSpec("Agglomerative_K", "rmsd", {"n_clusters": 15, "linkage": "average"}))
+result.representatives  # indices of one trajectory per cluster
 ```
 
 ## References

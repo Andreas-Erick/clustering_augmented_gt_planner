@@ -1,6 +1,7 @@
 import os
 import warnings
 from dataclasses import field
+from enum import IntEnum
 from pathlib import Path
 from typing import List, Optional, Union
 
@@ -88,6 +89,7 @@ class ClusterPlotCreatorConfiguration:
         self.bar_chart_cluster_sizes = config.bar_chart_cluster_sizes
         self.bar_chart_figure_size = config.bar_chart_figure_size
         self.scenario_name = config.scenario_name
+        self.show_plots = config.get("show_plots", True)
 
 class IDMConfiguration:
     """Class to store all idm configurations"""
@@ -105,8 +107,32 @@ class IDMConfiguration:
         self.w_indicator = config.w_indicator
 
 
+class SolveMode(IntEnum):
+    """`game.solve_type` in the YAML config."""
+
+    STACKELBERG = 1  # open-loop Stackelberg game
+    NASH_QP = 2  # open-loop IBR Nash game, QP planner for the ego vehicle
+    NASH_REACTIVE = 3  # open-loop IBR Nash game, reactive-planner samples for the ego vehicle
+    NASH_CLOSED_LOOP = 4  # closed-loop (MPC-IBR) Nash game, reactive-planner samples for the ego vehicle
+    STACKELBERG_CLOSED_LOOP = 5  # closed-loop Stackelberg game
+    NASH_CLOSED_LOOP_QP = 6  # closed-loop Nash game, QP planner for the ego vehicle
+
+    @property
+    def is_stackelberg(self) -> bool:
+        return self in (SolveMode.STACKELBERG, SolveMode.STACKELBERG_CLOSED_LOOP)
+
+    @property
+    def is_closed_loop(self) -> bool:
+        return self in (SolveMode.NASH_CLOSED_LOOP, SolveMode.STACKELBERG_CLOSED_LOOP, SolveMode.NASH_CLOSED_LOOP_QP)
+
+    @property
+    def ego_uses_reactive_samples(self) -> bool:
+        """Nash modes in which the ego best response is picked from reactive-planner samples"""
+        return self in (SolveMode.NASH_REACTIVE, SolveMode.NASH_CLOSED_LOOP)
+
+
 class GameConfiguration:
-    """Class to store all idm configurations"""
+    """Class to store all game configurations"""
 
     def __init__(self, config: Union[ListConfig, DictConfig]):
         self.ego_sample_level = config.ego_sample_level
@@ -122,7 +148,9 @@ class GameConfiguration:
         self.other_gamma = config.other_gamma
         self.w_R = config.w_R
         self.mu_lim = config.mu_lim
-        self.solve_type = config.solve_type
+        self.solve_type = SolveMode(config.solve_type)
+        # estimate the SVO of the other players online with a particle filter (else: use svo_follower)
+        self.online_estimate_svo = config.get("online_estimate_svo", True)
         self.tolerance = config.tolerance
         self.max_iterations = config.max_iterations
         self.lateral_safe_distance = config.lateral_safe_distance
