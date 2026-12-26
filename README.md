@@ -257,7 +257,9 @@ shown.
 - Junjie Wang
 - Andreas-Erick Lazar
 
-The game-theoretic planner is the work of [4]. The clustering
+The game-theoretic planner is the work of [4]. Ego trajectories are
+sampled with the CommonRoad Reactive Planner [5], which implements
+the sampling-based approach of [6]. The clustering
 framework builds on scikit-learn, NumPy and SciPy; see
 [`clustering/README.md`](clustering/README.md) for its references.
 
@@ -277,3 +279,10 @@ authors. Please contact them before reusing the code.
   (ITSC). IEEE, 2024: 1850-1857.
 - [4] J. Wang. “Game-Theoretic Motion Planning for Autonomous
   Vehicles.” MA thesis. Technical University of Munich, 2025.
+- [5] CommonRoad Reactive Planner, version 2024.1. Technical
+  University of Munich.
+  <https://github.com/CommonRoad/commonroad-reactive-planner>
+- [6] Werling M, Ziegler J, Kammel S, et al. Optimal trajectory
+  generation for dynamic street scenarios in a Frenét frame[C]//2010
+  IEEE International Conference on Robotics and Automation (ICRA).
+  IEEE, 2010: 987-993.
